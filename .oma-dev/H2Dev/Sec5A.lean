@@ -69,16 +69,22 @@ theorem s5_conj_inv_mem [Finite D] {H : Subgroup D} {d : D}
   rw [e]
   exact hy
 
-/-- In a finite group, an element normalising a subgroup by one-sided conjugation lies in its
-normaliser. -/
-theorem s5_mem_normalizer [Finite D] {H : Subgroup D} {d : D}
-    (h : ∀ x ∈ H, d * x * d⁻¹ ∈ H) : d ∈ H.normalizer := by
-  rw [Subgroup.mem_normalizer_iff]
-  intro x
-  refine ⟨h x, fun hx => ?_⟩
-  have := s5_conj_inv_mem h _ hx
-  have e : d⁻¹ * (d * x * d⁻¹) * d = x := by group
-  rwa [e] at this
+/-- The elements conjugating `H` into itself; a subgroup in a finite group. -/
+def s5Nz [Finite D] (H : Subgroup D) : Subgroup D where
+  carrier := {d | ∀ x ∈ H, d * x * d⁻¹ ∈ H}
+  one_mem' := fun x hx => by simpa using hx
+  mul_mem' := by
+    intro d₁ d₂ h₁ h₂ x hx
+    have e : d₁ * d₂ * x * (d₁ * d₂)⁻¹ = d₁ * (d₂ * x * d₂⁻¹) * d₁⁻¹ := by group
+    rw [e]
+    exact h₁ _ (h₂ x hx)
+  inv_mem' := by
+    intro d h x hx
+    have := s5_conj_inv_mem h x hx
+    simpa using this
+
+theorem s5_mem_Nz [Finite D] {H : Subgroup D} {d : D} :
+    d ∈ s5Nz H ↔ ∀ x ∈ H, d * x * d⁻¹ ∈ H := Iff.rfl
 
 /-- The counting step of the proof of Theorem 5.2(i): if `d` normalises `H` and `d ^ q ∈ H`,
 `q > 0`, then some subgroup containing `H` and `d` (namely `⋃_{e < q} d ^ e H`) has order at most
@@ -161,7 +167,9 @@ theorem s5_graph_fst {A B : Type*} [Group A] [Group B] [Finite A] [Finite B]
   have hf : Function.Injective f := by
     rintro ⟨⟨x, hx⟩, ⟨y, hy⟩⟩ ⟨⟨x', hx'⟩, ⟨y', hy'⟩⟩ h
     have h' : (x, s x hx * y) = (x', s x' hx' * y') := congrArg Subtype.val h
-    obtain ⟨rfl, h2⟩ := Prod.mk.inj_iff.mp h'
+    have hx1 : x = x' := congrArg Prod.fst h'
+    subst hx1
+    have h2 : s x hx * y = s x hx' * y' := congrArg Prod.snd h'
     have : y = y' := mul_left_cancel h2
     subst this
     rfl
@@ -194,7 +202,9 @@ theorem s5_graph_snd {A B : Type*} [Group A] [Group B] [Finite A] [Finite B]
   have hf : Function.Injective f := by
     rintro ⟨⟨y, hy⟩, ⟨x, hx⟩⟩ ⟨⟨y', hy'⟩, ⟨x', hx'⟩⟩ h
     have h' : (s y hy * x, y) = (s y' hy' * x', y') := congrArg Subtype.val h
-    obtain ⟨h2, rfl⟩ := Prod.mk.inj_iff.mp h'
+    have hy1 : y = y' := congrArg Prod.snd h'
+    subst hy1
+    have h2 : s y hy * x = s y hy' * x' := congrArg Prod.fst h'
     have : x = x' := mul_left_cancel h2
     subst this
     rfl
@@ -383,7 +393,8 @@ theorem s5_card_lcs_ge [Finite G] (S : SimsGenSet p a g) (hp : 0 < p) (hbot : lc
       (h : SimsIdx c r), (k ≤ h.1.val ∧ h.1.val < t) → (e h : ℕ) < p ^ a h := by
     intro e h hh
     have h1 := (e h).isLt
-    rwa [if_pos hh] at h1
+    have h2 : p ^ (if k ≤ h.1.val ∧ h.1.val < t then a h else 0) = p ^ a h := by rw [if_pos hh]
+    exact lt_of_lt_of_eq h1 h2
   obtain ⟨ext, hext⟩ : ∃ ext : ((h : SimsIdx c r) →
       Fin (p ^ (if k ≤ h.1.val ∧ h.1.val < t then a h else 0))) → SimsIdx c r → ℕ,
       ext = fun e h => if k ≤ h.1.val ∧ h.1.val < t then (e h : ℕ) else 0 := ⟨_, rfl⟩
@@ -415,13 +426,13 @@ theorem s5_card_lcs_ge [Finite G] (S : SimsGenSet p a g) (hp : 0 < p) (hbot : lc
       apply Fin.ext
       by_cases hh : k ≤ h.1.val ∧ h.1.val < t
       · have h1 := congrArg (fun x => (S.nf.coord x h : ℕ)) hq'
-        simp only at h1
         rw [s5_coord_mul_deep S hp hbot _ z.2 h hh.2, s5_coord_mul_deep S hp hbot _ z'.2 h hh.2,
           hcoord e h, hcoord e' h, hext] at h1
         simpa [hh] using h1
       · have h1 := (e h).isLt
         have h2 := (e' h).isLt
-        rw [if_neg hh, pow_zero] at h1 h2
+        have h3 : p ^ (if k ≤ h.1.val ∧ h.1.val < t then a h else 0) = 1 := by
+          rw [if_neg hh, pow_zero]
         omega
     subst hee
     have hzz : z = z' := Subtype.ext (mul_left_cancel hq')
@@ -776,10 +787,9 @@ theorem s5_card_M_le [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (
           _ ≤ p ^ a h₀ * Nat.card (s5H g₀ g₁
               (fun h => k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < n) t) := hcK
           _ ≤ _ := Nat.mul_le_mul_left _ ih
-      · have hPeq : (fun h : SimsIdx c r => k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < n + 1) =
-            fun h => k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < n := by
-          funext h
-          apply propext
+      · have hiff : ∀ h : SimsIdx c r, (k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < n + 1) ↔
+            (k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < n) := by
+          intro h
           constructor
           · rintro ⟨h1, h2, h3⟩
             rcases Nat.lt_succ_iff_lt_or_eq.mp h3 with h4 | h4
@@ -787,12 +797,14 @@ theorem s5_card_M_le [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (
             · exact absurd ⟨h, h1, h2, h4⟩ hex
           · rintro ⟨h1, h2, h3⟩
             exact ⟨h1, h2, by omega⟩
-        rw [hPeq]
+        have e1 : s5H g₀ g₁ (fun h => k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < n + 1) t =
+            s5H g₀ g₁ (fun h => k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < n) t :=
+          congrArg (fun P => s5H g₀ g₁ P t) (funext fun h => propext (hiff h))
+        rw [e1, Finset.filter_congr (fun h _ => hiff h)]
         exact ih
-  have hPeq : (fun h : SimsIdx c r => k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < t * M) =
-      fun h => k ≤ h.1.val ∧ h.1.val < t := by
-    funext h
-    apply propext
+  have hiff : ∀ h : SimsIdx c r, (k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < t * M) ↔
+      (k ≤ h.1.val ∧ h.1.val < t) := by
+    intro h
     constructor
     · rintro ⟨h1, h2, _⟩
       exact ⟨h1, h2⟩
@@ -801,8 +813,11 @@ theorem s5_card_M_le [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (
       unfold s5Rank
       have := s5_lt_of_lt (w := 0) (hv h) (show t - 1 - h.1.val < t by omega)
       omega
+  have e1 : s5H g₀ g₁ (fun h => k ≤ h.1.val ∧ h.1.val < t ∧ s5Rank M t h < t * M) t =
+      s5M g₀ g₁ k t :=
+    congrArg (fun P => s5H g₀ g₁ P t) (funext fun h => propext (hiff h))
   have := key (t * M)
-  rw [hPeq] at this
+  rw [e1, Finset.filter_congr (fun h _ => hiff h)] at this
   exact this
 
 /-- The generator-pair subgroup lies in `γ_{k+1} × γ_{k+1}`. -/
@@ -1044,11 +1059,11 @@ theorem s5F_bot (Hy : S5Hyp p a g₀ g₁ ξ) {i : ℕ} (hi : c ≤ i) : s5F g�
   exact Prod.ext (Subgroup.mem_bot.mp h1.1) (Subgroup.mem_bot.mp h1.2)
 
 /-- Every `F_j` normalises `F_n`. -/
-theorem s5F_le_normalizer [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp : 0 < p)
-    (j n : ℕ) : s5F g₀ g₁ ξ j ≤ (s5F g₀ g₁ ξ n).normalizer := by
-  refine s5M_le (fun h _ _ => s5_mem_normalizer fun x hx =>
+theorem s5F_le_Nz [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp : 0 < p)
+    (j n : ℕ) : s5F g₀ g₁ ξ j ≤ s5Nz (s5F g₀ g₁ ξ n) := by
+  refine s5M_le (fun h _ _ => s5_mem_Nz.mpr fun x hx =>
     s5_thm52_conj Hy hp (k := n) (t := n + ξ) (by omega) h hx)
-    (fun y hy => s5_mem_normalizer fun x hx => ?_)
+    (fun y hy => s5_mem_Nz.mpr fun x hx => ?_)
   have e : y * x * y⁻¹ = ⁅y, x⁆ * x := by
     simp only [commutatorElement_def]
     group
@@ -1061,11 +1076,11 @@ theorem s5F_le_normalizer [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ 
 /-- Proposition 5.4: `⁅F_a, F_b⁆ ≤ F_{a+b+1}` (0-based; the paper's `[F_i, F_j] ≤ F_{i+j}`). -/
 theorem s5_prop54 [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp : 0 < p) (α β : ℕ) :
     ⁅s5F g₀ g₁ ξ α, s5F g₀ g₁ ξ β⁆ ≤ s5F g₀ g₁ ξ (α + β + 1) := by
-  have hNA := s5F_le_normalizer Hy hp α (α + β + 1)
-  have hNB := s5F_le_normalizer Hy hp β (α + β + 1)
+  have hNA := s5F_le_Nz Hy hp α (α + β + 1)
+  have hNB := s5F_le_Nz Hy hp β (α + β + 1)
   -- `T y` : the `x` normalising `F_{α+β+1}` with `⁅x, y⁆ ∈ F_{α+β+1}`
   let T : G₀ × G₁ → Subgroup (G₀ × G₁) := fun y =>
-    { carrier := {x | x ∈ (s5F g₀ g₁ ξ (α + β + 1)).normalizer ∧
+    { carrier := {x | x ∈ s5Nz (s5F g₀ g₁ ξ (α + β + 1)) ∧
         ⁅x, y⁆ ∈ s5F g₀ g₁ ξ (α + β + 1)}
       one_mem' := ⟨Subgroup.one_mem _, by simp⟩
       mul_mem' := by
@@ -1075,7 +1090,7 @@ theorem s5_prop54 [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp 
           simp only [commutatorElement_def]
           group
         rw [e]
-        exact Subgroup.mul_mem _ ((Subgroup.mem_normalizer_iff.mp hx1 _).mp hc2) hc1
+        exact Subgroup.mul_mem _ (s5_mem_Nz.mp hx1 _ hc2) hc1
       inv_mem' := by
         rintro x ⟨hx, hc⟩
         refine ⟨Subgroup.inv_mem _ hx, ?_⟩
@@ -1083,12 +1098,11 @@ theorem s5_prop54 [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp 
           simp only [commutatorElement_def]
           group
         rw [e]
-        exact (Subgroup.mem_normalizer_iff.mp (Subgroup.inv_mem _ hx) _).mp
-          (Subgroup.inv_mem _ hc) }
-  have hT : ∀ x y, x ∈ T y ↔ x ∈ (s5F g₀ g₁ ξ (α + β + 1)).normalizer ∧
+        exact s5_mem_Nz.mp (Subgroup.inv_mem _ hx) _ (Subgroup.inv_mem _ hc) }
+  have hT : ∀ x y, x ∈ T y ↔ x ∈ s5Nz (s5F g₀ g₁ ξ (α + β + 1)) ∧
       ⁅x, y⁆ ∈ s5F g₀ g₁ ξ (α + β + 1) := fun _ _ => Iff.rfl
   let U : G₀ × G₁ → Subgroup (G₀ × G₁) := fun x =>
-    { carrier := {y | y ∈ (s5F g₀ g₁ ξ (α + β + 1)).normalizer ∧
+    { carrier := {y | y ∈ s5Nz (s5F g₀ g₁ ξ (α + β + 1)) ∧
         ⁅x, y⁆ ∈ s5F g₀ g₁ ξ (α + β + 1)}
       one_mem' := ⟨Subgroup.one_mem _, by simp⟩
       mul_mem' := by
@@ -1098,7 +1112,7 @@ theorem s5_prop54 [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp 
           simp only [commutatorElement_def]
           group
         rw [e]
-        exact Subgroup.mul_mem _ hc1 ((Subgroup.mem_normalizer_iff.mp hy1 _).mp hc2)
+        exact Subgroup.mul_mem _ hc1 (s5_mem_Nz.mp hy1 _ hc2)
       inv_mem' := by
         rintro y ⟨hy, hc⟩
         refine ⟨Subgroup.inv_mem _ hy, ?_⟩
@@ -1106,9 +1120,8 @@ theorem s5_prop54 [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp 
           simp only [commutatorElement_def]
           group
         rw [e]
-        exact (Subgroup.mem_normalizer_iff.mp (Subgroup.inv_mem _ hy) _).mp
-          (Subgroup.inv_mem _ hc) }
-  have hU : ∀ x y, y ∈ U x ↔ y ∈ (s5F g₀ g₁ ξ (α + β + 1)).normalizer ∧
+        exact s5_mem_Nz.mp (Subgroup.inv_mem _ hy) _ (Subgroup.inv_mem _ hc) }
+  have hU : ∀ x y, y ∈ U x ↔ y ∈ s5Nz (s5F g₀ g₁ ξ (α + β + 1)) ∧
       ⁅x, y⁆ ∈ s5F g₀ g₁ ξ (α + β + 1) := fun _ _ => Iff.rfl
   have hprodA := s5M_le_prod (g₀ := g₀) (g₁ := g₁) (k := α) (t := α + ξ) (by omega)
     Hy.S₀.mem Hy.S₁.mem
@@ -1188,14 +1201,15 @@ theorem s5F_nseries [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (h
 /-- `∂(x⁰, x¹) = [w⁻¹ x¹] ∈ L¹_n`, `w` the Sims word in `G¹` with the coordinates of `x⁰`;
 for a pair matched below excess `ξ` in degree `i` and `n = i + ξ` this is
 `π_n(x¹) - π_n(x⁰)` under the identification (57) (`s5_dlt_coord`). -/
-noncomputable def s5Dlt (S₀ : SimsGenSet p a g₀) (n : ℕ) (x : G₀ × G₁) : GrL (lcs G₁) n :=
+noncomputable def s5Dlt (g₁ : SimsIdx c r → G₁) (S₀ : SimsGenSet p a g₀) (n : ℕ) (x : G₀ × G₁) :
+    GrL (lcs G₁) n :=
   grOf (lcs G₁) n ((fullProd g₁ (fun h => (S₀.nf.coord x.1 h : ℕ)))⁻¹ * x.2)
 
 /-- Any partner matched through layer `n` computes `∂`. -/
 theorem s5_dlt_witness [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp : 0 < p) {i : ℕ}
     {x : G₀ × G₁} (hx : x ∈ s5F g₀ g₁ ξ i) {w : G₁}
     (hw : (x.1, w) ∈ s5M g₀ g₁ i (i + ξ + 1)) :
-    s5Dlt Hy.S₀ (i + ξ) x = grOf (lcs G₁) (i + ξ) (w⁻¹ * x.2) := by
+    s5Dlt g₁ Hy.S₀ (i + ξ) x = grOf (lcs G₁) (i + ξ) (w⁻¹ * x.2) := by
   have hm := Subgroup.mem_prod.mp (s5M_le_prod (by omega) Hy.S₀.mem Hy.S₁.mem hx)
   have hw0 := s5_partner Hy hp (t := i + ξ + 1) hm.1
   have h1 : (fullProd g₁ (fun h => (Hy.S₀.nf.coord x.1 h : ℕ)))⁻¹ * w ∈ lcs G₁ (i + ξ + 1) :=
@@ -1216,14 +1230,14 @@ theorem s5_dlt_witness [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ)
     grOf_of_mem_succ nseries_lcs h1, zero_add]
 
 theorem s5_dlt_one [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp : 0 < p) (i : ℕ) :
-    s5Dlt Hy.S₀ (i + ξ) (1 : G₀ × G₁) = 0 := by
+    s5Dlt g₁ Hy.S₀ (i + ξ) (1 : G₀ × G₁) = 0 := by
   rw [s5_dlt_witness Hy hp (i := i) (Subgroup.one_mem _) (w := 1) (Subgroup.one_mem _)]
   simp [grOf_one]
 
 /-- Proposition 5.3: `∂_{i,ξ}` is additive on `F_i`. -/
 theorem s5_dlt_mul [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp : 0 < p) {i : ℕ}
     {x y : G₀ × G₁} (hx : x ∈ s5F g₀ g₁ ξ i) (hy : y ∈ s5F g₀ g₁ ξ i) :
-    s5Dlt Hy.S₀ (i + ξ) (x * y) = s5Dlt Hy.S₀ (i + ξ) x + s5Dlt Hy.S₀ (i + ξ) y := by
+    s5Dlt g₁ Hy.S₀ (i + ξ) (x * y) = s5Dlt g₁ Hy.S₀ (i + ξ) x + s5Dlt g₁ Hy.S₀ (i + ξ) y := by
   have hmx := Subgroup.mem_prod.mp (s5M_le_prod (by omega) Hy.S₀.mem Hy.S₁.mem hx)
   have hmy := Subgroup.mem_prod.mp (s5M_le_prod (by omega) Hy.S₀.mem Hy.S₁.mem hy)
   obtain ⟨wx, hwx⟩ : ∃ w, w = fullProd g₁ (fun h => (Hy.S₀.nf.coord x.1 h : ℕ)) := ⟨_, rfl⟩
@@ -1260,7 +1274,7 @@ theorem s5_dlt_mul [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp
 /-- Proposition 5.3: `∂_{i,ξ}` maps inverses to negatives. -/
 theorem s5_dlt_inv [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp : 0 < p) {i : ℕ}
     {x : G₀ × G₁} (hx : x ∈ s5F g₀ g₁ ξ i) :
-    s5Dlt Hy.S₀ (i + ξ) x⁻¹ = - s5Dlt Hy.S₀ (i + ξ) x := by
+    s5Dlt g₁ Hy.S₀ (i + ξ) x⁻¹ = - s5Dlt g₁ Hy.S₀ (i + ξ) x := by
   have h := s5_dlt_mul Hy hp (Subgroup.inv_mem _ hx) hx
   rw [inv_mul_cancel, s5_dlt_one Hy hp i] at h
   exact (neg_eq_of_add_eq_zero_left h.symm).symm
@@ -1268,7 +1282,7 @@ theorem s5_dlt_inv [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp
 /-- The kernel of `∂_{i,ξ}` consists of the pairs matched below excess `ξ + 1`. -/
 theorem s5_dlt_eq_zero_iff [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp : 0 < p) {i : ℕ}
     {x : G₀ × G₁} (hx : x ∈ s5F g₀ g₁ ξ i) :
-    s5Dlt Hy.S₀ (i + ξ) x = 0 ↔ x ∈ s5F g₀ g₁ (ξ + 1) i := by
+    s5Dlt g₁ Hy.S₀ (i + ξ) x = 0 ↔ x ∈ s5F g₀ g₁ (ξ + 1) i := by
   have hm := Subgroup.mem_prod.mp (s5M_le_prod (by omega) Hy.S₀.mem Hy.S₁.mem hx)
   have hp0 := s5_partner Hy hp (t := i + ξ + 1) hm.1
   have hz : (fullProd g₁ (fun h => (Hy.S₀.nf.coord x.1 h : ℕ)))⁻¹ * x.2 ∈ lcs G₁ (i + ξ) :=
