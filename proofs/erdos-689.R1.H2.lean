@@ -299,7 +299,7 @@ open FourierTransform Real Complex MeasureTheory Filter Topology BoundedContinuo
   SchwartzMap VectorFourier BigOperators
 local instance {E : Type*} : Coe (E → ℝ) (E → ℂ) := ⟨fun f n => f n⟩
 section lemmas
-@[simp] theorem nnnorm_eq_of_mem_circle (z : Circle) : ‖z.val‖₊ = 1 := NNReal.coe_eq_one.mp (by simp)
+@[simp] theorem nnnorm_eq_of_mem_circle (z : Circle) : ‖z.val‖₊ = 1 := NNReal.coe_eq_one.mp (Circle.norm_coe z)
 @[simp] theorem nnnorm_circle_smul (z : Circle) (s : ℂ) : ‖z • s‖₊ = ‖s‖₊ := by
   simp [show z • s = z.val * s from rfl]
 @[simp] lemma F_neg {f : ℝ → ℂ} {u : ℝ} : 𝓕 (fun x => -f x) u = - 𝓕 f u := by
@@ -502,9 +502,9 @@ lemma second_fourier_integrable_aux1 (hcont : Measurable ψ) (hsupp : Integrable
   intro ν
   constructor
   · apply Measurable.aestronglyMeasurable
-
-    simp only [neg_mul, ofReal_exp, ofReal_neg, ofReal_mul, ofReal_sub, ofReal_one,
-      Multiplicative.ofAdd, Equiv.coe_fn_mk, smul_eq_mul]
+    change Measurable (Function.uncurry fun (u : ℝ) (a : ℝ) ↦ ((rexp (-u * (σ' - 1))) : ℂ) •
+      (𝐞 (-(a * (u / (2 * π)))) : ℂ) • ψ a)
+    simp only [neg_mul, ofReal_exp, ofReal_neg, ofReal_mul, ofReal_sub, ofReal_one, smul_eq_mul]
     fun_prop
   · let f1 : ℝ → ENNReal := fun a1 ↦ ‖cexp (-(↑a1 * (↑σ' - 1)))‖ₑ
     let f2 : ℝ → ENNReal := fun a2 ↦ ‖ψ a2‖ₑ
@@ -549,7 +549,7 @@ lemma second_fourier (hcont : Measurable ψ) (hsupp : Integrable ψ)
     lhs
     enter [2]
     ext a
-    rw [AddChar.coe_mk, Submonoid.mk_smul, smul_eq_mul]
+    change cexp (↑(2 * π * -(t * (a / (2 * π)))) * I) * ↑(rexp (-a * (σ' - 1)))
   push_cast
   simp_rw [← Complex.exp_add]
   have (u : ℝ) :
@@ -602,7 +602,8 @@ lemma W21.integrable_fourier (ψ : W21) (hc : c ≠ 0) :
   have l1 (C) : Integrable (fun u ↦ C / (1 + (u / c) ^ 2)) volume := by
     simpa using! (integrable_inv_one_add_sq.comp_div hc).const_mul C
   have l2 : AEStronglyMeasurable (fun u ↦ 𝓕 (ψ : ℝ → ℂ) (u / c)) volume := by
-    apply Continuous.aestronglyMeasurable ; fun_prop
+    apply Continuous.aestronglyMeasurable
+    exact (continuous_FourierIntegral ψ).comp (continuous_id.div_const c)
   obtain ⟨C, h⟩ := decay_bounds_cor ψ
   apply @Integrable.mono' ℝ ℂ _ volume _ _ (fun u => C / (1 + (u / c) ^ 2)) (l1 C) l2 ?_
   apply Eventually.of_forall (fun x => h _)
@@ -946,7 +947,7 @@ lemma nnabla_bound_aux {x : ℝ} (hx : 0 < x) :
       gcongr <;> simp [Real.log_nonneg, *]
     filter_upwards [l2, l3, e3] with n e1 e2 e3
     simp_rw [one_mul]
-    gcongr
+    exact norm_lt_norm_of_nonneg _ _ (inv_nonneg.mpr e2.le) (inv_anti₀ e1 e3)
 
   have l6 : (fun n => d (n + 1) - d n) =O[atTop] (fun n => (Real.log n) ^ 2) := by
     simpa [d, nabla] using! (nnabla_mul_log_sq ((2 * π) ^ 2) hx)
@@ -1182,12 +1183,14 @@ lemma limiting_cor_aux {f : ℝ → ℂ} : Tendsto (fun x : ℝ ↦ ∫ t, f t *
 
   simp_rw [tendsto_congr' l2]
   convert_to Tendsto (fun x => 𝓕 f (-Real.log x / (2 * π))) atTop (𝓝 0)
-  · ext ; congr ; ext
-    simp only [← ofReal_mul, mul_comm (f _), fourierChar, Circle.exp, ContinuousMap.coe_mk,
-      innerₗ_apply_apply, RCLike.inner_apply, conj_trivial, AddChar.coe_mk, mul_neg, ofReal_neg,
-      neg_mul]
-    congr
-    rw [← neg_mul] ; congr ; norm_cast ; field_simp
+  · ext x
+    rw [Real.fourier_real_eq]
+    congr 1; ext t
+    rw [Circle.smul_def, Real.fourierChar_apply, smul_eq_mul, mul_comm (f t)]
+    have hπ : (π : ℂ) ≠ 0 := ofReal_ne_zero.mpr pi_ne_zero
+    have e : ((2 * π * -(t * (-Real.log x / (2 * π))) : ℝ) : ℂ) = ↑(Real.log x) * ↑t := by
+      push_cast; field_simp <;> ring
+    rw [e]
   refine (Real.zero_at_infty_fourier f).comp <| Tendsto.mono_right ?_ _root_.atBot_le_cocompact
   exact (tendsto_neg_atBot_iff.mpr tendsto_log_atTop).atBot_mul_const (inv_pos.mpr two_pi_pos)
 lemma limiting_cor (ψ : CS 2 ℂ) (hf : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm f σ')) (hcheby : cheby f)
@@ -1594,7 +1597,8 @@ lemma bound_I2 (x : ℝ) (ψ : W21) :
     exact (l3.const_mul _).integrableOn
   have l1 : IntegrableOn (fun i ↦ ‖𝓕 (ψ : ℝ → ℂ) (i / (2 * π))‖) (Ici (-Real.log x)) := by
     refine ((l3.const_mul (W21.norm ψ)).mono' ?_ ?_).integrableOn
-    · apply Continuous.aestronglyMeasurable ; fun_prop
+    · apply Continuous.aestronglyMeasurable
+      exact ((continuous_FourierIntegral ψ).comp (continuous_id.div_const _)).norm
     · simp only [norm_norm, key] ; simp
   have l5 : 0 ≤ᵐ[volume] fun a ↦ (1 + (a / (2 * π)) ^ 2)⁻¹ := by
     apply Eventually.of_forall ; intro x ; positivity
@@ -2218,7 +2222,10 @@ theorem limiting_fourier_lim2_gt_zero (A : ℝ) (ψ : W21) (hx : 0 < x) :
         (𝓝[>] 1) (𝓝 (A * ∫ u in Ici (-Real.log x), 𝓕 (ψ : ℝ → ℂ) (u / (2 * π)))) := by
   obtain ⟨C, hC⟩ := decay_bounds_cor ψ
   refine Tendsto.mul ?_ (tendsto_integral_filter_of_dominated_convergence _
-    (.of_forall fun _ ↦ (by continuity : Continuous _).aestronglyMeasurable) ?_
+    (.of_forall fun _ ↦ Continuous.aestronglyMeasurable (by
+      refine Continuous.mul ?_ ?_
+      · fun_prop
+      · exact (continuous_FourierIntegral ψ).comp (continuous_id.div_const _))) ?_
     (limiting_fourier_lim2_aux x C) (.of_forall fun u ↦ ?_))
   · suffices Tendsto (fun σ' : ℝ ↦ x ^ (1 - σ')) (𝓝[>] 1) (𝓝 1) by
       simpa using ((continuous_ofReal.tendsto 1).comp this).const_mul ↑A
@@ -3186,31 +3193,7 @@ lemma crude_upper_bound
 lemma Real.fourierIntegral_convolution {f g : ℝ → ℂ} (hf : Integrable f) (hg : Integrable g) :
     𝓕 (convolution f g (ContinuousLinearMap.mul ℂ ℂ) volume) = 𝓕 f * 𝓕 g := by
   ext y
-  simp only [Pi.mul_apply, FourierTransform.fourier, MeasureTheory.convolution,
-    VectorFourier.fourierIntegral, ContinuousLinearMap.mul_apply']
-  have h_int : Integrable (fun p : ℝ × ℝ ↦ 𝐞 (-(y * p.1)) • (f p.2 * g (p.1 - p.2))) := by
-    simp only [Circle.smul_def, smul_eq_mul]
-    refine (Integrable.convolution_integrand (ContinuousLinearMap.mul ℂ ℂ) hf hg).bdd_mul
-      (c := 1) ?_ ?_
-    · exact (by continuity : Continuous _).aestronglyMeasurable
-    · filter_upwards with p; simp
-  calc ∫ v, 𝐞 (-(y * v)) • ∫ t, f t * g (v - t)
-      = ∫ v, ∫ t, 𝐞 (-(y * v)) • (f t * g (v - t)) := by
-        simp only [Circle.smul_def, smul_eq_mul, ← integral_const_mul]
-    _ = ∫ t, ∫ v, 𝐞 (-(y * v)) • (f t * g (v - t)) := integral_integral_swap h_int
-    _ = ∫ t, f t • ∫ v, 𝐞 (-(y * v)) • g (v - t) := by
-        simp only [Circle.smul_def, smul_eq_mul, mul_left_comm, integral_const_mul]
-    _ = ∫ t, f t • ∫ u, 𝐞 (-(y * (u + t))) • g u := by
-        congr 1; ext t
-        rw [← integral_add_right_eq_self (fun v ↦ 𝐞 (-(y * v)) • g (v - t)) t]; simp
-    _ = ∫ t, f t • ∫ u, (𝐞 (-(y * t)) * 𝐞 (-(y * u))) • g u := by
-        congr 2 with t; congr 1
-        simp only [mul_add, neg_add, mul_comm, Real.fourierChar.map_add_eq_mul]
-    _ = ∫ t, 𝐞 (-(y * t)) • f t • ∫ u, 𝐞 (-(y * u)) • g u := by
-        congr 1; ext t
-        simp only [mul_smul, Circle.smul_def, smul_eq_mul, integral_const_mul]; ring
-    _ = (∫ t, 𝐞 (-(y * t)) • f t) * ∫ u, 𝐞 (-(y * u)) • g u := by
-        simp only [Circle.smul_def, smul_eq_mul, ← mul_assoc, integral_mul_const]
+  exact Real.fourier_mul_convolution_eq hf hg y
 lemma Real.fourierIntegral_conj_neg {f : ℝ → ℂ} (y : ℝ) :
     𝓕 (fun x ↦ conj (f (-x))) y = conj (𝓕 f y) := by
   simp only [fourier_real_eq]
