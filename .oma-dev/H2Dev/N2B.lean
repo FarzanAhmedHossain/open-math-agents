@@ -34,7 +34,9 @@ definitions `Isotropic`, `IsHollowing`, `IsMinHollowing`, `rad`, `valL` of `H2De
   `b(u, v) = 1`, then `det [[I + P(u), P(v)], [Q(u), I + Q(v)]] = 0` (109).  Proof as in the
   paper: hollowing makes the `M` rows of `R_{B, H_{u,v}}` dependent, the last row drops out by
   its first coordinate, and the coordinates along `r(z_i, x)`, `r(z_i, y)` (via the basis `bF` of
-  `F^M` extending the rows) give the block system.
+  `F^M` extending the rows) give the block system.  `det_fromBlocks_schur` (Schur complement,
+  (111)) and `det_one_add_Ru_eq_zero` ((114): `det (I + P(u)) ≠ 0`, `b(u, v) = 1` imply
+  `det (I + R_u(v)) = 0`).
 * Lemma 10.11 (Reed-Muller support): `HasDeg f d` (`f : F_2^n → F_2` is a polynomial function of
   total degree `≤ d`), `suppCard f = |supp f|`; `rm_support` (`f ≠ 0 → 2^(n-d) ≤ |supp f|`, the
   minimum distance of `RM(d, n)`, by induction on `n` via `finSuccEquiv`) and `rm_span`
@@ -1035,6 +1037,38 @@ theorem prop1010 {k : ℕ} (β : Fin M → Matrix (Fin R) (Fin R) F) (hA : ∀ r
   · exact hx_eq j
   · exact hy_eq j
 
+/-- Schur complement form of (109): if `det (I + P(u)) ≠ 0`, then
+`F(u, v) = det (I + P(u)) · det (I + R_u(v))` with `R_u(v) = Q(v) - G_u P(v)` and
+`G_u = Q(u) (I + P(u))⁻¹` (111). -/
+theorem det_fromBlocks_schur {k : ℕ} (Pu Pv Qu Qv : Matrix (Fin k) (Fin k) F)
+    (h : (1 + Pu).det ≠ 0) :
+    (Matrix.fromBlocks (1 + Pu) Pv Qu (1 + Qv)).det =
+      (1 + Pu).det * (1 + (Qv - Qu * (1 + Pu)⁻¹ * Pv)).det := by
+  letI := Matrix.invertibleOfIsUnitDet (1 + Pu) (isUnit_iff_ne_zero.2 h)
+  rw [Matrix.det_fromBlocks₁₁, Matrix.invOf_eq_nonsing_inv, add_sub_assoc]
+
+/-- (114): for `u` with `det (I + P(u)) ≠ 0` (`u ∈ S_0` over `F_2`) and `b(u, v) = 1`,
+`det (I + R_u(v)) = 0`, where `R_u(v) = Q(v) - Q(u) (I + P(u))⁻¹ P(v)`. -/
+theorem det_one_add_Ru_eq_zero {k : ℕ} (β : Fin M → Matrix (Fin R) (Fin R) F)
+    (hA : ∀ r, IsAltMat (β r))
+    (hhol : IsHollowing (Submodule.span F (Set.range β)) (k + 2)) (i0 : Fin M)
+    {H X0 : Submodule F (Fin R → F)} (hiso : Isotropic (β i0) H)
+    {z : Fin k → (Fin R → F)} {x y : Fin R → F}
+    (hli : LinearIndependent F (hBasis z x y))
+    (hsp : Submodule.span F (Set.range (hBasis z x y)) = H)
+    (hrli : LinearIndependent F (rowFam β z x y))
+    (hrsp : Submodule.span F (Set.range (rowFam β z x y)) = V0 i0)
+    (hX0 : X0 ≤ perpA (β i0) H) (hX0H : X0 ⊓ H = ⊥)
+    (w : Fin k → (X0 →ₗ[F] (Fin M → F))) (P Q : X0 →ₗ[F] Matrix (Fin k) (Fin k) F)
+    (hw : ∀ j u, w j u ∈ Wsp β z)
+    (hrep : ∀ j (u : X0), valL β (z j) u =
+      w j u + ∑ i, P u i j • valL β (z i) x + ∑ i, Q u i j • valL β (z i) y)
+    (u v : X0) (hdet : (1 + P u).det ≠ 0) (huv : bfL (u : Fin R → F) v (β i0) = 1) :
+    (1 + (Q v - Q u * (1 + P u)⁻¹ * P v)).det = 0 := by
+  have h := prop1010 β hA hhol i0 hiso hli hsp hrli hrsp hX0 hX0H w P Q hw hrep u v huv
+  rw [det_fromBlocks_schur _ _ _ _ hdet] at h
+  exact (mul_eq_zero.1 h).resolve_left hdet
+
 end Prop1010
 
 /-! ### Lemma 10.11 (Reed-Muller support) -/
@@ -1277,15 +1311,5 @@ theorem rm_span (n d : ℕ) (f : (Fin n → ZMod 2) → ZMod 2) (hf : HasDeg f d
 
 end ReedMuller
 
-
-#print axioms prop102
-#print axioms prop105
-#print axioms exists_prop105_data
-#print axioms lemma107
-#print axioms lemma108
-#print axioms lemma109
-#print axioms prop1010
-#print axioms rm_support
-#print axioms rm_span
 
 end OMA.SimsLite.N2B
