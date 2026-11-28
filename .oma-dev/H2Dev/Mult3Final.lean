@@ -555,5 +555,3 @@ end M3FRedA
 
 end OMA.SimsLite
 
-#print axioms OMA.SimsLite.mult3_redA_H2
-#print axioms OMA.SimsLite.Mult3.m3f_cnt3Classes_le_sum
