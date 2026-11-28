@@ -229,7 +229,7 @@ lemma m3t_kc_mod {r1 r2 s : ℕ} {K : Submodule (ZMod p) (Fin r1 → ZMod p)} {P
         · rw [if_pos h1, if_pos h1, hag j t' (mem_m3tPc.mpr ⟨h1, hj⟩) htP]
         · by_cases h2 : t' < j
           · have hq : (t', j) ∈ m3tPc r1 s :=
-              mem_m3tPc.mpr ⟨h2, by have := Fin.lt_def.mp h2; omega⟩
+              mem_m3tPc.mpr ⟨h2, show (t' : ℕ) < s by have := Fin.lt_def.mp h2; omega⟩
             have hjP : j ∉ P := fun hjP => by have := hP j hjP; omega
             rw [if_neg h1, if_pos h2, if_neg h1, if_pos h2, hag t' j hq hjP]
           · rw [if_neg h1, if_neg h2, if_neg h1, if_neg h2]
@@ -389,8 +389,8 @@ lemma m3t_exp_eq (s2 r2 Pc X β : ℕ) (h1 : r2 ≤ Pc) (h2 : β ≤ s2) :
     s2 * (Pc - r2) + ((Pc + X - Pc) * s2 - X * β) = (Pc + X - r2) * s2 - X * β := by
   obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le h1
   obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le h2
-  have e1 : r2 + e + X - (r2 + e) = X := Nat.add_sub_cancel_left
-  have e2 : r2 + e - r2 = e := Nat.add_sub_cancel_left
+  have e1 : r2 + e + X - (r2 + e) = X := by omega
+  have e2 : r2 + e - r2 = e := by omega
   have e3 : r2 + e + X - r2 = e + X := by omega
   have e4 : X * (β + c) - X * β = X * c := by
     rw [show X * (β + c) = X * c + X * β by ring, Nat.add_sub_cancel]
@@ -529,8 +529,8 @@ theorem m3t_realizedCBK_ncard_le {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Se
   have hψ : (fun x : LfLeadT D h2 =>
       fun q : ↥(m3tPc (fibRk D (lfI0 h2)) D.2.1.val) => x.1 q.1.1 q.1.2) '' ΛK =
       (fun x : Fin (fibRk D (lfI0 h2)) → Fin (fibRk D (lfI0 h2)) → Fin (fibRk D (lfI1 h2)) → ℕ =>
-        fun q : ↥(m3tPc (fibRk D (lfI0 h2)) D.2.1.val) => x q.1.1 q.1.2) '' (Prod.fst '' ΛK) :=
-    (Set.image_image _ _ _).symm
+        fun q : ↥(m3tPc (fibRk D (lfI0 h2)) D.2.1.val) => x q.1.1 q.1.2) '' (Prod.fst '' ΛK) := by
+    rw [Set.image_image]
   rw [← hψ, hDcard] at himgc
   -- the pair counts
   have hPcard := m3t_card_Pc (fibRk D (lfI0 h2)) D.2.1.val
@@ -861,7 +861,7 @@ theorem SimsGen.m3t_kc [Fact p.Prime] (hp : p.Prime) (hS : SimsGen p u d X r) {m
       intro y
       conv_lhs => rw [← bV.sum_equivFun y]
       rw [map_sum, map_sum]
-      simp only [map_smul, Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.smul_apply,
+      simp only [map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply,
         smul_eq_mul, Alt2.matTuple]
       exact Finset.sum_congr rfl fun t _ => mul_comm _ _
     rw [heq]
@@ -916,7 +916,7 @@ theorem m3t_strat_ncard_le {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set Fini
         p ^ (((fibRk D (lfI0 h2)).choose 2 - fibRk D (lfI1 h2)) *
           ∑ v, fibAk D ⟨lfI2 h2, v⟩)) := by
   classical
-  haveI : NeZero p := ⟨hp.ne_zero⟩
+  have : NeZero p := ⟨hp.ne_zero⟩
   have : Finite (Submodule (ZMod p) (Fin (fibRk D (lfI0 h2)) → ZMod p)) := m3t_finite_submodule
   set R := (∑ β ∈ (Finset.range (min (∑ v, fibAk D ⟨lfI1 h2, v⟩)
           (∑ v, fibAk D ⟨lfI2 h2, v⟩) + 1)).filter
@@ -952,7 +952,7 @@ theorem m3t_strat_ncard_le {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set Fini
     calc IB.card = (realizedB hp T D).ncard :=
           (Set.ncard_eq_toFinset_card _ (Set.toFinite (realizedB hp T D))).symm
       _ ≤ _ := (ncard_realizedB_le hp T D).trans
-      (liqiao_thm_3_1 D.1.val (fibRk D) (fibAk D) (fibAk_pos D))
+            (liqiao_thm_3_1 (p := p) D.1.val (fibRk D) (fibAk D) (fibAk_pos D))
   calc (m3tE hp T D h2 k).ncard * p ^ (D.2.1.val * k * fibRk D (lfI1 h2))
       ≤ (∑ B ∈ IB, ∑ K ∈ IK, (m3tRealizedCBK hp T D h2 B K).ncard) *
           p ^ (D.2.1.val * k * fibRk D (lfI1 h2)) := by
@@ -1063,7 +1063,7 @@ theorem m3t_mult_count [Fact p.Prime] (hp : p.Prime) {G : Type} [Group G] [Finit
     Nat.card (ZMod p) ^ (finrank (ZMod p) Z * (finrank (ZMod p) Z - 1)) ≤
       Nat.card (Set.range F) * Nat.card (ZMod p) ^ (finrank (ZMod p) Z *
         finrank (ZMod p) (Mult3.coreCent (lamLin (p := p) (G := G)) (Mult3.coreImg (p := p) u))) := by
-  haveI : NeZero p := ⟨hp.ne_zero⟩
+  have : NeZero p := ⟨hp.ne_zero⟩
   have : Finite (VQ p G) := Finite.of_surjective _ piV_surjective
   have : Finite (Additive (VQ p G)) := inferInstance
   have : Module.Finite (ZMod p) (Additive (VQ p G)) := inferInstance
@@ -1115,7 +1115,7 @@ theorem m3t_classes_mul_le {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (D :
   rcases T.eq_empty_or_nonempty with hT0 | ⟨G0, -⟩
   · rw [hT0, Set.image_empty, Set.ncard_empty, Nat.zero_mul]
     exact Nat.zero_le _
-  haveI : Nonempty FiniteGrp.{0} := ⟨G0⟩
+  have : Nonempty FiniteGrp.{0} := ⟨G0⟩
   set Q := Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) '' T with hQdef
   rcases Q.finite_or_infinite with hQf | hQi
   swap
