@@ -55,9 +55,11 @@ core-centraliser equations `Σ_t β_v(j, t) w_t = 0` for all `w ∈ K`, all core
   `Z` of its image `U` in `V`, every ordered basis `x` of `Z` gives a Sims generating set with core
   `u`, layer-0 generators at `s + l` lifting `x l`, and layer-1 generators independent of `x`
   (`m3t_sims_gen_of_L0`: `sims_gen_of_core` with an arbitrary layer 0; `m3t_sLay_congr`).
-  `m3t_exists_family_data`: such `u`, `Z` exist, with `dim Z + s = r1` (so `z = r1 - s`).
+  `m3t_exists_family_data`: such `u`, `Z` exist, with `dim Z + s = r1` (so `z = r1 - s`) and
+  `dim coreCent + s ≤ r1` (so `k ≤ r1 - s`, the range of `k` in H2).
 * `m3t_mult_count_full`, `m3t_group_codes`: the family gives a set `P` of full codes of `G` in
-  `m3tEfull hp T k` (`k = dim` core centraliser) with `p ^ (z (z - 1)) ≤ #P · p ^ (z k)`.
+  `m3tEfull hp T s k` (core size `s = simsRank G`, `k = dim` core centraliser) with
+  `p ^ (z (z - 1)) ≤ #P · p ^ (z k)`.
 * `m3t_classes_mul_le_full`, `m3tEfull_ncard_le`, `m3t_classes_mult` (THE MULTIPLICITY CLASS COUNT):
   `#classes(T) · p ^ (z (z - 1)) ≤ (Σ_D #m3tED hp T k D) · p ^ (z k)`, and `m3tED hp T k D =
   m3tE hp T D h2 k` (`m3tED_eq`), empty for `D` with fewer than three layers.
@@ -1482,7 +1484,10 @@ theorem m3t_exists_family_data [Finite G] {p m : ℕ} [Fact p.Prime] (hp : p.Pri
       ∃ Z : Submodule (ZMod p) (Additive (VQ p G)),
         Z ⊓ Mult3.coreImg (p := p) (fun j : Fin (simsRank G) => u j.val) = ⊥ ∧
         Z ⊔ Mult3.coreImg (p := p) (fun j : Fin (simsRank G) => u j.val) = ⊤ ∧
-        finrank (ZMod p) Z + simsRank G = Group.rank G := by
+        finrank (ZMod p) Z + simsRank G = Group.rank G ∧
+        finrank (ZMod p) (Mult3.coreCent (lamLin (p := p) (G := G))
+          (Mult3.coreImg (p := p) (fun j : Fin (simsRank G) => u j.val))) + simsRank G ≤
+          Group.rank G := by
   have hpg : IsPGroup p G := IsPGroup.of_card hG
   have : Finite (VQ p G) := Finite.of_surjective _ piV_surjective
   have : Finite (Additive (VQ p G)) := inferInstance
@@ -1509,7 +1514,9 @@ theorem m3t_exists_family_data [Finite G] {p m : ℕ} [Fact p.Prime] (hp : p.Pri
   have hfr : finrank (ZMod p) (Additive (VQ p G)) = Group.rank G :=
     Nat.pow_right_injective hp.two_le
       ((card_eq_pow_finrank_elemQ (p := p) (pPhi p G)).symm.trans (card_V hpg))
-  refine ⟨hs2, u, hstrict, hW, hind, Z, hZ.symm.inf_eq_bot, hZ.symm.sup_eq_top, ?_⟩
+  have hkr := Mult3.group_finrank_coreCent_le (p := p) hpg
+    (fun j : Fin (simsRank G) => u j.val) hcore' rfl
+  refine ⟨hs2, u, hstrict, hW, hind, Z, hZ.symm.inf_eq_bot, hZ.symm.sup_eq_top, ?_, hkr⟩
   omega
 
 end M3tFamily
@@ -1630,9 +1637,10 @@ theorem m3t_classes_mul_le_full {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0})
     _ ≤ (Set.toFinite E).toFinset.card * B := Nat.mul_le_mul_right _ (Finset.card_le_card hsub)
     _ = E.ncard * B := by rw [← Set.ncard_eq_toFinset_card _ (Set.toFinite E)]
 
-/-- The full codes whose commutator array lies in a stratum of dimension `k` (`m3tE`). -/
-def m3tEfull {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) : Set (FullData p m) :=
-  {y | ∃ h2 : 2 < y.1.1.val, y.2 ∈ m3tE hp T y.1 h2 k}
+/-- The full codes with core size `s` whose commutator array lies in a stratum of dimension `k`
+(`m3tE`). -/
+def m3tEfull {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (s k : ℕ) : Set (FullData p m) :=
+  {y | y.1.2.1.val = s ∧ ∃ h2 : 2 < y.1.1.val, y.2 ∈ m3tE hp T y.1 h2 k}
 
 /-- The stratum set of one recorded data `D` (empty unless `D` has three or more layers). -/
 def m3tED {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) (D : RecData m) :
@@ -1650,22 +1658,31 @@ theorem m3tED_eq_empty {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ
   ext y
   exact ⟨fun ⟨h, _⟩ => absurd h h2, fun h => h.elim⟩
 
-theorem m3tEfull_subset {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) :
-    m3tEfull (m := m) hp T k ⊆ ⋃ D ∈ (Finset.univ : Finset (RecData m)),
+/-- The recorded data with core size `s`. -/
+def m3tDs (m s : ℕ) : Finset (RecData m) :=
+  Finset.univ.filter (fun D : RecData m => D.2.1.val = s)
+
+theorem mem_m3tDs {m s : ℕ} {D : RecData m} : D ∈ m3tDs m s ↔ D.2.1.val = s := by
+  unfold m3tDs
+  rw [Finset.mem_filter]
+  exact ⟨fun h => h.2, fun h => ⟨Finset.mem_univ _, h⟩⟩
+
+theorem m3tEfull_subset {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (s k : ℕ) :
+    m3tEfull (m := m) hp T s k ⊆ ⋃ D ∈ m3tDs m s,
       (Sigma.mk D) '' m3tED hp T k D := by
   intro y hy
-  obtain ⟨h2, hy2⟩ := hy
-  refine Set.mem_iUnion₂.mpr ⟨y.1, Finset.mem_univ _, y.2, ⟨h2, hy2⟩, rfl⟩
+  obtain ⟨hs, h2, hy2⟩ := hy
+  refine Set.mem_iUnion₂.mpr ⟨y.1, mem_m3tDs.mpr hs, y.2, ⟨h2, hy2⟩, rfl⟩
 
-/-- The full stratum set is the disjoint union over the recorded data. -/
-theorem m3tEfull_ncard_le {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) :
-    (m3tEfull (m := m) hp T k).ncard ≤ ∑ D : RecData m, (m3tED hp T k D).ncard := by
+/-- The full stratum set is the disjoint union over the recorded data of core size `s`. -/
+theorem m3tEfull_ncard_le {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (s k : ℕ) :
+    (m3tEfull (m := m) hp T s k).ncard ≤ ∑ D ∈ m3tDs m s, (m3tED hp T k D).ncard := by
   classical
-  have hfin : (⋃ D ∈ (Finset.univ : Finset (RecData m)), (Sigma.mk D) '' m3tED hp T k D).Finite :=
+  have hfin : (⋃ D ∈ m3tDs m s, (Sigma.mk D) '' m3tED hp T k D).Finite :=
     Set.Finite.biUnion (Finset.finite_toSet _) fun D _ =>
       Set.Finite.image _ (Set.toFinite (m3tED hp T k D))
-  have h1 := Set.ncard_le_ncard (m3tEfull_subset hp T k) hfin
-  have h2 := m3t_ncard_biUnion_le (Finset.univ : Finset (RecData m))
+  have h1 := Set.ncard_le_ncard (m3tEfull_subset hp T s k) hfin
+  have h2 := m3t_ncard_biUnion_le (m3tDs m s)
     (fun D => (Sigma.mk D) '' m3tED hp T k D)
   have h3 : ∀ D : RecData m, ((Sigma.mk D : _ → FullData p m) '' m3tED hp T k D).ncard ≤
       (m3tED hp T k D).ncard :=
@@ -1674,7 +1691,7 @@ theorem m3tEfull_ncard_le {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : 
 
 /-- Group level (Proposition 13.1 + (149)-(150) on the family `S_Z0`): for a Sims core `u` of a
 group `G ∈ T` (`s = simsRank G`) and a complement `Z` of its image in `V`, the codes of the family
-lie in `m3tEfull hp T k` (`k = dim` core centraliser), and they number at least
+lie in `m3tEfull hp T s k` (core size `s`, `k = dim` core centraliser), and they number at least
 `p ^ (z (z - 1) - z k)` (`z = dim Z`). -/
 theorem m3t_group_codes {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set FiniteGrp.{0})
     {G : FiniteGrp.{0}} (hGT : G ∈ T) (hG : Nat.card G = p ^ m) {s : ℕ} (hs : 2 ≤ s)
@@ -1685,7 +1702,7 @@ theorem m3t_group_codes {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set FiniteG
     (hZ : Z ⊓ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊥)
     (hZtop : Z ⊔ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊤)
     (h3 : ∀ y : FullData p m, SimsCode hp m G y → 2 < y.1.1.val) :
-    ∃ P : Set (FullData p m), P ⊆ m3tEfull hp T (finrank (ZMod p) (Mult3.coreCent
+    ∃ P : Set (FullData p m), P ⊆ m3tEfull hp T s (finrank (ZMod p) (Mult3.coreCent
         (lamLin (p := p) (G := G)) (Mult3.coreImg (p := p) (fun j : Fin s => u j.val)))) ∧
       (∀ y ∈ P, SimsCode hp m G y) ∧
       p ^ (finrank (ZMod p) Z * (finrank (ZMod p) Z - 1)) ≤ P.ncard *
@@ -1708,8 +1725,9 @@ theorem m3t_group_codes {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set FiniteG
     obtain ⟨-, c2, -⟩ := (hS x).lf_code hp (hnm x) (hs2 x) (hsum x) (he x)
     have hmem := (hS x).m3t_code_mem_E hp T hGT hpg (hnm x) (hs2 x) (hsum x) (he x) h2
       (hsr.trans ((hds x).symm.trans c2))
+    have hcs : (F x).1.2.1.val = s := c2.symm.trans (hds x)
     rw [hds x] at hmem
-    exact ⟨h2, hmem⟩
+    exact ⟨hcs, h2, hmem⟩
   · rintro _ ⟨x, rfl⟩
     exact hcode x
   · have hcnt := m3t_mult_count_full hp hpg (fun j : Fin s => u j.val) Z s
@@ -1735,7 +1753,12 @@ theorem m3t_group_codes {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set FiniteG
 Corollary 14.1): if every group of `T` has order `p ^ m`, Sims rank `s`, codes with at least three
 layers, and a Sims core `u` with a complement `Z` of its image of dimension `z` and core centraliser
 of dimension `k`, then
-`#classes(T) · p ^ (z (z - 1)) ≤ (Σ_D #m3tED hp T k D) · p ^ (z k)`. -/
+`#classes(T) · p ^ (z (z - 1)) ≤ (Σ_{D, D.s = s} #m3tED hp T k D) · p ^ (z k)`. The sum runs only
+over recorded data of core size `s` (`m3tDs m s`), so every summand can be bounded by
+`m3t_strat_ncard_le` at core size `s`. The multiplicity is `p ^ (z (z - 1) - z k)` rather than
+the paper's `p ^ (z ^ 2 - z k)`: at `z = r1 - s` the final exponent carries an extra `+ (r1 - s)`
+(at most `m`), which the assembler absorbs in the `O(m)` error term. The range `k ≤ r1 - s` comes
+from `m3t_exists_family_data`. -/
 theorem m3t_classes_mult {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set FiniteGrp.{0})
     (s z k : ℕ) (hs : 2 ≤ s)
     (hT : ∀ G ∈ T, Nat.card G = p ^ m ∧ simsRank G = s ∧
@@ -1750,9 +1773,9 @@ theorem m3t_classes_mult {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set Finite
             (Mult3.coreImg (p := p) (fun j : Fin s => u j.val))) = k) :
     (Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) '' T).ncard *
         p ^ (z * (z - 1)) ≤
-      (∑ D : RecData m, (m3tED hp T k D).ncard) * p ^ (z * k) := by
-  refine (m3t_classes_mul_le_full hp T (m3tEfull hp T k) _ _ fun G hG => ?_).trans
-    (Nat.mul_le_mul_right _ (m3tEfull_ncard_le hp T k))
+      (∑ D ∈ m3tDs m s, (m3tED hp T k D).ncard) * p ^ (z * k) := by
+  refine (m3t_classes_mul_le_full hp T (m3tEfull hp T s k) _ _ fun G hG => ?_).trans
+    (Nat.mul_le_mul_right _ (m3tEfull_ncard_le hp T s k))
   obtain ⟨hcard, hsr, h3, u, hstrict, hW, hind, Z, hZ, hZtop, hzz, hkk⟩ := hT G hG
   obtain ⟨P, hPE, hPc, hPA⟩ := m3t_group_codes hp T hG hcard hs hsr u hstrict hW hind Z hZ hZtop h3
   rw [hzz, hkk] at hPA
