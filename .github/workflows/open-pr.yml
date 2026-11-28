@@ -1,6 +1,7 @@
 # Opens an upstream pull request from an already-pushed fork branch, using the PR_PAT secret.
 # Trigger: push to a branch pr-open/** whose tip holds .oma-pr/request.json:
 #   {"head": "<fork branch to propose>", "title": "<PR title>", "body": "<PR body text>"}
+# With "edit": <upstream PR number>, it instead replaces that PR's body with "body" (head/title unused).
 # Nothing is built here; the head branch must already have passed tools/check.sh (cloud-check).
 name: open-pr
 on:
@@ -25,6 +26,11 @@ jobs:
           python3 -I -c 'import json;open("/tmp/body.md","w").write(json.load(open(".oma-pr/request.json"))["body"])'
           [ "$(GH_TOKEN="$PR_PAT" gh api user --jq .login | tr 'A-Z' 'a-z')" = "$(printf '%s' "$OWNER" | tr 'A-Z' 'a-z')" ] \
             || { echo "PR_PAT does not belong to the fork owner"; exit 1; }
+          EDIT=$(python3 -I -c 'import json;print(json.load(open(".oma-pr/request.json")).get("edit",""))')
+          if [ -n "$EDIT" ]; then
+            GH_TOKEN="$PR_PAT" gh pr edit "$EDIT" --repo "$UPSTREAM_REPO" --body-file /tmp/body.md
+            echo "PR_EDITED=https://github.com/$UPSTREAM_REPO/pull/$EDIT"; exit 0
+          fi
           EXISTING=$(GH_TOKEN="$PR_PAT" gh pr list --repo "$UPSTREAM_REPO" --head "$HEAD" --state open --json url --jq '.[0].url // empty')
           if [ -n "$EXISTING" ]; then echo "already open: $EXISTING"; exit 0; fi
           URL=$(GH_TOKEN="$PR_PAT" gh pr create --repo "$UPSTREAM_REPO" --base main --head "$OWNER:$HEAD" --title "$TITLE" --body-file /tmp/body.md)
