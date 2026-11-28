@@ -40,7 +40,7 @@ lemma m3c_coreImg_le [Fact (Nat.Prime 2)] {G : Type} [Group G] {a b : ℕ} (v : 
       have h1 : piV 2 G g = 1 := by
         rw [← MonoidHom.mem_ker, ker_piV]
         exact hg
-      show Additive.ofMul (piV 2 G g) ∈ _
+      show Additive.ofMul (piV 2 G g) ∈ Mult3.coreImg (p := 2) w
       rw [h1, ofMul_one]
       exact Submodule.zero_mem _
   refine Submodule.span_le.2 ?_
@@ -162,7 +162,9 @@ theorem m3c_hypSave : HypSave m3cFam := by
   set IK := (Set.toFinite Gr).toFinset with hIK
   have hsub : X ⊆ ⋃ K ∈ IK, m3tRealizedCBK Nat.prime_two Set.univ D h2 B K := by
     intro C hC
-    obtain ⟨G, -, -, -, -, -, K, hKk, hK, hCK⟩ := hC
+    obtain ⟨G, -, -, hE⟩ := hC
+    obtain ⟨-, h2', hmem⟩ := hE
+    obtain ⟨-, K, hKk, hK, hCK⟩ := hmem
     exact Set.mem_iUnion₂.2 ⟨K, (Set.toFinite _).mem_toFinset.2 ⟨hKk, hK⟩, hCK⟩
   have hb : ∀ K ∈ IK, (m3tRealizedCBK Nat.prime_two Set.univ D h2 B K).ncard *
       2 ^ (s * k * r2) ≤ ∑ β ∈ cnt3Adm s m2 m3, cnt3Aterm r1 r2 s m2 m3 β := by
