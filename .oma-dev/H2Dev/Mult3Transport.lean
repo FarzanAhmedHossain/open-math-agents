@@ -1761,10 +1761,5 @@ theorem m3t_classes_mult {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set Finite
 
 end M3tFull
 
-#print axioms m3t_classes_mult
-#print axioms m3t_strat_ncard_le
-#print axioms m3t_realizedCBK_ncard_le
-#print axioms m3t_exists_family_data
-#print axioms m3t_group_codes
 
 end OMA.SimsLite
