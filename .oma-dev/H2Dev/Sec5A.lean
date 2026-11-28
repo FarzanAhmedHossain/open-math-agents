@@ -845,7 +845,7 @@ lemma s5M_le_prod {k t : ℕ} (hkt : k ≤ t) (hmem₀ : ∀ k, g₀ k ∈ lcs G
     (hmem₁ : ∀ k, g₁ k ∈ lcs G₁ k.1) : s5M g₀ g₁ k t ≤ (lcs G₀ k).prod (lcs G₁ k) :=
   s5M_le (fun h h1 _ => Subgroup.mem_prod.mpr ⟨lcs_antitone h1 (hmem₀ h),
     lcs_antitone h1 (hmem₁ h)⟩)
-    (fun x hx => Subgroup.mem_prod.mpr ⟨lcs_antitone hkt (s5_mem_N.mp hx).1,
+    (fun _ hx => Subgroup.mem_prod.mpr ⟨lcs_antitone hkt (s5_mem_N.mp hx).1,
       lcs_antitone hkt (s5_mem_N.mp hx).2⟩)
 
 lemma s5M_mono_k {k k' t : ℕ} (hk : k ≤ k') : s5M g₀ g₁ k' t ≤ s5M g₀ g₁ k t :=
@@ -1372,13 +1372,6 @@ theorem s5_dlt_coord [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (
 
 end S5Pair
 
-#print axioms s5_thm52_iso
-#print axioms s5_prop54
-#print axioms s5F_nseries
-#print axioms s5_dlt_coord
-#print axioms s5_dlt_mul
-#print axioms s5_dlt_eq_zero_iff
-#print axioms s5_thm52_conj
 
 
 end OMA.SimsLite
