@@ -302,3 +302,5 @@ theorem m3cB_H2 :
 end M3CB
 
 end OMA.SimsLite
+
+#print axioms OMA.SimsLite.m3cB_H2
