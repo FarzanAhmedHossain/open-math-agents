@@ -427,6 +427,12 @@ lemma RectangleIntegralVSplit' {b x₀ x₁ y₀ y₁ : ℝ}
     (IntervalIntegrable.mono (by simpa using hf.2.2.2) (uIcc_subset_uIcc hb right_mem_uIcc) le_rfl)
     (IntervalIntegrable.mono (by simpa using hf.2.2.1) (uIcc_subset_uIcc left_mem_uIcc hb) le_rfl)
     (IntervalIntegrable.mono (by simpa using hf.2.2.1) (uIcc_subset_uIcc hb right_mem_uIcc) le_rfl)
+/-- Replaces PNT+ `additive_combination` (its `eq_of_add` step, then the default normalization
+`(try simp only [smul_add, smul_sub]); abel`). -/
+theorem OMA_eq_of_add {α : Type*} [AddCommGroup α] {a b a' b' : α} (p : a = b)
+    (H : (a' - b') - (a - b) = 0) : a' = b' := by
+  rw [p, _root_.sub_self, _root_.sub_zero] at H
+  exact _root_.sub_eq_zero.mp H
 lemma RectanglePullToNhdOfPole' [CompleteSpace E] {z₀ z₁ z₂ z₃ p : ℂ}
     (h_orientation : z₀.re ≤ z₃.re ∧ z₀.im ≤ z₃.im ∧
       z₁.re ≤ z₂.re ∧ z₁.im ≤ z₂.im)
@@ -487,7 +493,8 @@ lemma RectanglePullToNhdOfPole' [CompleteSpace E] {z₀ z₁ z₂ z₃ p : ℂ}
   have h₇ := RectangleIntegralHSplit' hright' hright
   have h₈ := fHolo.vanishesOnRectangle hright''
   simp only [re_add_im] at *
-  additive_combination h₁ + h₂ + h₃ + h₄ + h₅ + h₆ + h₇ + h₈
+  refine OMA_eq_of_add congr($h₁ + $h₂ + $h₃ + $h₄ + $h₅ + $h₆ + $h₇ + $h₈) ?_
+  (try simp only [smul_add, smul_sub]); abel
 theorem RectangleIntegral.const_smul (f : ℂ → E) (z w c : ℂ) :
     RectangleIntegral (fun s => c • f s) z w = c • RectangleIntegral f z w := by
   simp [RectangleIntegral, HIntegral, VIntegral, smul_add, smul_sub, smul_smul, mul_comm]
@@ -520,7 +527,7 @@ lemma integral_self_div_sq_add_sq (hy : y ≠ 0) :
   simp_rw [← e2.deriv]
   exact integral_deriv_eq_sub (fun _ _ => e2.differentiableAt) (e4.intervalIntegrable _ _)
 lemma integral_const_div_sq_add_sq (hy : y ≠ 0) :
-    ∫ x in x₁..x₂, y / (x ^ 2 + y ^ 2) = arctan (x₂ / y) - arctan (x₁ / y) := by
+    ∫ x in x₁..x₂, y / (x ^ 2 + y ^ 2) = Real.arctan (x₂ / y) - Real.arctan (x₁ / y) := by
   nth_rewrite 1 [← div_mul_cancel₀ x₁ hy, ← div_mul_cancel₀ x₂ hy]
   simp_rw [← mul_integral_comp_mul_right, ← intervalIntegral.integral_const_mul,
     ← integral_one_div_one_add_sq]
@@ -530,7 +537,7 @@ lemma integral_const_div_sq_add_sq (hy : y ≠ 0) :
 lemma integral_const_div_self_add_im (hy : y ≠ 0) :
     ∫ x : ℝ in x₁..x₂, A / (x + y * I) =
     A * (Real.log (x₂ ^ 2 + y ^ 2) / 2 - Real.log (x₁ ^ 2 + y ^ 2) / 2) -
-    A * I * (arctan (x₂ / y) - arctan (x₁ / y)) := by
+    A * I * (Real.arctan (x₂ / y) - Real.arctan (x₁ / y)) := by
   have e1 {x : ℝ} : A / (x + y * I) = A * x / (x ^ 2 + y ^ 2) - A * I * y / (x ^ 2 + y ^ 2) := by
     ring_nf
     simp_rw [inv_re_add_im]
@@ -552,7 +559,7 @@ lemma integral_const_div_self_add_im (hy : y ≠ 0) :
 lemma integral_const_div_re_add_self (hx : x ≠ 0) :
     ∫ y : ℝ in y₁..y₂, A / (x + y * I) =
     A / I * (Real.log (y₂ ^ 2 + (-x) ^ 2) / 2 - Real.log (y₁ ^ 2 + (-x) ^ 2) / 2) -
-    A / I * I * (arctan (y₂ / -x) - arctan (y₁ / -x)) := by
+    A / I * I * (Real.arctan (y₂ / -x) - Real.arctan (y₁ / -x)) := by
   have l1 {y : ℝ} : A / (x + y * I) = A / I / (y + ↑(-x) * I) := by
     have e1 : x + y * I ≠ 0 := by
       contrapose! hx
@@ -581,7 +588,7 @@ lemma ResidueTheoremAtOrigin' {z w c : ℂ}
   have r4 : w.im * w.re⁻¹ = (w.re * w.im⁻¹)⁻¹ := by group
   have r6 := arctan_inv_of_pos <| mul_pos h3 <| inv_pos.mpr h4
   ring_nf
-  simp only [one_div, inv_I, mul_neg, neg_mul, I_sq, neg_neg, arctan_neg, ofReal_neg,
+  simp only [one_div, inv_I, mul_neg, neg_mul, I_sq, neg_neg, Real.arctan_neg, ofReal_neg,
     sub_neg_eq_add]
   rw [l1, l3, l4, l6, r1, r3, r4, r6]
   ring_nf
