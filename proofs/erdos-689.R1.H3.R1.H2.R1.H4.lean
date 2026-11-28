@@ -427,12 +427,7 @@ lemma RectangleIntegralVSplit' {b x₀ x₁ y₀ y₁ : ℝ}
     (IntervalIntegrable.mono (by simpa using hf.2.2.2) (uIcc_subset_uIcc hb right_mem_uIcc) le_rfl)
     (IntervalIntegrable.mono (by simpa using hf.2.2.1) (uIcc_subset_uIcc left_mem_uIcc hb) le_rfl)
     (IntervalIntegrable.mono (by simpa using hf.2.2.1) (uIcc_subset_uIcc hb right_mem_uIcc) le_rfl)
-/-- Replaces PNT+ `additive_combination` (its `eq_of_add` step, then the default normalization
-`(try simp only [smul_add, smul_sub]); abel`). -/
-theorem OMA_eq_of_add {α : Type*} [AddCommGroup α] {a b a' b' : α} (p : a = b)
-    (H : (a' - b') - (a - b) = 0) : a' = b' := by
-  rw [p, _root_.sub_self, _root_.sub_zero] at H
-  exact _root_.sub_eq_zero.mp H
+set_option maxHeartbeats 1000000 in
 lemma RectanglePullToNhdOfPole' [CompleteSpace E] {z₀ z₁ z₂ z₃ p : ℂ}
     (h_orientation : z₀.re ≤ z₃.re ∧ z₀.im ≤ z₃.im ∧
       z₁.re ≤ z₂.re ∧ z₁.im ≤ z₂.im)
@@ -493,8 +488,8 @@ lemma RectanglePullToNhdOfPole' [CompleteSpace E] {z₀ z₁ z₂ z₃ p : ℂ}
   have h₇ := RectangleIntegralHSplit' hright' hright
   have h₈ := fHolo.vanishesOnRectangle hright''
   simp only [re_add_im] at *
-  refine OMA_eq_of_add congr($h₁ + $h₂ + $h₃ + $h₄ + $h₅ + $h₆ + $h₇ + $h₈) ?_
-  (try simp only [smul_add, smul_sub]); abel
+  rw [h₁, h₂, _root_.zero_add, h₃, h₄, _root_.add_zero, h₅, h₆, _root_.zero_add, h₇, h₈,
+    _root_.add_zero]
 theorem RectangleIntegral.const_smul (f : ℂ → E) (z w c : ℂ) :
     RectangleIntegral (fun s => c • f s) z w = c • RectangleIntegral f z w := by
   simp [RectangleIntegral, HIntegral, VIntegral, smul_add, smul_sub, smul_smul, mul_comm]
