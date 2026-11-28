@@ -1561,7 +1561,7 @@ theorem m3t_mult_count_full [Fact p.Prime] (hp : p.Prime) {G : Type} [Group G] [
     revert e1 e2 h2a hsa hza hw1 hw2
     generalize F x' = q
     obtain ⟨D, B, C⟩ := q
-    intro e1 e2 h2a hsa hza hw1 hw2
+    intro e1 h2a hsa hza hw1 e2 hw2
     have h2' : 2 < D.1.val := h2a
     have hsa' : s ≤ fibR D 0 := hsa
     have hza' : z0 + finrank (ZMod p) Z ≤ fibR D 0 := hza
@@ -1585,6 +1585,10 @@ theorem m3t_classes_mul_le_full {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0})
     (Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) '' T).ncard * A ≤
       E.ncard * B := by
   classical
+  rcases T.eq_empty_or_nonempty with hT0 | ⟨G0, -⟩
+  · rw [hT0, Set.image_empty, Set.ncard_empty, Nat.zero_mul]
+    exact Nat.zero_le _
+  have : Nonempty FiniteGrp.{0} := ⟨G0⟩
   set Q := Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) '' T with hQdef
   rcases Q.finite_or_infinite with hQf | hQi
   swap
@@ -1647,9 +1651,11 @@ theorem m3tED_eq_empty {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ
   exact ⟨fun ⟨h, _⟩ => absurd h h2, fun h => h.elim⟩
 
 /-- The full stratum set is the disjoint union over the recorded data. -/
+set_option maxHeartbeats 1000000 in
 theorem m3tEfull_ncard_le {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) :
     (m3tEfull (m := m) hp T k).ncard ≤ ∑ D : RecData m, (m3tED hp T k D).ncard := by
   classical
+  have : Finite (FullData p m) := Finite.of_fintype _
   have hsub : m3tEfull (m := m) hp T k ⊆ ⋃ D ∈ (Finset.univ : Finset (RecData m)),
       (Sigma.mk D) '' m3tED hp T k D := by
     rintro ⟨D, y⟩ ⟨h2, hy⟩
@@ -1718,7 +1724,7 @@ theorem m3t_group_codes {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set FiniteG
         · rw [hf0]
           rw [hf1] at hv
           exact hw x v hv)
-    rw [Nat.card_zmod, Set.Nat.card_coe_set_eq] at hcnt
+    rw [Nat.card_zmod, Nat.card_coe_set_eq] at hcnt
     exact hcnt
 
 /-- THE MULTIPLICITY CLASS COUNT (Proposition 13.1, (149)-(150) and the division step of
