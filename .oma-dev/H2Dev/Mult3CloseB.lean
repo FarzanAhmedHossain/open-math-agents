@@ -118,7 +118,8 @@ theorem m3cB_k_le {z k b2 : ℕ} (hs2 : 2 ≤ s) (hz : z + s = r1) (hk : k + s �
     have hpw := cnt3_pw_eq hDc
     rw [m3tED_eq _ _ _ _ h2]
     have h := m3t_strat_ncard_le Nat.prime_two (m3cBT m r1 r2 s m2 m3 r3 z k) D h2 h3 k
-    rw [hs2', hs3', hr1, hr2, hsD, hpw] at h
+    rw [hs2', hs3', hr1, hr2, hpw] at h
+    simp only [hsD] at h
     refine h.trans (le_of_eq ?_)
     rw [hSdef, Finset.sum_mul]
     rfl
@@ -155,7 +156,7 @@ theorem m3cB_k_le {z k b2 : ℕ} (hs2 : 2 ≤ s) (hz : z + s = r1) (hk : k + s �
           2 ^ (r1 + k * (r1 - k) + z * k) := by
     calc _ = ((Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''
           m3cBT m r1 r2 s m2 m3 r3 z k).ncard : ℝ) * 2 ^ (z * (z - 1)) * 2 ^ (s * k * r2) := by
-          rw [pow_add, mul_assoc]
+          ring
       _ ≤ _ := h1
       _ ≤ (Fintype.card (RecData m) : ℝ) * (2 ^ cnt3PW r1 r2 r3 0 m2 m3 *
           (2 ^ r1 * 2 ^ (k * (r1 - k))) * ((((min (m2 - m3) m3 : ℕ) : ℝ) + 1) *
