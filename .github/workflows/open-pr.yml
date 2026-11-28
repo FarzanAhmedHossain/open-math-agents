@@ -2,6 +2,7 @@
 # Trigger: push to a branch pr-open/** whose tip holds .oma-pr/request.json:
 #   {"head": "<fork branch to propose>", "title": "<PR title>", "body": "<PR body text>"}
 # With "edit": <upstream PR number>, it instead replaces that PR's body with "body" (head/title unused).
+# With "comment": <upstream PR number>, it instead posts "body" as a comment on that PR.
 # Nothing is built here; the head branch must already have passed tools/check.sh (cloud-check).
 name: open-pr
 on:
@@ -26,6 +27,11 @@ jobs:
           python3 -I -c 'import json;open("/tmp/body.md","w").write(json.load(open(".oma-pr/request.json"))["body"])'
           [ "$(GH_TOKEN="$PR_PAT" gh api user --jq .login | tr 'A-Z' 'a-z')" = "$(printf '%s' "$OWNER" | tr 'A-Z' 'a-z')" ] \
             || { echo "PR_PAT does not belong to the fork owner"; exit 1; }
+          COMMENT=$(python3 -I -c 'import json;print(json.load(open(".oma-pr/request.json")).get("comment",""))')
+          if [ -n "$COMMENT" ]; then
+            GH_TOKEN="$PR_PAT" gh pr comment "$COMMENT" --repo "$UPSTREAM_REPO" --body-file /tmp/body.md
+            echo "PR_COMMENTED=https://github.com/$UPSTREAM_REPO/pull/$COMMENT"; exit 0
+          fi
           EDIT=$(python3 -I -c 'import json;print(json.load(open(".oma-pr/request.json")).get("edit",""))')
           if [ -n "$EDIT" ]; then
             GH_TOKEN="$PR_PAT" gh pr edit "$EDIT" --repo "$UPSTREAM_REPO" --body-file /tmp/body.md
