@@ -5,157 +5,6 @@ import Mathlib
 Apache-2.0), following Przemek Chojecki's manuscript; ported by @FarzanAhmedHossain. -/
 
 section
-open Real Complex MeasureTheory Filter Topology BoundedContinuousFunction SchwartzMap  BigOperators
-open scoped ContDiff
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
-structure CS (n : ℕ) (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
-  toFun : ℝ → E
-  h1 : ContDiff ℝ n toFun
-  h2 : HasCompactSupport toFun
-structure W1 (n : ℕ) (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
-  toFun : ℝ → E
-  smooth : ContDiff ℝ n toFun
-  integrable : ∀ ⦃k⦄, k ≤ n → Integrable (iteratedDeriv k toFun)
-abbrev W21 := W1 2 ℂ
-section lemmas
-lemma contDiff_ofReal : ContDiff ℝ ∞ ofReal := by
-  have key x : HasDerivAt ofReal 1 x := hasDerivAt_id x |>.ofReal_comp
-  have key' : deriv ofReal = fun _ => 1 := by ext x ; exact (key x).deriv
-  refine contDiff_infty_iff_deriv.mpr ⟨fun x => (key x).differentiableAt, ?_⟩
-  simpa [key'] using contDiff_const
-end lemmas
-namespace CS
-variable {f : CS n E} {R x v : ℝ}
-instance : CoeFun (CS n E) (fun _ => ℝ → E) where coe := CS.toFun
-instance : Coe (CS n ℝ) (CS n ℂ) where coe f := ⟨fun x => f x,
-  contDiff_ofReal.of_le (mod_cast le_top) |>.comp f.h1, f.h2.comp_left (g := ofReal) rfl⟩
-def neg (f : CS n E) : CS n E where
-  toFun := -f
-  h1 := f.h1.neg
-  h2 := by simpa [HasCompactSupport, tsupport] using f.h2
-instance : Neg (CS n E) where neg := neg
-@[simp] lemma neg_apply {x : ℝ} : (-f) x = - (f x) := rfl
-def smul (R : ℝ) (f : CS n E) : CS n E := ⟨R • f, f.h1.const_smul R, f.h2.smul_left⟩
-instance : HSMul ℝ (CS n E) (CS n E) where hSMul := smul
-@[simp] lemma smul_apply : (R • f) x = R • f x := rfl
-lemma continuous (f : CS n E) : Continuous f := f.h1.continuous
-noncomputable def deriv (f : CS (n + 1) E) : CS n E where
-  toFun := _root_.deriv f
-  h1 := (contDiff_succ_iff_deriv.mp f.h1).2.2
-  h2 := f.h2.deriv
-end CS
-namespace trunc
-end trunc
-namespace W1
-instance : CoeFun (W1 n E) (fun _ => ℝ → E) where coe := W1.toFun
-lemma continuous (f : W1 n E) : Continuous f := f.smooth.continuous
-lemma differentiable (f : W1 (n + 1) E) : Differentiable ℝ f :=
-  f.smooth.differentiable (by simp)
-lemma iteratedDeriv_sub {f g : ℝ → E} (hf : ContDiff ℝ n f) (hg : ContDiff ℝ n g) :
-    iteratedDeriv n (f - g) = iteratedDeriv n f - iteratedDeriv n g := by
-  induction n generalizing f g with
-  | zero => rfl
-  | succ n ih =>
-    have hf' : ContDiff ℝ n (deriv f) := hf.iterate_deriv' n 1
-    have hg' : ContDiff ℝ n (deriv g) := hg.iterate_deriv' n 1
-    have hfg : deriv (f - g) = deriv f - deriv g := by
-      ext x ; apply deriv_sub
-      · exact (hf.differentiable (by simp)).differentiableAt
-      · exact (hg.differentiable (by simp)).differentiableAt
-    simp_rw [iteratedDeriv_succ', ← ih hf' hg', hfg]
-noncomputable def deriv (f : W1 (n + 1) E) : W1 n E where
-  toFun := _root_.deriv f
-  smooth := contDiff_succ_iff_deriv.mp f.smooth |>.2.2
-  integrable k hk := by
-    simpa [iteratedDeriv_succ'] using f.integrable (Nat.succ_le_succ hk)
-def sub (f g : W1 n E) : W1 n E where
-  toFun := f - g
-  smooth := f.smooth.sub g.smooth
-  integrable k hk := by
-    have hf : ContDiff ℝ k f := f.smooth.of_le (by simp [hk])
-    have hg : ContDiff ℝ k g := g.smooth.of_le (by simp [hk])
-    simpa [iteratedDeriv_sub hf hg] using (f.integrable hk).sub (g.integrable hk)
-instance : Sub (W1 n E) where sub := sub
-lemma integrable_iteratedDeriv_Schwarz {f : 𝓢(ℝ, ℂ)} : Integrable (iteratedDeriv n f) := by
-  induction n generalizing f with
-  | zero => exact f.integrable
-  | succ n ih => simpa [iteratedDeriv_succ'] using! ih (f := SchwartzMap.derivCLM ℝ ℂ f)
-noncomputable def of_Schwartz (f : 𝓢(ℝ, ℂ)) : W1 n ℂ where
-  toFun := f
-  smooth := f.smooth n
-  integrable _ _ := integrable_iteratedDeriv_Schwarz
-end W1
-namespace W21
-variable {f : W21}
-noncomputable def norm (f : ℝ → ℂ) : ℝ :=
-    (∫ v, ‖f v‖) + (4 * π ^ 2)⁻¹ * (∫ v, ‖deriv (deriv f) v‖)
-noncomputable instance : Norm W21 where norm := norm ∘ W1.toFun
-noncomputable instance : Coe 𝓢(ℝ, ℂ) W21 where coe := W1.of_Schwartz
-def ofCS2 (f : CS 2 ℂ) : W21 := by
-  refine ⟨f, f.h1, fun k hk => ?_⟩ ; match k with
-  | 0 => exact f.h1.continuous.integrable_of_hasCompactSupport f.h2
-  | 1 => simpa using (f.h1.continuous_deriv one_le_two).integrable_of_hasCompactSupport f.h2.deriv
-  | 2 => simpa [iteratedDeriv_succ] using
-    (f.h1.iterate_deriv' 0 2).continuous.integrable_of_hasCompactSupport f.h2.deriv.deriv
-instance : Coe (CS 2 ℂ) W21 where coe := ofCS2
-instance : HMul (CS 2 ℂ) W21 (CS 2 ℂ) where
-  hMul g f := ⟨g * f, g.h1.mul f.smooth, g.h2.mul_right⟩
-instance : HMul (CS 2 ℝ) W21 (CS 2 ℂ) where hMul g f := (g : CS 2 ℂ) * f
-end W21
-end
-
-section
-open FourierTransform Real Complex MeasureTheory Filter Topology BoundedContinuousFunction
-  SchwartzMap VectorFourier BigOperators
-local instance {E : Type*} : Coe (E → ℝ) (E → ℂ) := ⟨fun f n => f n⟩
-section lemmas
-@[simp] theorem nnnorm_eq_of_mem_circle (z : Circle) : ‖z.val‖₊ = 1 := NNReal.coe_eq_one.mp (by simp)
-@[simp] theorem nnnorm_circle_smul (z : Circle) (s : ℂ) : ‖z • s‖₊ = ‖s‖₊ := by
-  simp [show z • s = z.val * s from rfl]
-noncomputable def e (u : ℝ) : ℝ →ᵇ ℂ where
-  toFun v := 𝐞 (-v * u)
-  map_bounded' :=
-    ⟨2, fun x y => (dist_le_norm_add_norm _ _).trans (by simp [one_add_one_eq_two])⟩
-@[simp] lemma e_apply (u : ℝ) (v : ℝ) : e u v = 𝐞 (-v * u) := rfl
-@[simp] lemma F_neg {f : ℝ → ℂ} {u : ℝ} : 𝓕 (fun x => -f x) u = - 𝓕 f u := by
-  simp [fourier_eq, integral_neg]
-@[simp] lemma F_add {f g : ℝ → ℂ} (hf : Integrable f) (hg : Integrable g) (x : ℝ) :
-    𝓕 (fun x => f x + g x) x = 𝓕 f x + 𝓕 g x := by
-  have : Continuous fun p : ℝ × ℝ ↦ ((innerₗ ℝ) p.1) p.2 := continuous_inner
-  have := fourierIntegral_add continuous_fourierChar this hf hg
-  exact congr_fun this x
-@[simp] lemma F_sub {f g : ℝ → ℂ} (hf : Integrable f) (hg : Integrable g) (x : ℝ) :
-    𝓕 (fun x => f x - g x) x = 𝓕 f x - 𝓕 g x := by
-  simpa [sub_eq_add_neg, Pi.neg_def] using F_add hf hg.neg x
-@[simp] lemma F_mul {f : ℝ → ℂ} {c : ℂ} {u : ℝ} :
-    𝓕 (fun x => c * f x) u = c * 𝓕 f u := by
-  exact congr_fun (VectorFourier.fourierIntegral_const_smul 𝐞 _ _ f c) u
-end lemmas
-@[simp] lemma deriv_ofReal : deriv ofReal = fun _ => 1 := by
-  ext x ; exact ((hasDerivAt_id x).ofReal_comp).deriv
-end
-
-section
-open Complex Set Topology
-open scoped Interval
-variable {z w : ℂ} {c : ℝ}
-namespace Rectangle
-lemma symm : Rectangle z w = Rectangle w z := by
-  simp [Rectangle, uIcc_comm]
-end Rectangle
-@[simp] theorem preimage_equivRealProdCLM_reProdIm (s t : Set ℝ) :
-    equivRealProdCLM.symm ⁻¹' (s ×ℂ t) = s ×ˢ t :=
-  rfl
-@[simp] theorem ContinuousLinearEquiv.coe_toLinearEquiv_symm {R : Type*} {S : Type*} [Semiring R]
-    [Semiring S] {σ : R →+* S} {σ' : S →+* R} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
-    (M : Type*) [TopologicalSpace M]
-    [AddCommMonoid M] {M₂ : Type*} [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M]
-    [Module S M₂] (e : M ≃SL[σ] M₂) :
-    ⇑e.toLinearEquiv.symm = e.symm :=
-  rfl
-end
-
-section
 section SWShims
 open ArithmeticFunction Complex
 end SWShims
@@ -182,57 +31,27 @@ open DirichletCharacter Complex Metric MeasureTheory
 open DirichletCharacter Complex Metric MeasureTheory
 namespace GoldbachChain
 open Finset
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 noncomputable def e (x : ℝ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * x)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma e_norm (x : ℝ) : ‖e x‖ = 1 := by
   rw [e, Complex.norm_exp]
   have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by
     simp [Complex.mul_re, Complex.mul_im]
   rw [this, Real.exp_zero]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma e_pow (α : ℝ) (n : ℕ) : e (n * α) = (e α) ^ n := by
   rw [e, e, ← Complex.exp_nat_mul]
   congr 1
   push_cast; ring
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma e_add (x y : ℝ) : e x * e y = e (x + y) := by
   rw [e, e, e, ← Complex.exp_add]; congr 1; push_cast; ring
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma e_conj (x : ℝ) : (starRingEnd ℂ) (e x) = e (-x) := by
   rw [e, e, ← Complex.exp_conj]; congr 1
   simp only [map_mul, Complex.conj_I, Complex.conj_ofReal, map_ofNat]
   push_cast; ring
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma geom_exp_bound (z : ℂ) (hz : z ≠ 1) (hz1 : ‖z‖ = 1) (N : ℕ) :
     ‖∑ n ∈ Finset.range N, z ^ n‖ ≤ 2 / ‖z - 1‖ := by
@@ -242,11 +61,6 @@ lemma geom_exp_bound (z : ℂ) (hz : z ≠ 1) (hz1 : ‖z‖ = 1) (N : ℕ) :
   gcongr
   calc ‖z ^ N - 1‖ ≤ ‖z ^ N‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
     _ = 2 := by rw [norm_pow, hz1]; norm_num
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma e_sub_one_norm (α : ℝ) : ‖e α - 1‖ = 2 * |Real.sin (Real.pi * α)| := by
   have harg : e α = Complex.exp ((↑(2 * Real.pi * α) : ℂ) * Complex.I) := by
@@ -267,11 +81,6 @@ lemma e_sub_one_norm (α : ℝ) : ‖e α - 1‖ = 2 * |Real.sin (Real.pi * α)|
   simp only [Complex.sub_re, Complex.sub_im, Complex.one_re, Complex.one_im, hre, him]
   rw [e1, e2, mul_pow, sq_abs]
   nlinarith [Real.sin_sq_add_cos_sq (Real.pi * α)]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma exp_sum_le_sin (α : ℝ) (hα : Real.sin (Real.pi * α) ≠ 0) (N : ℕ) :
     ‖∑ n ∈ Finset.range N, e (n * α)‖ ≤ 1 / |Real.sin (Real.pi * α)| := by
@@ -289,11 +98,6 @@ lemma exp_sum_le_sin (α : ℝ) (hα : Real.sin (Real.pi * α) ≠ 0) (N : ℕ) 
   have habs : (0 : ℝ) < |Real.sin (Real.pi * α)| := abs_pos.mpr hα
   calc ‖∑ n ∈ Finset.range N, e (n * α)‖ ≤ 2 / (2 * |Real.sin (Real.pi * α)|) := key
     _ = 1 / |Real.sin (Real.pi * α)| := by rw [div_mul_eq_div_div]; norm_num
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma two_dist_le_abs_sin (α : ℝ) : 2 * |α - round α| ≤ |Real.sin (Real.pi * α)| := by
   set m : ℤ := round α with hm
@@ -326,11 +130,6 @@ lemma two_dist_le_abs_sin (α : ℝ) : 2 * |α - round α| ≤ |Real.sin (Real.p
     _ ≤ Real.sin (Real.pi * |r|) := hjordan
     _ = |Real.sin (Real.pi * r)| := hpr.symm
     _ = |Real.sin (Real.pi * α)| := habs1.symm
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma exp_sum_bound (α : ℝ) (hα : Real.sin (Real.pi * α) ≠ 0) (N : ℕ) :
     ‖∑ n ∈ Finset.range N, e (n * α)‖ ≤ 1 / (2 * |α - round α|) := by
@@ -344,21 +143,11 @@ lemma exp_sum_bound (α : ℝ) (hα : Real.sin (Real.pi * α) ≠ 0) (N : ℕ) :
       rw [hαeq, show Real.pi * (round α : ℝ) = (round α : ℝ) * Real.pi by ring,
         Real.sin_int_mul_pi]
   exact le_trans (exp_sum_le_sin α hα N) (one_div_le_one_div_of_le hd h2)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma exp_sum_trivial (α : ℝ) (N : ℕ) : ‖∑ n ∈ Finset.range N, e (n * α)‖ ≤ N := by
   calc ‖∑ n ∈ Finset.range N, e (n * α)‖
       ≤ ∑ n ∈ Finset.range N, ‖e (n * α)‖ := norm_sum_le _ _
     _ = N := by simp [e_norm]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma exp_sum_min_bound (β : ℝ) (M : ℕ) :
     ‖∑ n ∈ Finset.range M, e (n * β)‖
@@ -378,19 +167,9 @@ lemma exp_sum_min_bound (β : ℝ) (M : ℕ) :
       rw [hβ, round_intCast]
       ring
     exact exp_sum_bound β hsin M
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 def MajorArcs (P Q : ℕ) : Set ℝ :=
   ⋃ q ∈ Set.Icc 1 P, ⋃ a : ℤ, Metric.closedBall ((a : ℝ) / q) (1 / (q * (Q + 1)))
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 noncomputable def minorCsup (N U V P Q : ℕ) : ℝ :=
   2 * Real.log (N + 1) * ((2 * (N : ℝ) / P) * (1 + Real.log U)
@@ -404,24 +183,12 @@ noncomputable def minorCsup (N U V P Q : ℕ) : ℝ :=
       + 6 * ((Nat.log 2 N + 1 : ℕ) : ℝ) * Real.sqrt (N * Q * (1 + Real.log (2 * Q))))
 namespace MinSum
 open Finset
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma dist_round_le (x y : ℝ) :
     |x - round x| ≤ |x - y| + |y - round y| := by
   calc |x - round x| ≤ |x - round y| := round_le x (round y)
     _ = |(x - y) + (y - round y)| := by ring_nf
     _ ≤ |x - y| + |y - round y| := abs_add_le _ _
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma dist_int_div_ge (m : ℤ) (q : ℕ) (hq : 0 < q) (hnd : ¬ (q : ℤ) ∣ m) :
     1 / (q : ℝ) ≤ |(m : ℝ) / q - round ((m : ℝ) / q)| := by
@@ -440,12 +207,6 @@ lemma dist_int_div_ge (m : ℤ) (q : ℕ) (hq : 0 < q) (hnd : ¬ (q : ℤ) ∣ m
   rw [heq, abs_div, abs_of_nonneg hqR.le]
   gcongr
   · exact_mod_cast h1
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sum_one_div_le (n : ℕ) :
     ∑ k ∈ Finset.Icc 1 n, (1 : ℝ) / k ≤ 1 + Real.log n := by
@@ -455,12 +216,6 @@ lemma sum_one_div_le (n : ℕ) :
     simp [one_div]
   rw [h1]
   exact harmonic_le_one_add_log n
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma spaced_floor_sign_injOn {ι : Type*} (s : Finset ι) (x : ι → ℝ) (δ : ℝ) (hδ : 0 < δ)
     (hspace : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → δ ≤ |(x i - x j) - round (x i - x j)|) :
@@ -519,12 +274,6 @@ lemma spaced_floor_sign_injOn {ι : Type*} (s : Finset ι) (x : ι → ℝ) (δ 
           round_le (x i - x j) (round (x i) - round (x j))
       _ = |fi - fj| := by rw [heq]
   linarith
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma spaced_min_sum_le {ι : Type*} (s : Finset ι) (x : ι → ℝ) (δ V : ℝ)
     (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hV : 0 ≤ V)
@@ -650,12 +399,6 @@ lemma spaced_min_sum_le {ι : Type*} (s : Finset ι) (x : ι → ℝ) (δ V : �
         have h6 : (2 : ℝ) / δ = 2 * (1 / δ) := by ring
         rw [h6]
         linarith
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma block_spaced (a q : ℕ) (hq : 0 < q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2)
@@ -707,12 +450,6 @@ lemma block_spaced (a q : ℕ) (hq : 0 < q) (ha : Nat.Coprime a q) (α : ℝ)
     field_simp
     ring
   linarith [hsep, hpert, hcomb, hq2R]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma range_min_sum_le (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2)
@@ -809,12 +546,6 @@ lemma range_min_sum_le (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : �
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     _ = ((R / (q / 2) + 1 : ℕ) : ℝ) * (2 * V + 4 * q * (1 + Real.log (2 * q))) := by
         rw [hT, hLdef]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma exp_sum_Ico_min_bound (β : ℝ) (A B : ℕ) :
     ‖∑ d ∈ Finset.Ico A B, e (d * β)‖
@@ -831,12 +562,6 @@ lemma exp_sum_Ico_min_bound (β : ℝ) (A B : ℕ) :
     ring
   rw [hshift, norm_mul, e_norm, one_mul]
   exact exp_sum_min_bound β (B - A)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma dist_round_neg (β : ℝ) : |(-β) - round (-β)| = |β - round β| := by
   apply le_antisymm
@@ -844,12 +569,6 @@ lemma dist_round_neg (β : ℝ) : |(-β) - round (-β)| = |β - round β| := by
       _ = |β - round β| := by push_cast; rw [← abs_neg]; ring_nf
   · calc |β - round β| ≤ |β - ((-(round (-β)) : ℤ) : ℝ)| := round_le β (-(round (-β)))
       _ = |(-β) - round (-β)| := by push_cast; rw [← abs_neg]; ring_nf
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma diff_count_le (F : ℤ → ℝ) (hF : ∀ h, 0 ≤ F h) (M : ℕ) :
     ∑ m₁ ∈ Finset.range M, ∑ m₂ ∈ Finset.range M, F ((m₁ : ℤ) - m₂)
@@ -896,12 +615,6 @@ lemma diff_count_le (F : ℤ → ℝ) (hF : ∀ h, 0 ≤ F h) (M : ℕ) :
           exact mul_nonneg (by positivity) (hF h)
     _ = (M : ℝ) * ∑ h ∈ Finset.Icc (-(M : ℤ) + 1) ((M : ℤ) - 1), F h :=
         (Finset.mul_sum _ _ _).symm
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma abel_exp_sum (w : ℕ → ℝ) (hw0 : ∀ m, 0 ≤ w m) (hwmono : Monotone w)
     (W : ℝ) (hW : ∀ m, w m ≤ W) (β : ℝ) (M : ℕ) :
@@ -979,12 +692,6 @@ lemma abel_exp_sum (w : ℕ → ℝ) (hw0 : ∀ m, 0 ≤ w m) (hwmono : Monotone
         have h5 := mul_le_mul_of_nonneg_right h4 hcap0
         linarith
     _ = 2 * W * cap := by ring
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 open ArithmeticFunction in
 lemma sum_Ioc_mul_weight (f g : ArithmeticFunction ℝ) (w : ℕ → ℂ) (N : ℕ) :
@@ -1023,12 +730,6 @@ lemma sum_Ioc_mul_weight (f g : ArithmeticFunction ℝ) (w : ℕ → ℂ) (N : �
   constructor
   · intro h; exact h.2
   · intro h; exact ⟨hpos, h⟩
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma cap_symmetric_sum_le (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2) (W : ℝ) (hW : 0 ≤ W) (M : ℕ) :
@@ -1146,12 +847,6 @@ lemma cap_symmetric_sum_le (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α
         linarith [hpos]
     _ = W + 2 * ((((M - 1 : ℕ)) / (q / 2) + 1 : ℕ) : ℝ)
           * (2 * W + 4 * q * (1 + Real.log (2 * q))) := by ring
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma filtered_exp_sum_cap (β : ℝ) (N A B m₁ m₂ : ℕ) (hm₁ : 0 < m₁) (hm₂ : 0 < m₂) :
     ‖∑ d ∈ (Finset.Ico A B).filter (fun d => d * m₁ ≤ N ∧ d * m₂ ≤ N), e (d * β)‖
@@ -1181,12 +876,6 @@ lemma filtered_exp_sum_cap (β : ℝ) (N A B m₁ m₂ : ℕ) (hm₁ : 0 < m₁)
     linarith
   · rw [if_neg hcase]
     exact le_trans h1 (min_le_min hsize le_rfl)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma hyperbola_second_moment_expand (g : ℕ → ℝ) (α : ℝ) (N A B V : ℕ) (hA : 0 < A) :
     ∑ d ∈ Finset.Ico A B,
@@ -1311,12 +1000,6 @@ lemma hyperbola_second_moment_expand (g : ℕ → ℝ) (α : ℝ) (N A B V : ℕ
         apply Finset.sum_congr rfl; intro m₁ _
         apply Finset.sum_congr rfl; intro m₂ _
         rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_mul]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma S4_block_second_moment (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2)
@@ -1419,12 +1102,6 @@ lemma S4_block_second_moment (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (
 section VaughanDecomposition
 open ArithmeticFunction
 open scoped ArithmeticFunction ArithmeticFunction.Moebius ArithmeticFunction.zeta
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma vaughan_identity (a b : ArithmeticFunction ℝ) :
     Λ = a * ArithmeticFunction.log - a * b * (ζ : ArithmeticFunction ℝ) + b
@@ -1434,12 +1111,6 @@ lemma vaughan_identity (a b : ArithmeticFunction ℝ) :
     coe_moebius_mul_coe_zeta
   rw [← hlog]
   linear_combination (b - Λ) * hμζ
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma vaughan_sum_decomposition (a b : ArithmeticFunction ℝ) (w : ℕ → ℂ) (N : ℕ) :
     ∑ n ∈ Finset.Ioc 0 N, ((Λ n : ℝ) : ℂ) * w n
@@ -1473,33 +1144,15 @@ lemma vaughan_sum_decomposition (a b : ArithmeticFunction ℝ) (w : ℕ → ℂ)
     ring
   rw [Finset.sum_congr rfl hpt]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 noncomputable def truncate (f : ArithmeticFunction ℝ) (U : ℕ) : ArithmeticFunction ℝ :=
   ⟨fun n => if n ≤ U then f n else 0, by
     split
     · exact f.map_zero
     · rfl⟩
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 @[simp] lemma truncate_apply (f : ArithmeticFunction ℝ) (U n : ℕ) :
     truncate f U n = if n ≤ U then f n else 0 := rfl
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma abs_truncate_moebius_le_one (U n : ℕ) :
     |truncate (μ : ArithmeticFunction ℝ) U n| ≤ 1 := by
@@ -1510,36 +1163,18 @@ lemma abs_truncate_moebius_le_one (U n : ℕ) :
     calc |((μ n : ℤ) : ℝ)| = ((|μ n| : ℤ) : ℝ) := by rw [Int.cast_abs]
       _ ≤ 1 := by exact_mod_cast h
   · simp
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma truncate_vonMangoldt_nonneg (V n : ℕ) : 0 ≤ truncate Λ V n := by
   rw [truncate_apply]
   split
   · exact vonMangoldt_nonneg
   · exact le_refl 0
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma truncate_vonMangoldt_le (V n : ℕ) : truncate Λ V n ≤ Λ n := by
   rw [truncate_apply]
   split
   · exact le_refl _
   · exact vonMangoldt_nonneg
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma abs_truncate_mul_le_log (U V t : ℕ) :
     |(truncate (μ : ArithmeticFunction ℝ) U * truncate Λ V) t| ≤ Real.log t := by
@@ -1562,12 +1197,6 @@ lemma abs_truncate_mul_le_log (U V t : ℕ) :
           _ ≤ Λ x.2 := truncate_vonMangoldt_le V x.2
     _ = ∑ d ∈ t.divisors, Λ d := Nat.sum_divisorsAntidiagonal' (f := fun _ e => Λ e)
     _ = Real.log t := vonMangoldt_sum
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sum_Ioc_mul_weight_eq_sum_sum (f g : ArithmeticFunction ℝ) (w : ℕ → ℂ) (N : ℕ) :
     ∑ n ∈ Finset.Ioc 0 N, ((f * g) n : ℂ) * w n
@@ -1598,12 +1227,6 @@ lemma sum_Ioc_mul_weight_eq_sum_sum (f g : ArithmeticFunction ℝ) (w : ℕ → 
     _ = (f d : ℂ) * ∑ m ∈ Finset.Ioc 0 (N / d), (g m : ℂ) * w (d * m) := by
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl (fun m _ => by ring)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma truncate_mul_eq_zero_of_gt (f g : ArithmeticFunction ℝ) (U V t : ℕ) (ht : U * V < t) :
     (truncate f U * truncate g V) t = 0 := by
@@ -1623,12 +1246,6 @@ lemma truncate_mul_eq_zero_of_gt (f g : ArithmeticFunction ℝ) (U V t : ℕ) (h
       omega
     rw [truncate_apply, truncate_apply, if_neg h2, mul_zero]
   · rw [truncate_apply, if_neg h1, zero_mul]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sum_vonMangoldt_le (V : ℕ) :
     ∑ n ∈ Finset.Ioc 0 V, Λ n ≤ (V : ℝ) * Real.log V := by
@@ -1644,12 +1261,6 @@ lemma sum_vonMangoldt_le (V : ℕ) :
     _ = (V : ℝ) * Real.log V := by
         rw [Finset.sum_const, Nat.card_Ioc, nsmul_eq_mul]
         norm_num
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sum_Ioc_zeta_mul (z : ℕ → ℂ) (M : ℕ) :
     ∑ m ∈ Finset.Ioc 0 M, (((ζ : ArithmeticFunction ℝ) m : ℝ) : ℂ) * z m
@@ -1663,12 +1274,6 @@ lemma sum_Ioc_zeta_mul (z : ℕ → ℂ) (M : ℕ) :
     norm_num
   rw [h1]
   norm_num
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma exp_sum_Ioc_min_bound (β : ℝ) (M : ℕ) :
     ‖∑ m ∈ Finset.Ioc 0 M, e (m * β)‖
@@ -1682,12 +1287,6 @@ lemma exp_sum_Ioc_min_bound (β : ℝ) (M : ℕ) :
   have := exp_sum_Ico_min_bound β 1 (M + 1)
   have hM : (M + 1 - 1 : ℕ) = M := by omega
   rwa [hM] at this
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma nearint_h_lower (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2)
@@ -1724,12 +1323,6 @@ lemma nearint_h_lower (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : �
     field_simp
     ring
   linarith [hbase, hpert, hlip, hbridge]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma dist_round_sub_le (x y : ℝ) :
     |(x - y) - round (x - y)| ≤ |x - round x| + |y - round y| := by
@@ -1739,12 +1332,6 @@ lemma dist_round_sub_le (x y : ℝ) :
     _ = |(x - round x) + (-(y - round y))| := by push_cast; ring_nf
     _ ≤ |x - round x| + |-(y - round y)| := abs_add_le _ _
     _ = |x - round x| + |y - round y| := by rw [abs_neg]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma resonant_spaced (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2)
@@ -1768,12 +1355,6 @@ lemma resonant_spaced (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : �
     field_simp
     ring
   linarith [hlow, hsub, hres, hres', hbridge]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma resonant_floor_sum_le (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2) (N H : ℕ) :
@@ -1879,13 +1460,7 @@ lemma resonant_floor_sum_le (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (�
           positivity
     _ ≤ (2 * (N : ℝ) / q) * (1 + Real.log H) := by
         apply mul_le_mul_of_nonneg_left ?_ (by positivity)
-        calc ∑ b ∈ Finset.Icc 1 H, (1 / (b : ℝ)) ≤ 1 + Real.log H := sum_one_div_le H
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
+        exact (sum_one_div_le H : ∑ b ∈ Finset.Icc 1 H, (1 / (b : ℝ)) ≤ 1 + Real.log H)
 set_option maxHeartbeats 1000000 in
 lemma min_sum_tight (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2) (N H : ℕ) :
@@ -1957,12 +1532,6 @@ lemma min_sum_tight (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
           rw [hIoc]
       _ ≤ ((H / (q / 2) + 1 : ℕ) : ℝ)
             * (2 * (2 * (q : ℝ)) + 4 * q * (1 + Real.log (2 * q))) := hrange
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma log_natCast_nonneg (m : ℕ) : 0 ≤ Real.log m := by
   rcases Nat.eq_zero_or_pos m with h | h
@@ -1970,12 +1539,6 @@ lemma log_natCast_nonneg (m : ℕ) : 0 ≤ Real.log m := by
   · rcases Nat.eq_or_lt_of_le h with h1 | h1
     · rw [← h1]; simp
     · exact Real.log_nonneg (by exact_mod_cast h1.le)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma log_natCast_monotone : Monotone (fun m : ℕ => Real.log m) := by
   intro m₁ m₂ h
@@ -1984,12 +1547,6 @@ lemma log_natCast_monotone : Monotone (fun m : ℕ => Real.log m) := by
     simp only [Nat.cast_zero, Real.log_zero]
     exact log_natCast_nonneg m₂
   · exact Real.log_le_log (by exact_mod_cast h1) (by exact_mod_cast h)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma cap_succ_le (β : ℝ) (M : ℕ) :
     (if β - round β = 0 then ((M + 1 : ℕ) : ℝ)
@@ -2007,23 +1564,11 @@ lemma cap_succ_le (β : ℝ) (M : ℕ) :
         ≤ min ((M : ℝ) + 1) (1 / (2 * |β - round β|) + 1) := h1
       _ = min (M : ℝ) (1 / (2 * |β - round β|)) + 1 := by
           rw [← min_add_add_right]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sub_apply' (f g : ArithmeticFunction ℝ) (n : ℕ) : (f - g) n = f n - g n := by
   have h : f - g = f + -g := sub_eq_add_neg f g
   rw [h, ArithmeticFunction.add_apply, ArithmeticFunction.neg_apply]
   ring
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma tail_conv_nonneg (V m : ℕ) :
     0 ≤ ((Λ - truncate Λ V) * (ζ : ArithmeticFunction ℝ)) m := by
@@ -2042,12 +1587,6 @@ lemma tail_conv_nonneg (V m : ℕ) :
     split
     · norm_num
     · norm_num
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma tail_conv_le_log (V m : ℕ) :
     ((Λ - truncate Λ V) * (ζ : ArithmeticFunction ℝ)) m ≤ Real.log m := by
@@ -2073,12 +1612,6 @@ lemma tail_conv_le_log (V m : ℕ) :
         linarith
     _ = ∑ d ∈ m.divisors, Λ d := Nat.sum_divisorsAntidiagonal (f := fun d _ => Λ d)
     _ = Real.log m := vonMangoldt_sum
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma tail_conv_eq_zero_of_le (V m : ℕ) (hm : m ≤ V) :
     ((Λ - truncate Λ V) * (ζ : ArithmeticFunction ℝ)) m = 0 := by
@@ -2091,22 +1624,10 @@ lemma tail_conv_eq_zero_of_le (V m : ℕ) (hm : m ≤ V) :
     have h2 : x.1 ≤ m := Nat.le_of_dvd (by omega) h1
     omega
   rw [sub_apply', truncate_apply, if_pos hle, sub_self, zero_mul]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma moebius_tail_eq_zero_of_le (U d : ℕ) (hd : d ≤ U) :
     ((μ : ArithmeticFunction ℝ) - truncate (μ : ArithmeticFunction ℝ) U) d = 0 := by
   rw [sub_apply', truncate_apply, if_pos hd, sub_self]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma abs_moebius_tail_le_one (U d : ℕ) :
     |((μ : ArithmeticFunction ℝ) - truncate (μ : ArithmeticFunction ℝ) U) d| ≤ 1 := by
@@ -2119,12 +1640,6 @@ lemma abs_moebius_tail_le_one (U d : ℕ) :
     rw [ArithmeticFunction.intCoe_apply]
     calc |((μ d : ℤ) : ℝ)| = ((|μ d| : ℤ) : ℝ) := by rw [Int.cast_abs]
       _ ≤ 1 := by exact_mod_cast h
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma geom_sqrt2_up (t₀ T : ℕ) :
     ∑ t ∈ Finset.Icc t₀ T, (Real.sqrt 2) ^ t ≤ 4 * (Real.sqrt 2) ^ T := by
@@ -2160,12 +1675,6 @@ lemma geom_sqrt2_up (t₀ T : ℕ) :
   rw [hpow]
   nlinarith [hpowpos, hsqrt2ge,
     mul_nonneg hpowpos.le (show (0:ℝ) ≤ 3 * Real.sqrt 2 - 4 by nlinarith [hsqrt2ge])]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma geom_sqrt2_down (t₀ T : ℕ) :
     ∑ t ∈ Finset.Icc t₀ T, (1 / Real.sqrt 2) ^ t ≤ 4 * (1 / Real.sqrt 2) ^ t₀ := by
@@ -2213,12 +1722,6 @@ lemma geom_sqrt2_down (t₀ T : ℕ) :
       _ = 4 * (1 / Real.sqrt 2) ^ t₀ := by ring
   · rw [Finset.Icc_eq_empty (by omega), Finset.sum_empty]
     positivity
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sqrt_add_le' (a b : ℝ) : Real.sqrt (a + b) ≤ Real.sqrt a + Real.sqrt b := by
   have h : Real.sqrt (a + b) ≤ Real.sqrt (Real.sqrt a ^ 2 + Real.sqrt b ^ 2 + 2 * (Real.sqrt a * Real.sqrt b)) := by
@@ -2243,12 +1746,6 @@ lemma sqrt_add_le' (a b : ℝ) : Real.sqrt (a + b) ≤ Real.sqrt a + Real.sqrt b
   rw [show Real.sqrt a ^ 2 + Real.sqrt b ^ 2 + 2 * (Real.sqrt a * Real.sqrt b)
       = (Real.sqrt a + Real.sqrt b) ^ 2 from by ring,
     Real.sqrt_sq (by positivity)]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sqrt_add4_le (a b c d : ℝ) :
     Real.sqrt (a + b + c + d) ≤ Real.sqrt a + Real.sqrt b + Real.sqrt c + Real.sqrt d := by
@@ -2259,42 +1756,18 @@ lemma sqrt_add4_le (a b c d : ℝ) :
     _ ≤ ((Real.sqrt a + Real.sqrt b) + Real.sqrt c) + Real.sqrt d := by
         gcongr; exact sqrt_add_le' _ _
     _ = Real.sqrt a + Real.sqrt b + Real.sqrt c + Real.sqrt d := by ring
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sqrt_two_pow (t : ℕ) : Real.sqrt ((2 : ℝ) ^ t) = (Real.sqrt 2) ^ t := by
   rw [show ((2 : ℝ) ^ t) = ((Real.sqrt 2) ^ t) ^ 2 from by
     rw [← pow_mul, mul_comm, pow_mul, Real.sq_sqrt (by norm_num)],
     Real.sqrt_sq (by positivity)]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sqrt_two_pow_inv (t : ℕ) : (1 / Real.sqrt 2) ^ t = Real.sqrt (1 / (2 : ℝ) ^ t) := by
   rw [div_pow, one_pow, ← sqrt_two_pow, one_div, ← Real.sqrt_inv, one_div]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma sqrt_const_mul_sq (c : ℝ) (hc : 0 ≤ c) (N : ℕ) :
     Real.sqrt (c * (N:ℝ)^2) = Real.sqrt c * N := by
   rw [Real.sqrt_mul hc, Real.sqrt_sq (by positivity)]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma s4_dyadic_assembly (N q V U t₀ Tmax : ℕ) (hq : 2 ≤ q) (hN1 : 1 ≤ N) (hU1 : 1 ≤ U)
     (ht0T : t₀ ≤ Tmax)
@@ -2418,12 +1891,6 @@ lemma s4_dyadic_assembly (N q V U t₀ Tmax : ℕ) (hq : 2 ≤ q) (hN1 : 1 ≤ N
     ring
   rw [hT2, hT4]
   exact add_le_add (add_le_add (add_le_add hP1 (le_of_eq rfl)) hP3) (le_of_eq rfl)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma s4_block_absorb (D x y q L N : ℝ)
     (hD1 : 1 ≤ D) (hq2 : 2 ≤ q) (hL0 : 0 ≤ L) (hx0 : 0 ≤ x) (hy0 : 0 ≤ y) (hN0 : 0 ≤ N)
@@ -2480,12 +1947,6 @@ lemma s4_block_absorb (D x y q L N : ℝ)
         + (8 * D * q * L * x + 8 * D * q * L * y + 8 * D * q * L) := by ring
   rw [hEexp]
   linarith [hG_ND, hG_Nq, hG_ND2, hG_NqL]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma s4_block_hbnd (a q N V t : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2) (g : ℕ → ℝ) (G : ℝ)
@@ -2560,12 +2021,6 @@ lemma s4_block_hbnd (a q N V t : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α 
           + 64 * N ^ 2 * (1 + Real.log (2 * q)) / (2:ℝ) ^ t
           + 36 * N * q * (1 + Real.log (2 * q))) :=
         mul_le_mul_of_nonneg_left habs (by positivity)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma S4_bound_tight (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2) (U V N : ℕ)
@@ -2785,12 +2240,6 @@ lemma S4_bound_tight (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ
           rw [Finset.Ioc_eq_empty (by omega), Finset.sum_empty]
           apply mul_nonneg (Real.log_nonneg (by exact_mod_cast hN1))
           positivity
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma S3_bound (V N : ℕ) (α : ℝ) :
     ‖∑ n ∈ Finset.Ioc 0 N, ((truncate Λ V n : ℝ) : ℂ) * e ((n : ℝ) * α)‖
@@ -2818,12 +2267,6 @@ lemma S3_bound (V N : ℕ) (α : ℝ) :
         · intro n _ _
           exact vonMangoldt_nonneg
     _ ≤ (V : ℝ) * Real.log V := sum_vonMangoldt_le V
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma vinogradov_sup_skeleton (U V N : ℕ) (α : ℝ) :
     ‖∑ n ∈ Finset.Ioc 0 N, ((Λ n : ℝ) : ℂ) * e ((n : ℝ) * α)‖
@@ -2865,12 +2308,6 @@ lemma vinogradov_sup_skeleton (U V N : ℕ) (α : ℝ) :
         have := norm_sub_le S1 S2
         linarith
     _ = ‖S1‖ + ‖S2‖ + ‖S3‖ + ‖S4‖ := by ring
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma S2_bound_tight (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2) (U V N : ℕ)
@@ -2960,12 +2397,6 @@ lemma S2_bound_tight (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ
         rw [hcap]
         push_cast at this ⊢
         exact this
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 lemma S1_bound_tight (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2) (U N : ℕ) (hU : U ≤ N) :
@@ -3147,12 +2578,6 @@ lemma S1_bound_tight (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ
                 rw [hcap]
             _ ≤ _ := hd
         linarith
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 1000000 in
 theorem vinogradov_sup_tight2 (a q : ℕ) (hq : 2 ≤ q) (ha : Nat.Coprime a q) (α : ℝ)
     (hα : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2) (U V N : ℕ)
@@ -3187,13 +2612,6 @@ open MinSum
 open Finset
 namespace MinorArc
 set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 lemma natlog2_le_two_log (N : ℕ) (hN : 2 ≤ N) : ((Nat.log 2 N : ℕ) : ℝ) ≤ 2 * Real.log N := by
   have hself : (2 : ℕ) ^ Nat.log 2 N ≤ N := Nat.pow_log_le_self 2 (by omega)
   have hlog : ((Nat.log 2 N : ℝ)) * Real.log 2 ≤ Real.log N := by
@@ -3203,13 +2621,6 @@ lemma natlog2_le_two_log (N : ℕ) (hN : 2 ≤ N) : ((Nat.log 2 N : ℕ) : ℝ) 
   have hlog2 : (1 : ℝ) / 2 ≤ Real.log 2 := by linarith [Real.log_two_gt_d9]
   have hk0 : (0:ℝ) ≤ ((Nat.log 2 N : ℕ) : ℝ) := by positivity
   nlinarith [hlog, hlog2, hk0, mul_nonneg hk0 (show (0:ℝ) ≤ Real.log 2 - 1/2 by linarith)]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 4000000 in
 lemma csup_g1 (a b c d p q Z L : ℝ)
     (ha : a ≤ L) (ha0 : 0 ≤ a) (hb : b ≤ 2 * Z) (hc : 1 + c ≤ L) (hc0 : 0 ≤ 1 + c)
@@ -3231,13 +2642,6 @@ lemma csup_g1 (a b c d p q Z L : ℝ)
     _ ≤ 90 * (Z * L ^ 3) := by
         nlinarith [mul_nonneg (mul_nonneg hZ0 (sq_nonneg L)) (show (0:ℝ) ≤ 90 * L - 86 by linarith)]
 set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 lemma csup_g2 (b cc d p q Z L : ℝ)
     (hf : cc ≤ 2 * L) (hf0 : 0 ≤ cc) (hb : b ≤ 2 * Z) (hc : 1 + cc ≤ 2 * L) (hc0 : 0 ≤ 1 + cc)
     (hpq : 16 * (p * p) + 4 * q ≤ 20 * Z) (hd : 2 + d ≤ 2 * L) (hd0 : 0 ≤ 2 + d)
@@ -3258,13 +2662,6 @@ lemma csup_g2 (b cc d p q Z L : ℝ)
     _ ≤ 90 * (Z * L ^ 3) := by
         nlinarith [mul_nonneg (mul_nonneg hZ0 (sq_nonneg L)) (show (0:ℝ) ≤ 90 * L - 88 by linarith)]
 set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 lemma csup_g4 (a t1 t2 t3 t4 Z L : ℝ)
     (ha : a ≤ L) (ha0 : 0 ≤ a) (h1 : t1 ≤ 16 * Z) (h2 : t2 ≤ 12 * (Z * L))
     (h3 : t3 ≤ 64 * (Z * L)) (h4 : t4 ≤ 12 * (Z * L ^ 2)) (hZ0 : 0 ≤ Z) (hL1 : 1 ≤ L) :
@@ -3275,13 +2672,6 @@ lemma csup_g4 (a t1 t2 t3 t4 Z L : ℝ)
   calc a * (t1 + t2 + t3 + t4) ≤ a * (110 * (Z * L ^ 2)) := mul_le_mul_of_nonneg_left hin ha0
     _ ≤ L * (110 * (Z * L ^ 2)) := mul_le_mul_of_nonneg_right ha (by positivity)
     _ = 110 * (Z * L ^ 3) := by ring
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
 set_option maxHeartbeats 4000000 in
 lemma minorCsup_bound (N P Q : ℕ) (hP2 : 2 ≤ P) (hPN : P ^ 3 ≤ N) (hPQ : P * Q ≤ N) :
     minorCsup N P P P Q ≤ 300 * (N : ℝ) * (Real.log N + 2) ^ 3 / Real.sqrt P := by
@@ -3501,14 +2891,6 @@ open ArithmeticFunction
 open scoped ArithmeticFunction
 end VonMangoldtParseval
 section ArcDecomposition
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 set_option maxHeartbeats 1000000 in
 lemma arc_decomposition (α : ℝ) (Q : ℕ) (hQ : 0 < Q) :
     ∃ (a : ℤ) (q : ℕ), 0 < q ∧ q ≤ Q ∧ Int.gcd a q = 1 ∧
@@ -3524,14 +2906,6 @@ lemma arc_decomposition (α : ℝ) (Q : ℕ) (hQ : 0 < Q) :
   apply one_div_le_one_div_of_le (by positivity)
   have hle : (r.den : ℝ) ≤ Q := by exact_mod_cast hden
   nlinarith [hqpos]
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 set_option maxHeartbeats 1000000 in
 lemma arc_dichotomy (α : ℝ) (P Q : ℕ) (hP : 0 < P) (hPQ : P ≤ Q) :
     (∃ (a : ℤ) (q : ℕ), 0 < q ∧ q ≤ P ∧ Int.gcd a q = 1 ∧
@@ -3543,14 +2917,6 @@ lemma arc_dichotomy (α : ℝ) (P Q : ℕ) (hP : 0 < P) (hPQ : P ≤ Q) :
   by_cases hqP : q ≤ P
   · exact Or.inl ⟨a, q, hq0, hqP, hgcd, hnear⟩
   · exact Or.inr ⟨a, q, lt_of_not_ge hqP, hqQ, hgcd, hsq⟩
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 set_option maxHeartbeats 1000000 in
 lemma minorSet_property (P Q : ℕ) (hP : 0 < P) (hPQ : P ≤ Q) (α : ℝ)
     (hα : α ∈ Set.Ioc (0:ℝ) 1 \ MajorArcs P Q) :
@@ -3565,14 +2931,6 @@ lemma minorSet_property (P Q : ℕ) (hP : 0 < P) (hPQ : P ≤ Q) (α : ℝ)
     rw [Metric.mem_closedBall, Real.dist_eq]
     exact hnear
   · exact h
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 set_option maxHeartbeats 1000000 in
 lemma minor_anchor_nat (α : ℝ) (a : ℤ) (q : ℕ) (hq2 : 2 ≤ q) (hpos : 0 < α)
     (hgcd : Int.gcd a q = 1) (hsq : |α - (a : ℝ) / q| ≤ 1 / (q : ℝ) ^ 2) :
@@ -3613,14 +2971,6 @@ lemma minor_anchor_nat (α : ℝ) (a : ℤ) (q : ℕ) (hq2 : 2 ≤ q) (hpos : 0 
   exact hsq
 open ArithmeticFunction
 open scoped ArithmeticFunction
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 set_option maxHeartbeats 1000000 in
 noncomputable def tightSupRHS (q U V N : ℕ) : ℝ :=
   2 * Real.log (N + 1) *
@@ -3638,14 +2988,6 @@ noncomputable def tightSupRHS (q U V N : ℕ) : ℝ :=
         + 64 * N * Real.sqrt (1 + Real.log (2 * q)) / Real.sqrt U
         + 6 * ((Nat.log 2 (N / (V + 1)) - Nat.log 2 (U + 1) + 1 : ℕ) : ℝ)
             * Real.sqrt (N * q * (1 + Real.log (2 * q))))
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 set_option maxHeartbeats 1000000 in
 lemma minor_sup_uniform (N P Q U V : ℕ) (hP : 0 < P) (hPQ : P ≤ Q)
     (hU : U ≤ N) (hUV : U * V ≤ N) (hUV1 : 1 ≤ U * V) (Csup : ℝ)
@@ -3659,14 +3001,6 @@ lemma minor_sup_uniform (N P Q U V : ℕ) (hP : 0 < P) (hPQ : P ≤ Q)
   obtain ⟨hcop, hanchor⟩ := minor_anchor_nat α a q hq2 hpos hgcd hsq
   have hb := vinogradov_sup_tight2 a.toNat q hq2 hcop α hanchor U V N hU hUV hUV1
   exact le_trans hb (henv q hPq hqQ)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 set_option maxHeartbeats 1000000 in
 lemma env_natdiv_bound (U q Q : ℕ) (hq2 : 2 ≤ q) (hqQ : q ≤ Q) :
     ((U / (q / 2) + 1 : ℕ) : ℝ) * (2 * (2 * (q : ℝ)) + 4 * q * (1 + Real.log (2 * q)))
@@ -3702,14 +3036,6 @@ lemma env_natdiv_bound (U q Q : ℕ) (hq2 : 2 ≤ q) (hqQ : q ≤ Q) :
     _ = (16 * U + 4 * q) * (2 + Real.log (2 * q)) := by field_simp; ring
     _ ≤ (16 * U + 4 * Q) * (2 + Real.log (2 * Q)) := by
         apply mul_le_mul (by linarith) (by linarith) hLog2q (by positivity)
-set_option maxHeartbeats 4000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 2000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 1000000 in
-set_option maxHeartbeats 4000000 in
 set_option maxHeartbeats 1000000 in
 lemma tightSupRHS_le (N U V P Q q : ℕ)
     (hN1 : 1 ≤ N) (hP1 : 1 ≤ P) (hU1 : 1 ≤ U) (hV1 : 1 ≤ V)
