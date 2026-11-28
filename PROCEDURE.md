@@ -1,0 +1,9 @@
+# Merge watch procedure (run at each check-in)
+State: prs.json in this directory (update its "merged", "retriggered", "commented" maps; keep it the source of truth).
+1. For every PR in prs.json not yet in "merged": read it with mcp__github__pull_request_read method get (owner lefttosolve2, repo open-math-agents). If merged, record merged[pr] = merged_at. If closed without merge, report to the user and stop acting on its subtree.
+2. For every unmerged PR whose parents are ALL merged and that is not in "retriggered":
+   a. git -C /home/user/open-math-agents fetch up main; in its worktree /home/user/wt-pr-<id> (for 41164: /home/user/wt-e689fix; create from origin/<branch> if missing) run git rebase up/main (the PR has exactly one file; resolve nothing else), then git -c push.negotiate=true push --force-with-lease=<branch>:<old sha> origin HEAD:<branch> (retry on 429). This re-runs its upstream check on a merge commit that now contains its parents.
+   b. Record retriggered[pr] = new head sha.
+3. For every PR in "retriggered" without a final verdict: mcp__github__pull_request_read get_check_runs. When completed: if success, post ONE comment (prctl.sh comment <pr> <file>) saying: it depends on <parents with their ids>, merged at <times>; its earlier check failed only because the checker requires the parent reduction module (and, for erdos-689, the statement fix #41164) to be on main before a step can be checked; it has now been rebased onto main and the check passes (link the run). Record commented[pr]. If failure: read the log (gh cannot reach upstream; use the run's details_url via get_check_runs and, if needed, re-run the same file on the fork cloud-check branch cloud/e689-<key>) and report to the user before commenting.
+4. Report to the user only what changed (merges, re-runs, verdicts, comments). Stop scheduling once every PR is merged.
+Never push to upstream directly; never touch other people's PRs; comments only on our own PRs listed here.
