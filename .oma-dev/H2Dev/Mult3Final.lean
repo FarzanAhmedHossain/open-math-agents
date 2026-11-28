@@ -218,7 +218,7 @@ theorem m3f_classes_mul_le {β : Type*} [Fintype β] (T : Set FiniteGrp.{0})
     (hM : ∀ G ∈ T, M ≤ ({d | R G d}.ncard : ℝ)) :
     ((Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) '' T).ncard : ℝ) * M ≤
       ({d | ∃ G ∈ T, R G d}.ncard : ℝ) := by
-  rcases lt_or_le M 0 with hM0 | hM0
+  rcases lt_or_ge M 0 with hM0 | hM0
   · have h1 : ((Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) '' T).ncard : ℝ) *
         M ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _) hM0.le
     exact h1.trans (Nat.cast_nonneg _)
@@ -238,6 +238,54 @@ theorem m3f_layers {D : RecData m} (hD : D ∈ cnt3Codes m r1 r2 s lam m2 m3 r3)
   obtain ⟨hr1, hr2, -, hs, -, -, hs2, hs3⟩ := cnt3_codes_lf hD h2
   exact ⟨h2, h3, hs, hr1, hr2, hs2, hs3⟩
 
+/-- The index set of the fibrewise count: recorded data of `cnt3Codes` (at `δ = 0`) and the
+realised power word arrays over them. -/
+noncomputable def m3fIdx (m r1 r2 s m2 m3 r3 : ℕ) :
+    Finset (Σ D : RecData m, (Fin D.2.2.1.tot → Fin D.2.2.1.tot → Fin (2 ^ m))) :=
+  (cnt3Codes m r1 r2 s 0 m2 m3 r3).sigma
+    (fun D => (Set.toFinite (realizedB Nat.prime_two (cnt3Set m r1 r2 s 0 m2 m3 r3) D)).toFinset)
+
+/-- The index set has at most `|RecData m| 2 ^ cnt3PW` elements (Theorem 3.1). -/
+theorem m3fIdx_card_le :
+    (m3fIdx m r1 r2 s m2 m3 r3).card ≤ Fintype.card (RecData m) * 2 ^ cnt3PW r1 r2 r3 0 m2 m3 := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  unfold m3fIdx
+  rw [Finset.card_sigma]
+  have hD : ∀ D ∈ cnt3Codes m r1 r2 s 0 m2 m3 r3,
+      (Set.toFinite (realizedB Nat.prime_two (cnt3Set m r1 r2 s 0 m2 m3 r3) D)).toFinset.card ≤
+        2 ^ cnt3PW r1 r2 r3 0 m2 m3 := by
+    intro D hD
+    rw [← Set.ncard_eq_toFinset_card, ← cnt3_pw_eq hD]
+    exact (ncard_realizedB_le Nat.prime_two _ D).trans
+      (liqiao_thm_3_1 D.1.val (fibRk D) (fibAk D) (fibAk_pos D))
+  refine (Finset.sum_le_sum hD).trans ?_
+  rw [Finset.sum_const, smul_eq_mul]
+  exact Nat.mul_le_mul_right _ (Finset.card_le_univ _)
+
+/-- Every code of the `k`-family is indexed by `m3fIdx` and an array of `m3fArr`. -/
+theorem m3f_codes_le_sum (F : Mult3Fam) {k : ℕ}
+    (hfam : ∀ G ∈ mult3Set m r1 r2 s 0 m2 m3 r3 (r1 - s) k, ∀ x : FullData 2 m, F m k G x →
+      SimsCode Nat.prime_two m G x ∧ x.1.2.1.val = s) :
+    {x : FullData 2 m | ∃ G ∈ mult3Set m r1 r2 s 0 m2 m3 r3 (r1 - s) k, F m k G x}.ncard ≤
+      ∑ i ∈ m3fIdx m r1 r2 s m2 m3 r3,
+        (Set.toFinite (m3fArr F m r1 r2 s m2 m3 r3 k i.1 i.2)).toFinset.card := by
+  refine ncard_le_sum_of_rel (β := fun i => m3fCArr i.1) (m3fIdx m r1 r2 s m2 m3 r3)
+    (fun i => (Set.toFinite (m3fArr F m r1 r2 s m2 m3 r3 k i.1 i.2)).toFinset)
+    (fun i x c => x = (⟨i.1, (i.2, c)⟩ : FullData 2 m)) ?_ ?_
+  · intro x hx
+    obtain ⟨G, hG, hF⟩ := hx
+    obtain ⟨hcode, hs⟩ := hfam G hG x hF
+    have hGc := mult3Set_subset hG
+    have hmem : (⟨x.1, x.2.1⟩ : Σ D : RecData m, (Fin D.2.2.1.tot → Fin D.2.2.1.tot →
+        Fin (2 ^ m))) ∈ m3fIdx m r1 r2 s m2 m3 r3 := by
+      unfold m3fIdx
+      rw [Finset.mem_sigma]
+      exact ⟨mem_cnt3Codes.2 ⟨hs, G, hGc, x.2, hcode⟩,
+        (Set.toFinite _).mem_toFinset.2 ⟨G, hGc, x.2.2, hcode⟩⟩
+    exact ⟨⟨x.1, x.2.1⟩, hmem, x.2.2, (Set.toFinite _).mem_toFinset.2 ⟨G, hG, hF⟩, rfl⟩
+  · intro x1 _ x2 _ i c h1 h2
+    exact h1.trans h2.symm
+
 /-- The codes of the `k`-family, counted over the recorded data and the power word arrays: with
 a uniform bound `M` on the commutator arrays `m3fArr` over each recorded datum of `cnt3Codes`,
 there are at most `|RecData m| 2 ^ cnt3PW M` codes. -/
@@ -249,51 +297,28 @@ theorem m3f_codes_ncard_le (F : Mult3Fam) {k : ℕ}
       Fin (2 ^ m), ((m3fArr F m r1 r2 s m2 m3 r3 k D B).ncard : ℝ) ≤ M) :
     ({x : FullData 2 m | ∃ G ∈ mult3Set m r1 r2 s 0 m2 m3 r3 (r1 - s) k, F m k G x}.ncard : ℝ) ≤
       (Fintype.card (RecData m) : ℝ) * 2 ^ cnt3PW r1 r2 r3 0 m2 m3 * M := by
-  classical
-  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  let I := (cnt3Codes m r1 r2 s 0 m2 m3 r3).sigma
-    (fun D => (Set.toFinite (realizedB Nat.prime_two (cnt3Set m r1 r2 s 0 m2 m3 r3) D)).toFinset)
-  have h1 : {x : FullData 2 m | ∃ G ∈ mult3Set m r1 r2 s 0 m2 m3 r3 (r1 - s) k,
-      F m k G x}.ncard ≤
-      ∑ i ∈ I, (Set.toFinite (m3fArr F m r1 r2 s m2 m3 r3 k i.1 i.2)).toFinset.card := by
-    refine ncard_le_sum_of_rel (β := fun i => m3fCArr i.1) I
-      (fun i => (Set.toFinite (m3fArr F m r1 r2 s m2 m3 r3 k i.1 i.2)).toFinset)
-      (fun i x c => x = (⟨i.1, (i.2, c)⟩ : FullData 2 m)) ?_ ?_
-    · rintro ⟨D, B, Cc⟩ ⟨G, hG, hF⟩
-      obtain ⟨hcode, hs⟩ := hfam G hG _ hF
-      have hGc := mult3Set_subset hG
-      refine ⟨⟨D, B⟩, Finset.mem_sigma.2 ⟨mem_cnt3Codes.2 ⟨hs, G, hGc, (B, Cc), hcode⟩,
-        (Set.toFinite _).mem_toFinset.2 ⟨G, hGc, Cc, hcode⟩⟩, Cc,
-        (Set.toFinite _).mem_toFinset.2 ⟨G, hG, hF⟩, rfl⟩
-    · intro x1 _ x2 _ i c h1 h2
-      exact h1.trans h2.symm
-  have h2 : ((∑ i ∈ I, (Set.toFinite (m3fArr F m r1 r2 s m2 m3 r3 k i.1 i.2)).toFinset.card :
-      ℕ) : ℝ) ≤ ∑ _i ∈ I, M := by
-    push_cast
-    refine Finset.sum_le_sum fun i hi => ?_
+  have h1 := m3f_codes_le_sum F hfam
+  have hle : ∀ i ∈ m3fIdx m r1 r2 s m2 m3 r3,
+      ((Set.toFinite (m3fArr F m r1 r2 s m2 m3 r3 k i.1 i.2)).toFinset.card : ℝ) ≤ M := by
+    intro i hi
     rw [← Set.ncard_eq_toFinset_card]
-    exact hM i.1 (Finset.mem_sigma.1 hi).1 i.2
-  have h3 : I.card ≤ Fintype.card (RecData m) * 2 ^ cnt3PW r1 r2 r3 0 m2 m3 := by
-    rw [Finset.card_sigma]
-    calc ∑ D ∈ cnt3Codes m r1 r2 s 0 m2 m3 r3,
-          (Set.toFinite (realizedB Nat.prime_two (cnt3Set m r1 r2 s 0 m2 m3 r3) D)).toFinset.card
-        ≤ ∑ _D ∈ cnt3Codes m r1 r2 s 0 m2 m3 r3, 2 ^ cnt3PW r1 r2 r3 0 m2 m3 :=
-          Finset.sum_le_sum fun D hD => by
-            rw [← Set.ncard_eq_toFinset_card, ← cnt3_pw_eq hD]
-            exact (ncard_realizedB_le Nat.prime_two _ D).trans
-              (liqiao_thm_3_1 D.1.val (fibRk D) (fibAk D) (fibAk_pos D))
-      _ = (cnt3Codes m r1 r2 s 0 m2 m3 r3).card * 2 ^ cnt3PW r1 r2 r3 0 m2 m3 := by
-          rw [Finset.sum_const, smul_eq_mul]
-      _ ≤ _ := Nat.mul_le_mul_right _ (Finset.card_le_univ _)
-  rw [Finset.sum_const, nsmul_eq_mul] at h2
-  have h3' : (I.card : ℝ) ≤ (Fintype.card (RecData m) : ℝ) * 2 ^ cnt3PW r1 r2 r3 0 m2 m3 := by
-    exact_mod_cast h3
-  calc ({x : FullData 2 m | ∃ G ∈ mult3Set m r1 r2 s 0 m2 m3 r3 (r1 - s) k,
-        F m k G x}.ncard : ℝ)
-      ≤ ((∑ i ∈ I, (Set.toFinite (m3fArr F m r1 r2 s m2 m3 r3 k i.1 i.2)).toFinset.card :
-          ℕ) : ℝ) := by exact_mod_cast h1
-    _ ≤ (I.card : ℝ) * M := h2
-    _ ≤ _ := mul_le_mul_of_nonneg_right h3' hM0
+    have hi' : i.1 ∈ cnt3Codes m r1 r2 s 0 m2 m3 r3 := by
+      unfold m3fIdx at hi
+      exact (Finset.mem_sigma.1 hi).1
+    exact hM i.1 hi' i.2
+  have h2 : (∑ i ∈ m3fIdx m r1 r2 s m2 m3 r3,
+      ((Set.toFinite (m3fArr F m r1 r2 s m2 m3 r3 k i.1 i.2)).toFinset.card : ℝ)) ≤
+        ((m3fIdx m r1 r2 s m2 m3 r3).card : ℝ) * M := by
+    refine (Finset.sum_le_sum hle).trans (le_of_eq ?_)
+    rw [Finset.sum_const, nsmul_eq_mul]
+  have h3 : ((m3fIdx m r1 r2 s m2 m3 r3).card : ℝ) ≤
+      (Fintype.card (RecData m) : ℝ) * 2 ^ cnt3PW r1 r2 r3 0 m2 m3 := by
+    exact_mod_cast m3fIdx_card_le
+  have h1' : ({x : FullData 2 m | ∃ G ∈ mult3Set m r1 r2 s 0 m2 m3 r3 (r1 - s) k,
+      F m k G x}.ncard : ℝ) ≤ ∑ i ∈ m3fIdx m r1 r2 s m2 m3 r3,
+        ((Set.toFinite (m3fArr F m r1 r2 s m2 m3 r3 k i.1 i.2)).toFinset.card : ℝ) := by
+    exact_mod_cast h1
+  exact h1'.trans (h2.trans (mul_le_mul_of_nonneg_right h3 hM0))
 
 end M3FBook
 
