@@ -1667,7 +1667,8 @@ theorem m3tEfull_ncard_le {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : 
   have h1 := Set.ncard_le_ncard (m3tEfull_subset hp T k) hfin
   have h2 := m3t_ncard_biUnion_le (Finset.univ : Finset (RecData m))
     (fun D => (Sigma.mk D) '' m3tED hp T k D)
-  have h3 : ∀ D : RecData m, ((Sigma.mk D) '' m3tED hp T k D).ncard ≤ (m3tED hp T k D).ncard :=
+  have h3 : ∀ D : RecData m, ((Sigma.mk D : _ → FullData p m) '' m3tED hp T k D).ncard ≤
+      (m3tED hp T k D).ncard :=
     fun D => Set.ncard_image_le (Set.toFinite (m3tED hp T k D))
   exact h1.trans (h2.trans (Finset.sum_le_sum fun D _ => h3 D))
 
