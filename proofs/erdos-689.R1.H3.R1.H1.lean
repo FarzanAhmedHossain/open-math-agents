@@ -5,35 +5,36 @@ Apache-2.0), following Przemek Chojecki's manuscript; ported by @FarzanAhmedHoss
 Mechanically compacted bundle: comments stripped, local and declaration names shortened, Mathlib aliases,
 whitespace compacted. -/
 noncomputable section
-open ArithmeticFunction renaming vonMangoldt→ZA,moebius→ZF,isMultiplicative_moebius→Y5,vonMangoldt_ne_zero_iff→Y6,vonMangoldt_apply_prime→Y7,moebius_apply_prime→XE,vonMangoldt_nonneg→XH,vonMangoldt_le_log→XI,zeta→XR,moebius_eq_zero_of_not_squarefree→Xj,moebius_mul_coe_zeta→X9,coe_mul_zeta_apply→ WE,abs_moebius_le_one→ WH,moebius_eq_or→ WU,one_apply→ Wb,map_zero→ SG,mul_apply→ SJ
-open Finset renaming mem_filter→ZB,range→ZC,sum_congr→ZG,mem_product→ZH,mem_range→ZI,Ico→ZJ,mem_Icc→ZK,prod_pos→ZL,Icc→ZM,sum_le_sum→ZP,Ioc→ZS,mem_image→Ze,mul_sum→Zk,sum_filter→Zp,mem_Ico→Zv,sum_mul→Z1,card_erase_of_mem→Z4,dvd_prod_of_mem→Z6,mem_Ioc→Z9,sum_comm→YB,mem_coe→YD,univ→YJ,prod_congr→YM,sum_const→YQ,abs_sum_le_sum_abs→YU,card_le_card→YV,mem_univ→YY,sum_sub_distrib→Yl,not_nonempty_iff_eq_empty→Yn,sum_product→Yp,mem_of_mem_filter→Yr,sum_div→Yt,sum_eq_zero→Y1,mem_powerset→XD,mem_insert→XS,sum_nonneg→XU,disjoint_left→XX,sum_le_sum_of_subset_of_nonneg→Xc,prod_mul_distrib→Xi,sum_Ico_eq_sub→Xr,sum_eq_single→Xw,sum_union→ WT,mem_union→ WV,sum_add_distrib→ WX,sum_bij→ Wi,card_product→ Wq,sum_filter_add_sum_filter_not→ Wr,card_eq_zero→ Ws,prod_natCast→ Wt,prod_nonneg→ W3,card_range→VE,sum_insert→VF,prod_image→VG,sum_subset→VO,card_image_of_injective→VY,card_univ→VZ,mem_sdiff→Vc,card_le_card_of_injOn→Vk,card_bij→Vm,prod_div_distrib→UG,mem_union_right→UN,sum_const_zero→UR,mem_union_left→Ue,card_filter_le→Uh,prod_coe_sort→Uv,filter_subset→Uw,card_image_le→Uz,prod_le_prod→U6,subset_sdiff→TA,prod_insert→TI,prod_filter→TJ,mem_biUnion→TK,prod_sdiff→TV,card_equiv→TW,sum_attach→Tk,sum_nbij'→Tv,mem_erase→Tw,sum_image→Tx,prod_add→T9,sum_ite→ SF
-open Nat renaming Coprime→ZD,gcd→ZQ,totient→ZT,floor→ZU,pos_of_dvd_of_pos→Za,mul_div_cancel'→Zb,mem_divisors→Zi,coprime_mul_iff_right→Zj,mod_eq_of_lt→Zo,le_div_iff_mul_le→Zt,prime_dvd_prime_iff_eq→Z5,Prime→Z7,primeFactors_prod→YF,prime_two→YG,mod_mod_of_dvd→YI,le_of_dvd→YS,mul_pos→YW,sqrt→YZ,cast_nonneg→Yc,ne_of_gt→Yf,mod_lt→Yh,mul_mod→Yj,log→Yo,dvd_div_iff_mul_dvd→Yw,ModEq→Yx,cast_sub→Y0,totient_pos→Y9,mem_primeFactors_of_ne_zero→XF,dvd_iff_mod_eq_zero→XJ,add_mod→XK,coprime_add_mul_left_left→XM,mul_comm→XN,mod_eq_zero_of_dvd→XO,div_le_self→XT,lcm→XZ,pow_le_pow_right→Xd,cast_ne_zero→Xg,div_pos→Xl,totient_prime→Xq,cast_add→Xt,modEq_zero_iff_dvd→Xv,primeFactors_mono→Xx,Primes→Xy,gcd_dvd_left→Xz,mul_le_mul_right→X4,mem_primeFactors→X5,add_le_add_right→X6,totient_mul→ WA,mod_add_div→ WB,gcd_eq_zero_iff→ WC,gcd_comm→ WG,cast_mul→ WI,dvd_of_mem_primeFactors→ WJ,eq_zero_or_pos→ WM,pos_of_ne_zero→ WO,modEq_iff_dvd→ WR,dvd_lcm_left→ Wa,div_lt_iff_lt_mul→ Wk,dvd_add_iff_right→ Wl,not_even_iff_odd→ Wz,lt_floor_add_one→ W0,floor_mono→ W2,pow_le_pow_left→ W5,mul_le_mul_left→ W9,mul_assoc→VJ,squarefree_iff_prime_squarefree→VK,prod_primeFactors_of_squarefree→VL,div_dvd_of_dvd→VQ,coprime_div_gcd_of_squarefree→Vd,add_comm→Vf,floor_le→Vg,le_of_lt→Vh,gcd_dvd_right→Vi,even_or_odd→V6,div_lt_div_of_lt_of_dvd→V9,totient_eq_card_coprime→UA,sub_le→UF,totient_two_mul_of_odd→UJ,eq_of_mul_eq_mul_left→UO,coprime_mul_iff_left→UZ,mul_div_cancel_left→Um,gcd_pos_of_pos_left→U4,floor_lt→U8,le_mul_of_pos_left→U9,dvd_gcd→TN,lcm_dvd→TY,gcdA→Tf,gcdB→Tj,div_le_div_right→Tm,dvd_lcm_right→ SK,gcd_eq_gcd_ab→ SM,le_floor_iff→ SO,gcd_eq_right→ SP,dvd_gcd_iff→ SX,div_add_mod→ SY,le_self_pow→ SZ,le_add_left→ Sd,div_lt_self→ Se
-open Real renaming log→ZE,exp→ZV,pi→ZW,log_natCast_nonneg→Zz,dist_eq→Z8,sin→YH,sqrt→YL,log_le_log→YP,norm_eq_abs→Yq,rpow_natCast→Yv,log_nonneg→XP,exp_pos→Xf,log_pos→ Wg,exp_le_exp→ Wh,pi_pos→ Wn,rpow_mul→ W6,sin_nonneg_of_nonneg_of_le_pi→VB,exp_add→VT,pi_ne_zero→Vz,nat_sqrt_le_real_sqrt→UB,exp_zero→UL,sqrt_sq→Uj,tendsto_log_atTop→Ut,volume_closedBall→U3,cos→TD,add_one_le_exp→TP,natLog_le_logb→TQ,rpow_le_rpow→T7,sqrt_eq_rpow→T8,exp_nat_mul→ SI
+open ArithmeticFunction renaming vonMangoldt→ZA,moebius→ZF,isMultiplicative_moebius→Y5,vonMangoldt_ne_zero_iff→Y6,vonMangoldt_apply_prime→Y7,moebius_apply_prime→XE,vonMangoldt_nonneg→XH,vonMangoldt_le_log→XI,zeta→XR,moebius_eq_zero_of_not_squarefree→Xj,moebius_mul_coe_zeta→X9,coe_mul_zeta_apply→ WE,abs_moebius_le_one→ WH,moebius_eq_or→ WU,one_apply→ Wb,map_zero→ SH,mul_apply→ SK
+open Finset renaming mem_filter→ZB,range→ZC,sum_congr→ZG,mem_product→ZH,mem_range→ZI,Ico→ZJ,mem_Icc→ZK,prod_pos→ZL,Icc→ZM,sum_le_sum→ZP,Ioc→ZS,mem_image→Ze,mul_sum→Zk,sum_filter→Zp,mem_Ico→Zv,sum_mul→Z1,card_erase_of_mem→Z4,dvd_prod_of_mem→Z6,mem_Ioc→Z9,sum_comm→YB,mem_coe→YD,univ→YJ,prod_congr→YM,sum_const→YQ,abs_sum_le_sum_abs→YU,card_le_card→YV,mem_univ→YY,sum_sub_distrib→Yl,not_nonempty_iff_eq_empty→Yn,sum_product→Yp,mem_of_mem_filter→Yr,sum_div→Yt,sum_eq_zero→Y1,mem_powerset→XD,mem_insert→XS,sum_nonneg→XU,disjoint_left→XX,sum_le_sum_of_subset_of_nonneg→Xc,prod_mul_distrib→Xi,sum_Ico_eq_sub→Xr,sum_eq_single→Xw,sum_union→ WT,mem_union→ WV,sum_add_distrib→ WX,sum_bij→ Wi,card_product→ Wq,sum_filter_add_sum_filter_not→ Wr,card_eq_zero→ Ws,prod_natCast→ Wt,prod_nonneg→ W3,card_range→VE,sum_insert→VF,prod_image→VG,sum_subset→VO,card_image_of_injective→VY,card_univ→VZ,mem_sdiff→Vc,card_le_card_of_injOn→Vm,card_bij→Vq,prod_div_distrib→UH,mem_union_right→UO,sum_const_zero→UU,mem_union_left→Uh,card_filter_le→Uj,prod_coe_sort→Uw,filter_subset→Uz,card_image_le→U3,prod_le_prod→U7,subset_sdiff→TB,prod_insert→TJ,prod_filter→TK,mem_biUnion→TN,prod_sdiff→TW,card_equiv→TY,sum_attach→Tm,sum_nbij'→Tw,mem_erase→Tx,sum_image→Ty,prod_add→ SD,sum_ite→ SG
+open Nat renaming Coprime→ZD,gcd→ZQ,totient→ZT,floor→ZU,pos_of_dvd_of_pos→Za,mul_div_cancel'→Zb,mem_divisors→Zi,coprime_mul_iff_right→Zj,mod_eq_of_lt→Zo,le_div_iff_mul_le→Zt,prime_dvd_prime_iff_eq→Z5,Prime→Z7,primeFactors_prod→YF,prime_two→YG,mod_mod_of_dvd→YI,le_of_dvd→YS,mul_pos→YW,sqrt→YZ,cast_nonneg→Yc,ne_of_gt→Yf,mod_lt→Yh,mul_mod→Yj,log→Yo,dvd_div_iff_mul_dvd→Yw,ModEq→Yx,cast_sub→Y0,totient_pos→Y9,mem_primeFactors_of_ne_zero→XF,dvd_iff_mod_eq_zero→XJ,add_mod→XK,coprime_add_mul_left_left→XM,mul_comm→XN,mod_eq_zero_of_dvd→XO,div_le_self→XT,lcm→XZ,pow_le_pow_right→Xd,cast_ne_zero→Xg,div_pos→Xl,totient_prime→Xq,cast_add→Xt,modEq_zero_iff_dvd→Xv,primeFactors_mono→Xx,Primes→Xy,gcd_dvd_left→Xz,mul_le_mul_right→X4,mem_primeFactors→X5,add_le_add_right→X6,totient_mul→ WA,mod_add_div→ WB,gcd_eq_zero_iff→ WC,gcd_comm→ WG,cast_mul→ WI,dvd_of_mem_primeFactors→ WJ,eq_zero_or_pos→ WM,pos_of_ne_zero→ WO,modEq_iff_dvd→ WR,dvd_lcm_left→ Wa,div_lt_iff_lt_mul→ Wk,dvd_add_iff_right→ Wl,not_even_iff_odd→ Wz,lt_floor_add_one→ W0,floor_mono→ W2,pow_le_pow_left→ W5,mul_le_mul_left→ W9,mul_assoc→VJ,squarefree_iff_prime_squarefree→VK,prod_primeFactors_of_squarefree→VL,div_dvd_of_dvd→VQ,coprime_div_gcd_of_squarefree→Vd,add_comm→Vf,floor_le→Vg,le_of_lt→Vh,gcd_dvd_right→Vi,even_or_odd→V7,div_lt_div_of_lt_of_dvd→UA,totient_eq_card_coprime→UB,sub_le→UG,totient_two_mul_of_odd→UK,eq_of_mul_eq_mul_left→UQ,coprime_mul_iff_left→Ud,mul_div_cancel_left→Uq,gcd_pos_of_pos_left→U5,floor_lt→U9,le_mul_of_pos_left→TA,dvd_gcd→TP,lcm_dvd→TZ,gcdA→Tj,gcdB→Tk,div_le_div_right→Tn,dvd_lcm_right→ SM,gcd_eq_gcd_ab→ SN,le_floor_iff→ SP,gcd_eq_right→ SU,dvd_gcd_iff→ SY,div_add_mod→ SZ,le_self_pow→ Sa,le_add_left→ Se,div_lt_self→ Sh
+open Real renaming log→ZE,exp→ZV,pi→ZW,log_natCast_nonneg→Zz,dist_eq→Z8,sin→YH,sqrt→YL,log_le_log→YP,norm_eq_abs→Yq,rpow_natCast→Yv,log_nonneg→XP,exp_pos→Xf,log_pos→ Wg,exp_le_exp→ Wh,pi_pos→ Wn,rpow_mul→ W6,sin_nonneg_of_nonneg_of_le_pi→VB,exp_add→VT,pi_ne_zero→V0,nat_sqrt_le_real_sqrt→UC,exp_zero→UN,sqrt_sq→Uk,tendsto_log_atTop→Uv,volume_closedBall→U4,cos→TE,add_one_le_exp→TQ,natLog_le_logb→TU,rpow_le_rpow→T8,sqrt_eq_rpow→T9,exp_nat_mul→ SJ
 open Metric renaming closedBall→ZO,mem_closedBall→Zm,isClosed_closedBall→Ym,closedBall_subset_closedBall→Yz
-open Set renaming Ioc→ZR,mem_iUnion→Zr,inter_subset_left→Zu,Icc→Zy,disjoint_left→Xb,mem_inter_iff→ WS,mem_preimage→Vv,mem_iUnion₂→V5,InjOn→Uq,inter_subset_right→TB,mem_Icc→TZ,mem_Ioc→Te
+open Set renaming Ioc→ZR,mem_iUnion→Zr,inter_subset_left→Zu,Icc→Zy,disjoint_left→Xb,mem_inter_iff→ WS,mem_preimage→Vw,mem_iUnion₂→V6,InjOn→Ur,inter_subset_right→TD,mem_Icc→Te,mem_Ioc→Tf
 open ZMod renaming natCast_eq_zero_iff→Zd,coprime_mod_iff_coprime→Zn,natCast_eq_natCast_iff→Z3,natCast_zmod_val→YC,natCast_eq_natCast_iff'→Yy,prodEquivPi→Y3,val_natCast_of_lt→Xo
 open Filter.Eventually renaming of_forall→Zl
-open Int renaming cast_natCast→Zw,gcd→YK,cast_mul→Xh,natCast_dvd_natCast→Xm,cast_zero→X0,gcd_add_mul_left_left→ WQ,gcd_natCast_natCast→ WZ,emod_add_mul_ediv→ Wm,toNat_of_nonneg→VA,emod_lt_of_pos→VS,emod_nonneg→V8,cast_one→U5,ceil_lt_add_one→Ty,gcd_dvd_right→ SH,gcd_dvd_left→ SN
+open Int renaming cast_natCast→Zw,gcd→YK,cast_mul→Xh,natCast_dvd_natCast→Xm,cast_zero→X0,gcd_add_mul_left_left→ WQ,gcd_natCast_natCast→ WZ,emod_add_mul_ediv→ Wm,toNat_of_nonneg→VA,emod_lt_of_pos→VS,emod_nonneg→V9,cast_one→U6,ceil_lt_add_one→Tz,gcd_dvd_right→ SI,gcd_dvd_left→ SO
 open MeasureTheory renaming integral_const_mul→Yd,norm_integral_le_integral_norm→Y8,setIntegral_mono_on→ Wf,integral_add→ W7,integral_sub→ W8
-open Complex renaming norm_real→Yk,abs_re_le_norm→Xk,I→X8,sub_re→Vr,normSq_eq_norm_sq→Vw,exp_eq_one_iff→UC,ofReal_ne_zero→UE,norm_natCast→UU,I_ne_zero→TE,mul_re→Tz,re_sum→ SD
+open Complex renaming norm_real→Yk,abs_re_le_norm→Xk,I→X8,sub_re→Vt,normSq_eq_norm_sq→Vz,exp_eq_one_iff→UE,ofReal_ne_zero→UF,norm_natCast→UZ,I_ne_zero→TI,mul_re→T7,re_sum→ SF
 open Continuous renaming intervalIntegrable→XC
 open Squarefree renaming squarefree_of_dvd→XG
 open Filter renaming eventually_all_finset→XL,atTop→Xn
-open Prod renaming ext→XQ,fst→ Sa
+open Prod renaming ext→XQ,fst→ Sb
 open Nat.Prime renaming pow_minFac→Xp,not_coprime_iff_dvd→VN
-open Function renaming Periodic→ WK,Injective→Ur,comp_def→U7
+open Function renaming Periodic→ WK,Injective→Ut,comp_def→U8
 open Filter.Tendsto renaming congr'→ WL
 open Nat.Coprime renaming prod_right→ WP
 open Set.Subset renaming antisymm→ Wd
 open Nat.ModEq renaming cancel_right_of_coprime→ Wv
 open ArithmeticFunction.IsMultiplicative renaming eulerProduct_hasProd→VR
-open Classical renaming byContradiction→Vq
-open MeasurableSet renaming iUnion→Vt
-open Summable renaming of_nonneg_of_le→V0
-open Equiv renaming mulLeft₀→V7,addRight→ SU
-open Fintype renaming card→UH,mem_piFinset→Ud,piFinset→TU
-open Dvd renaming intro→Uk
-open Subtype renaming ext→ Sb
+open Circle renaming norm_coe→Vk
+open Classical renaming byContradiction→Vr
+open MeasurableSet renaming iUnion→Vv
+open Summable renaming of_nonneg_of_le→V5
+open Equiv renaming mulLeft₀→V8,addRight→ SX
+open Fintype renaming card→UJ,mem_piFinset→Ue,piFinset→TV
+open Dvd renaming intro→Um
+open Subtype renaming ext→ Sd
 alias Zq:=squeeze_zero'
 alias YA:=tendsto_natCast_atTop_atTop
 alias YN:=norm_mul
@@ -47,11 +48,11 @@ alias WD:=dvd_mul_left
 alias Wj:=div_eq_div_iff
 alias Ww:=div_le_div_of_nonneg_left
 alias Ve:=div_lt_one
-alias UK:=sq_pos_of_pos
-alias UQ:=div_le_one
-alias Tn:=le_div_iff₀
-alias Tu:=div_ne_zero
-alias Sh:=mul_left_comm
+alias UL:=sq_pos_of_pos
+alias UR:=div_le_one
+alias Tu:=le_div_iff₀
+alias Tv:=div_ne_zero
+alias Sj:=mul_left_comm
 section
 open Real Complex MeasureTheory Filter Topology BoundedContinuousFunction SchwartzMap
 open scoped ContDiff
@@ -66,7 +67,7 @@ structure W1 (n:ℕ) (E:Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] where
  integrable:∀ ⦃k⦄,k≤n→Integrable (iteratedDeriv k toFun)
 abbrev W21:=W1 2 ℂ
 section lemmas
-lemma acB:ContDiff ℝ ∞ ofReal:=by
+lemma acC:ContDiff ℝ ∞ ofReal:=by
  have key x:HasDerivAt ofReal 1 x:=hasDerivAt_id x |>.ofReal_comp
  have key':deriv ofReal= fun _=>1:=by ext x ; exact (key x).deriv
  refine contDiff_infty_iff_deriv.mpr ⟨fun x => (key x).differentiableAt,?_⟩
@@ -76,11 +77,11 @@ namespace CS
 variable {f:CS n E} {R x v:ℝ}
 instance:CoeFun (CS n E) (fun _=>ℝ→E) where coe:=CS.toFun
 instance:Coe (CS n ℝ) (CS n ℂ) where coe f:=⟨fun x =>f x,
- acB.of_le (mod_cast le_top) |>.comp f.h1,f.h2.comp_left (g:= ofReal) rfl⟩
+ acC.of_le (mod_cast le_top) |>.comp f.h1,f.h2.comp_left (g:= ofReal) rfl⟩
 def neg (f:CS n E):CS n E where
  toFun:= -f
  h1:= f.h1.neg
- h2:=by simpa[HasCompactSupport,anj] using f.h2
+ h2:=by simpa[HasCompactSupport,tsupport] using f.h2
 instance:Neg (CS n E) where neg:=neg
 @[simp] lemma neg_apply {x:ℝ}:(-f) x = - (f x):=rfl
 def smul (R:ℝ) (f:CS n E):CS n E:=⟨R•f,f.h1.const_smul R,f.h2.smul_left⟩
@@ -132,7 +133,7 @@ lemma Pt {f:𝓢(ℝ,ℂ)}:Integrable (iteratedDeriv n f):=by
  induction n generalizing f with
  | zero=>exact f.integrable
  | succ n ih=>simpa[iteratedDeriv_succ'] using! ih (f:=SchwartzMap.derivCLM ℝ ℂ f)
-def afG (f:𝓢(ℝ,ℂ)):W1 n ℂ where
+def afH (f:𝓢(ℝ,ℂ)):W1 n ℂ where
  toFun:= f
  smooth:= f.smooth n
  integrable _ _:=Pt
@@ -142,7 +143,7 @@ variable {f:W21}
 def norm (f:ℝ→ℂ):ℝ:=
  (∫ v, ‖f v‖)+(4*π^2)⁻¹*(∫ v, ‖deriv (deriv f) v‖)
 instance:Norm W21 where norm:=norm∘W1.toFun
-instance:Coe 𝓢(ℝ,ℂ) W21 where coe:=W1.afG
+instance:Coe 𝓢(ℝ,ℂ) W21 where coe:=W1.afH
 def al4 (f:CS 2 ℂ):W21:=by
  refine ⟨f,f.h1,fun k hk=>?_⟩ ; match k with
  | 0=>exact f.h1.continuous.integrable_of_hasCompactSupport f.h2
@@ -160,25 +161,25 @@ open FourierTransform Real Complex MeasureTheory Filter Topology BoundedContinuo
  SchwartzMap VectorFourier BigOperators
 local instance {E:Type*}:Coe (E→ℝ) (E→ℂ):=⟨fun f n=>f n⟩
 section lemmas
-@[simp] theorem afF (z:Circle): ‖z.val‖₊ =1:=NNReal.coe_eq_one.mp (by simp)
-@[simp] theorem ahK (z:Circle) (s:ℂ): ‖z•s‖₊ = ‖s‖₊ :=by
+@[simp] theorem afG (z:Circle): ‖z.val‖₊ =1:=NNReal.coe_eq_one.mp (Vk z)
+@[simp] theorem ahL (z:Circle) (s:ℂ): ‖z•s‖₊ = ‖s‖₊ :=by
  simp[show z•s=z.val*s from rfl]
 def e (u:ℝ):ℝ→ᵇ ℂ where
  toFun v:=𝐞 (-v*u)
  map_bounded':=
-  ⟨2,fun x y=> (dist_le_norm_add_norm _ _).trans (by simp[one_add_one_eq_two])⟩
-@[simp] lemma aod (u:ℝ) (v:ℝ):e u v=𝐞 (-v*u):=rfl
-@[simp] lemma aoD {f:ℝ→ℂ} {u:ℝ}:𝓕 (fun x => -f x) u= - 𝓕 f u:=by
+  ⟨2,fun x y=> ((dist_le_norm_add_norm _ _).trans (add_le_add (le_of_eq (Vk _)) (le_of_eq (Vk _)))).trans_eq one_add_one_eq_two⟩
+@[simp] lemma aoc (u:ℝ) (v:ℝ):e u v=𝐞 (-v*u):=rfl
+@[simp] lemma aoC {f:ℝ→ℂ} {u:ℝ}:𝓕 (fun x => -f x) u= - 𝓕 f u:=by
  simp[fourier_eq,integral_neg]
 @[simp] lemma al5 {f g:ℝ→ℂ} (hf:Integrable f) (hg:Integrable g) (x:ℝ):
   𝓕 (fun x =>f x+g x) x =𝓕 f x+𝓕 g x:=by
  have:Continuous fun p:ℝ×ℝ↦((innerₗ ℝ) p.1) p.2:= continuous_inner
  have:= fourierIntegral_add continuous_fourierChar this hf hg
  exact congr_fun this x
-@[simp] lemma aoE {f g:ℝ→ℂ} (hf:Integrable f) (hg:Integrable g) (x:ℝ):
+@[simp] lemma aoD {f g:ℝ→ℂ} (hf:Integrable f) (hg:Integrable g) (x:ℝ):
   𝓕 (fun x =>f x - g x) x =𝓕 f x - 𝓕 g x:=by
  simpa[sub_eq_add_neg,Pi.neg_def] using al5 hf hg.neg x
-@[simp] lemma aoF {f:ℝ→ℂ} {c:ℂ} {u:ℝ}:
+@[simp] lemma aoE {f:ℝ→ℂ} {c:ℂ} {u:ℝ}:
   𝓕 (fun x =>c*f x) u= c*𝓕 f u:=by
  exact congr_fun (VectorFourier.fourierIntegral_const_smul 𝐞 _ _ f c) u
 end lemmas
@@ -193,7 +194,7 @@ namespace Rectangle
 lemma symm:Rectangle z w=Rectangle w z:=by
  simp[Rectangle,uIcc_comm]
 end Rectangle
-@[simp] theorem abX (s t:Set ℝ):
+@[simp] theorem abY (s t:Set ℝ):
   equivRealProdCLM.symm ⁻¹' (s×ℂ t)=s×ˢ t:=
  rfl
 @[simp] theorem ContinuousLinearEquiv.coe_toLinearEquiv_symm {R:Type*} {S:Type*} [Semiring R]
@@ -210,13 +211,13 @@ open Set MeasureTheory intervalIntegral Asymptotics
 open scoped Interval
 variable {E:Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f g:ℂ→E} {z w p c A:ℂ}
  {x x₁ x₂ y y₁ y₂ σ:ℝ}
-def abh (f:ℂ→E) (x₁ x₂ y:ℝ):E:=
+def abi (f:ℂ→E) (x₁ x₂ y:ℝ):E:=
  ∫ x in x₁..x₂,f (x+y *I)
-def abi (f:ℂ→E) (x y₁ y₂:ℝ):E:=
+def abj (f:ℂ→E) (x y₁ y₂:ℝ):E:=
  I• ∫ y in y₁..y₂,f (x+y *I)
 def LG (f:ℂ→E) (z w:ℂ):E:=
- abh f z.re w.re z.im - abh f z.re w.re w.im+
- abi f w.re z.im w.im - abi f z.re z.im w.im
+ abi f z.re w.re z.im - abi f z.re w.re w.im+
+ abj f w.re z.im w.im - abj f z.re z.im w.im
 def Gp (f:ℂ→E) (z w:ℂ):Prop:=
  IntervalIntegrable (fun x =>f (x+z.im*I)) volume z.re w.re∧
  IntervalIntegrable (fun x =>f (x+w.im*I)) volume z.re w.re∧
@@ -225,7 +226,7 @@ def Gp (f:ℂ→E) (z w:ℂ):Prop:=
 lemma Gp.add {f g:ℂ→E}
   (hf:Gp f z w) (hg:Gp g z w):
   LG (f+g) z w=LG f z w+LG g z w:=by
- dsimp[LG,abh,abi]
+ dsimp[LG,abi,abj]
  have h₁:=intervalIntegral.integral_add hf.1 hg.1
  have h₂:=intervalIntegral.integral_add hf.2.1 hg.2.1
  have h₃:=intervalIntegral.integral_add hf.2.2.1 hg.2.2.1
@@ -276,15 +277,15 @@ set_option maxHeartbeats 0 in
 lemma Nl (x:ℝ): ‖e x‖ =1:=by
  rw[e,Complex.norm_exp]
  have:(2*(ZW:ℂ)*X8*(x:ℂ)).re=0:=by
-  simp[Tz,Complex.mul_im]
- rw[this,UL]
+  simp[T7,Complex.mul_im]
+ rw[this,UN]
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma agx (α:ℝ) (n:ℕ):e (n*α)=(e α)^n:=by
+lemma agy (α:ℝ) (n:ℕ):e (n*α)=(e α)^n:=by
  rw[e,e, ← Complex.exp_nat_mul]
  congr 1
  push_cast; ring
@@ -312,9 +313,9 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma adt (z:ℂ) (hz:z≠1) (hz1: ‖z‖ =1) (N:ℕ):
+lemma adu (z:ℂ) (hz:z≠1) (hz1: ‖z‖ =1) (N:ℕ):
   ‖∑ n∈ZC N,z^n‖ ≤2/ ‖z - 1‖ :=by
- have aoG:(0:ℝ)< ‖z - 1‖ :=by
+ have aoF:(0:ℝ)< ‖z - 1‖ :=by
   rw[norm_pos_iff]; exact sub_ne_zero_of_ne hz
  rw[geom_sum_eq hz,norm_div]
  gcongr
@@ -329,20 +330,20 @@ set_option maxHeartbeats 0 in
 lemma QS (α:ℝ): ‖e α - 1‖ =2* |YH (ZW*α)| :=by
  have akW:e α=Complex.exp ((↑(2*ZW*α):ℂ)*X8):=by
   rw[e]; congr 1; push_cast; ring
- have hre:(e α).re=TD (2*ZW*α):=by
+ have hre:(e α).re=TE (2*ZW*α):=by
   rw[akW]; exact Complex.exp_ofReal_mul_I_re _
  have him:(e α).im=YH (2*ZW*α):=by
   rw[akW]; exact Complex.exp_ofReal_mul_I_im _
- have e1:TD (2*ZW*α)=2*TD (ZW*α)^2 - 1:=by
+ have e1:TE (2*ZW*α)=2*TE (ZW*α)^2 - 1:=by
   rw[show 2*ZW*α=2*(ZW*α) by ring]; exact Real.cos_two_mul _
  have e2:YH (2*ZW*α)
-   =2*YH (ZW*α)*TD (ZW*α):=by
+   =2*YH (ZW*α)*TE (ZW*α):=by
   rw[show 2*ZW*α=2*(ZW*α) by ring]; exact Real.sin_two_mul _
  have hnn:(0:ℝ)≤2* |YH (ZW*α)| :=by positivity
- rw[← Uj (norm_nonneg (e α - 1)), ← Uj hnn]
+ rw[← Uk (norm_nonneg (e α - 1)), ← Uk hnn]
  congr 1
- rw[← Vw,Complex.normSq_apply]
- simp only[Vr,Complex.sub_im,Complex.one_re,Complex.one_im,hre,him]
+ rw[← Vz,Complex.normSq_apply]
+ simp only[Vt,Complex.sub_im,Complex.one_re,Complex.one_im,hre,him]
  rw[e1,e2,mul_pow,sq_abs]
  nlinarith[Real.sin_sq_add_cos_sq (ZW*α)]
 set_option maxHeartbeats 0 in
@@ -351,7 +352,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma adu (α:ℝ) (oE:YH (ZW*α)≠0) (N:ℕ):
+lemma adv (α:ℝ) (oE:YH (ZW*α)≠0) (N:ℕ):
   ‖∑ n∈ZC N,e (n*α)‖ ≤1/ |YH (ZW*α)| :=by
  have LO:e α≠1:=by
   intro h
@@ -360,11 +361,11 @@ lemma adu (α:ℝ) (oE:YH (ZW*α)≠0) (N:ℕ):
   have: |YH (ZW*α)| =0:=by linarith[abs_nonneg (YH (ZW*α))]
   exact oE (abs_eq_zero.mp this)
  have vW:∑ n∈ZC N,e (n*α)=∑ n∈ZC N,(e α)^n:=
-  ZG rfl (fun n _=>agx α n)
+  ZG rfl (fun n _=>agy α n)
  have key: ‖∑ n∈ZC N,e (n*α)‖ ≤2/ ‖e α - 1‖ :=by
-  rw[vW]; exact adt (e α) LO (Nl α) N
+  rw[vW]; exact adu (e α) LO (Nl α) N
  rw[QS α]at key
- have aiD:(0:ℝ)< |YH (ZW*α)| :=abs_pos.mpr oE
+ have aiE:(0:ℝ)< |YH (ZW*α)| :=abs_pos.mpr oE
  calc ‖∑ n∈ZC N,e (n*α)‖ ≤2/(2* |YH (ZW*α)|):=key
   _=1/ |YH (ZW*α)| :=by rw[div_mul_eq_div_div]; norm_num
 set_option maxHeartbeats 0 in
@@ -373,32 +374,32 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma abg (α:ℝ):2* |α - round α| ≤ |YH (ZW*α)| :=by
+lemma abh (α:ℝ):2* |α - round α| ≤ |YH (ZW*α)| :=by
  set m:ℤ:=round α with hm
  set r :ℝ:=α - (m:ℝ) with hr
- have agy: |r| ≤1/2:=by rw[hr]; exact abs_sub_round α
- have aiE:ZW*α=ZW*r+(m:ℝ)*ZW:=by
+ have agz: |r| ≤1/2:=by rw[hr]; exact abs_sub_round α
+ have aiF:ZW*α=ZW*r+(m:ℝ)*ZW:=by
   rw[hr]; ring
- have aeK:YH (ZW*α)=(-1)^m*YH (ZW*r):=by
-  rw[aiE,Real.sin_add_int_mul_pi]
+ have aeL:YH (ZW*α)=(-1)^m*YH (ZW*r):=by
+  rw[aiF,Real.sin_add_int_mul_pi]
  have al6: |YH (ZW*α)| = |YH (ZW*r)| :=by
-  rw[aeK,abs_mul,abs_zpow,abs_neg,abs_one,one_zpow,one_mul]
+  rw[aeL,abs_mul,abs_zpow,abs_neg,abs_one,one_zpow,one_mul]
  have hpr : |YH (ZW*r)| =YH (ZW* |r|):=by
-  by_cases aeF:0≤ r
-  · rw [abs_of_nonneg aeF,
+  by_cases aeG:0≤ r
+  · rw [abs_of_nonneg aeG,
      abs_of_nonneg (VB (by positivity)
-      (by nlinarith[Wn,(abs_le.mp agy).2]))]
-  · replace aeF:r<0:=not_le.mp aeF
-    have ank:YH (ZW*r)≤ 0:=by
+      (by nlinarith[Wn,(abs_le.mp agz).2]))]
+  · replace aeG:r<0:=not_le.mp aeG
+    have anj:YH (ZW*r)≤ 0:=by
      have h1:0≤YH (ZW*(-r)):=
       VB (by nlinarith[Wn])
-       (by nlinarith[Wn,(abs_le.mp agy).1])
+       (by nlinarith[Wn,(abs_le.mp agz).1])
      rw[show ZW*(-r)= -(ZW*r) by ring,Real.sin_neg]at h1
      linarith
-    rw [abs_of_neg aeF,abs_of_nonpos ank,
+    rw [abs_of_neg aeG,abs_of_nonpos anj,
      show ZW* -r= -(ZW*r) by ring,Real.sin_neg]
  have ajM:2* |r| ≤YH (ZW* |r|):=by
-  have hj:=Real.le_sin_mul (x:=2* |r|) (by positivity) (by nlinarith[agy])
+  have hj:=Real.le_sin_mul (x:=2* |r|) (by positivity) (by nlinarith[agz])
   rwa[show ZW/2*(2* |r|)=ZW* |r| by ring]at hj
  calc 2* |α - round α| =2* |r| :=by rw[hr]
   _≤YH (ZW* |r|):=ajM
@@ -410,9 +411,9 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aea (α:ℝ) (oE:YH (ZW*α)≠0) (N:ℕ):
+lemma aeb (α:ℝ) (oE:YH (ZW*α)≠0) (N:ℕ):
   ‖∑ n∈ZC N,e (n*α)‖ ≤1/(2* |α - round α|):=by
- have h2:=abg α
+ have h2:=abh α
  have hd:(0:ℝ)<2* |α - round α| :=by
   rcases (abs_nonneg (α - (round α:ℝ))).lt_or_eq with h | h
   · positivity
@@ -421,14 +422,14 @@ lemma aea (α:ℝ) (oE:YH (ZW*α)≠0) (N:ℕ):
     have al7:α=(round α:ℝ):=by linarith
     rw [al7,show ZW*(round α:ℝ)=(round α:ℝ)*ZW by ring,
      Real.sin_int_mul_pi]
- exact le_trans (adu α oE N) (YO hd h2)
+ exact le_trans (adv α oE N) (YO hd h2)
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aag (α:ℝ) (N:ℕ): ‖∑ n∈ZC N,e (n*α)‖ ≤N:=by
+lemma aah (α:ℝ) (N:ℕ): ‖∑ n∈ZC N,e (n*α)‖ ≤N:=by
  calc ‖∑ n∈ZC N,e (n*α)‖
    ≤∑ n∈ZC N, ‖e (n*α)‖ :=norm_sum_le _ _
   _=N:=by simp[Nl]
@@ -438,35 +439,35 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma abY (β:ℝ) (M:ℕ):
+lemma abZ (β:ℝ) (M:ℕ):
   ‖∑ n ∈ZC M,e (n*β)‖
    ≤(if β - round β=0 then (M:ℝ)
     else min (M:ℝ) (1/(2* |β - round β|))):=by
  split
- · exact aag β M
+ · exact aah β M
  · rename_i LO
-   apply le_min (aag β M)
-   have aeK:YH (ZW*β)≠0:=by
+   apply le_min (aah β M)
+   have aeL:YH (ZW*β)≠0:=by
     intro h0
     apply LO
     rw[Real.sin_eq_zero_iff]at h0
     obtain ⟨n,hn⟩:=h0
     have h2:ZW*(n:ℝ)=ZW*β:=by linear_combination hn
-    have hβ:β=(n:ℝ):=(mul_left_cancel₀ Vz h2).symm
+    have hβ:β=(n:ℝ):=(mul_left_cancel₀ V0 h2).symm
     rw[hβ,round_intCast]
     ring
-   exact aea β aeK M
+   exact aeb β aeL M
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma abj (α:ℝ):e α=1↔∃ k:ℤ,α=(k:ℝ):=by
- rw[e,UC]
+lemma abk (α:ℝ):e α=1↔∃ k:ℤ,α=(k:ℝ):=by
+ rw[e,UE]
  have al8:(2*(ZW:ℂ)*X8)≠0:=
-  mul_ne_zero (mul_ne_zero (by norm_num) (UE.mpr Vz))
-   TE
+  mul_ne_zero (mul_ne_zero (by norm_num) (UF.mpr V0))
+   TI
  constructor
  · rintro ⟨k,hk⟩
    refine ⟨k,?_⟩
@@ -500,7 +501,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aay (β:ℝ) (A B:ℕ):
+lemma aaz (β:ℝ) (A B:ℕ):
   ‖∑ d ∈ZJ A B,e (d*β)‖
    ≤(if β - round β=0 then ((B - A:ℕ):ℝ)
     else min ((B - A:ℕ):ℝ) (1/(2* |β - round β|))):=by
@@ -514,7 +515,7 @@ lemma aay (β:ℝ) (A B:ℕ):
   push_cast
   ring
  rw[pJ,YN,Nl,one_mul]
- exact abY β (B - A)
+ exact abZ β (B - A)
 section VaughanDecomposition
 open ArithmeticFunction
 open scoped ArithmeticFunction ArithmeticFunction.Moebius ArithmeticFunction.zeta
@@ -535,7 +536,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aaL (a:ℤ):e ((a:ℝ))=1:=(abj _).mpr ⟨a,rfl⟩
+lemma aaM (a:ℤ):e ((a:ℝ))=1:=(abk _).mpr ⟨a,rfl⟩
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -550,28 +551,28 @@ lemma DX (a:ℤ) (q:ℕ) (hq:q≠0):
  have hqR:(q:ℝ)≠0:=Xg.mpr hq
  have EU:∀ n:ℕ,e ((a:ℝ)*n/q)=(e ((a:ℝ)/q))^n:=by
   intro n
-  rw[← agx,show (n:ℝ)*((a:ℝ)/q)=(a:ℝ)*n/q by ring]
+  rw[← agy,show (n:ℝ)*((a:ℝ)/q)=(a:ℝ)*n/q by ring]
  rw[ZG rfl (fun n _=>EU n)]
  have hzq:(e ((a:ℝ)/q))^q=1:=by
-  rw[← agx,show (q:ℝ)*((a:ℝ)/q)=(a:ℝ) by field_simp]
-  exact aaL a
+  rw[← agy,show (q:ℝ)*((a:ℝ)/q)=(a:ℝ) by field_simp]
+  exact aaM a
  by_cases Ob:(q:ℤ)∣a
  · obtain ⟨k,hk⟩:= Ob
    have hz:e ((a:ℝ)/q)=1:=by
     rw[show ((a:ℝ)/q)=(k:ℝ) by rw[hk]; push_cast; field_simp]
-    exact aaL k
+    exact aaM k
    rw[if_pos ⟨k,hk⟩]
    simp[hz]
- · have anl:e ((a:ℝ)/q)≠1:=by
+ · have ank:e ((a:ℝ)/q)≠1:=by
     intro hz
-    rw[abj]at hz
+    rw[abk]at hz
     obtain ⟨k,hk⟩:=hz
     apply Ob
     refine ⟨k,?_⟩
     have h1:(a:ℝ)=(k:ℝ)*(q:ℝ):=by rw[← hk]; field_simp
     have h2:(a:ℝ)=(q:ℝ)*(k:ℝ):=by rw[h1]; ring
     exact_mod_cast h2
-   rw[geom_sum_eq anl,hzq,sub_self,zero_div,if_neg Ob]
+   rw[geom_sum_eq ank,hzq,sub_self,zero_div,if_neg Ob]
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -581,7 +582,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma agz (k:ℤ):
+lemma agA (k:ℤ):
   ∫ α in (0:ℝ)..1,e ((k:ℝ)*α)=if k=0 then 1 else 0:=by
  by_cases hk:k=0
  · subst hk
@@ -595,10 +596,10 @@ lemma agz (k:ℤ):
    have akX:c≠0:=by
     rw[hc]
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num)
-     (UE.mpr Vz)) TE)
+     (UF.mpr V0)) TI)
      (by exact_mod_cast hk)
    have ama:Complex.exp c=1:=by
-    rw[hc,UC]; exact ⟨k,by ring⟩
+    rw[hc,UE]; exact ⟨k,by ring⟩
    have akY:∀ α∈Set.uIcc (0:ℝ) 1,
      HasDerivAt (fun α:ℝ=>Complex.exp (c*↑α)/c) (e ((k:ℝ)*α)) α:=by
     intro α _
@@ -608,9 +609,9 @@ lemma agz (k:ℤ):
      (Complex.exp (c*↑α)*c) α:=h1.cexp
     have h3:=h2.div_const c
     rw[mul_div_assoc,div_self akX,mul_one]at h3
-    have aaM:e ((k:ℝ)*α)=Complex.exp (c*↑α):=by
+    have aaN:e ((k:ℝ)*α)=Complex.exp (c*↑α):=by
      rw[e,hc]; push_cast; ring_nf
-    rw[aaM]; exact h3
+    rw[aaN]; exact h3
    have amb:IntervalIntegrable (fun α:ℝ=>e ((k:ℝ)*α)) MeasureTheory.volume 0 1:=by
     apply XC; unfold e; fun_prop
    rw[intervalIntegral.integral_eq_sub_of_hasDerivAt akY amb]
@@ -626,13 +627,13 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 open MeasureTheory in
-lemma aah (f:ℝ→ℂ) (hf:Continuous f) (m:Set ℝ)
-  (aaN:m⊆ZR (0:ℝ) 1):
+lemma aai (f:ℝ→ℂ) (hf:Continuous f) (m:Set ℝ)
+  (aaO:m⊆ZR (0:ℝ) 1):
   ∫ α in m, ‖f α‖ ^2≤ ∫ α in (0:ℝ)..1, ‖f α‖ ^2:=by
  rw[intervalIntegral.integral_of_le zero_le_one]
  apply setIntegral_mono_set ((hf.norm.pow 2).integrableOn_Ioc)
  · exact Zl (fun α=>Yb ‖f α‖)
- · exact HasSubset.Subset.eventuallyLE aaN
+ · exact HasSubset.Subset.eventuallyLE aaO
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -642,13 +643,13 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma abk (a : ℕ →ℂ) (β:ℝ) (N:ℕ) (B:ℝ)
+lemma abl (a : ℕ →ℂ) (β:ℝ) (N:ℕ) (B:ℝ)
   (hB:∀ t≤N, ‖∑ n∈ZC t,a n‖ ≤B):
   ‖∑ n∈ZC N,a n*e ((n:ℝ)*β)‖
    ≤B*(1+2*ZW*N* |β|):=by
  have hB0:0≤B:=le_trans (norm_nonneg _) (hB 0 (Nat.zero_le N))
- have aoT:(0:ℝ)≤2*ZW*N* |β| :=by positivity
- rcases WM N with hN0 | aoH
+ have aoS:(0:ℝ)≤2*ZW*N* |β| :=by positivity
+ rcases WM N with hN0 | aoG
  · subst hN0
    simp only[Finset.range_zero,Finset.sum_empty,norm_zero]
    exact mul_nonneg hB0 (by linarith)
@@ -662,11 +663,11 @@ lemma abk (a : ℕ →ℂ) (β:ℝ) (N:ℕ) (B:ℝ)
     push_cast
     ring
    rw[amc,YN,Nl,one_mul,QS]
-   have aeK:=Real.abs_sin_le_abs (x:=ZW*β)
+   have aeL:=Real.abs_sin_le_abs (x:=ZW*β)
    have hpi: |ZW*β| =ZW* |β| :=by
     rw[abs_mul,abs_of_pos Wn]
-   linarith[aeK,hpi.le,hpi.ge]
- have agA : ∑ n∈ZC N,a n*e ((n:ℝ)*β)
+   linarith[aeL,hpi.le,hpi.ge]
+ have agB : ∑ n∈ZC N,a n*e ((n:ℝ)*β)
     = e (((N - 1:ℕ):ℝ)*β)*(∑ n∈ZC N,a n)
      - ∑ i∈ZC (N - 1),
       (e (((i+1:ℕ):ℝ)*β) - e ((i:ℝ)*β))*∑ j∈ZC (i+1),a j:=by
@@ -678,7 +679,7 @@ lemma abk (a : ℕ →ℂ) (β:ℝ) (N:ℕ) (B:ℝ)
         intro n _
         ring
     _=_:=h
- rw[agA]
+ rw[agB]
  calc ‖e (((N - 1:ℕ):ℝ)*β)*(∑ n∈ZC N,a n)
        - ∑ i∈ZC (N - 1),
         (e (((i+1:ℕ):ℝ)*β) - e ((i:ℝ)*β))*∑ j∈ZC (i+1),a j‖
@@ -706,7 +707,7 @@ lemma abk (a : ℕ →ℂ) (β:ℝ) (N:ℕ) (B:ℝ)
                rw[YQ,XB,VE]
    _ ≤ B *(1+2*ZW*N* |β|):=by
        have hle:((N - 1:ℕ):ℝ)≤(N:ℝ):=by
-        exact_mod_cast UF N 1
+        exact_mod_cast UG N 1
        have hnn:(0:ℝ)≤2*ZW* |β| :=by positivity
        nlinarith[hB0,hnn,hle,mul_le_mul_of_nonneg_right hle hnn]
 set_option maxHeartbeats 0 in
@@ -718,21 +719,21 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma acf (g :ℕ→ℂ) (κ:ℂ) (q r N:ℕ) (β:ℝ) (B:ℝ)
+lemma acg (g :ℕ→ℂ) (κ:ℂ) (q r N:ℕ) (β:ℝ) (B:ℝ)
   (hB :∀ t≤N, ‖(∑ n∈(ZC t).filter (fun n=>n % q=r),g n)
    - (t:ℂ)*κ‖ ≤B):
   ‖(∑ n∈(ZC N).filter (fun n=>n % q=r),g n*e ((n:ℝ)*β))
    - κ*∑ n∈ZC N,e ((n:ℝ)*β)‖
    ≤B*(1+2*ZW*N* |β|):=by
  set a:ℕ→ℂ:= fun n=> (if n % q=r then g n else 0) - κ with ha
- have aiF:∀ t:ℕ,∑ n∈ZC t,a n
+ have aiG:∀ t:ℕ,∑ n∈ZC t,a n
    =(∑ n∈(ZC t).filter (fun n=>n % q=r),g n) - (t:ℂ)*κ:=by
   intro t
   rw[ha]
-  rw [Yl,SF,UR,add_zero,
+  rw [Yl,SG,UU,add_zero,
    YQ,VE]
   simp[XB]
- have ahL : ∑ n∈ZC N,a n*e ((n:ℝ)*β)
+ have ahM : ∑ n∈ZC N,a n*e ((n:ℝ)*β)
    = (∑ n∈(ZC N).filter (fun n=>n % q=r),g n*e ((n:ℝ)*β))
     - κ*∑ n∈ZC N,e ((n:ℝ)*β):=by
   rw[ha]
@@ -755,11 +756,11 @@ lemma acf (g :ℕ→ℂ) (κ:ℂ) (q r N:ℕ) (β:ℝ) (B:ℝ)
         rw[Yl]
    _ = (∑ n∈(ZC N).filter (fun n=>n % q=r),g n*e ((n:ℝ)*β))
         - κ*∑ n∈ZC N,e ((n:ℝ)*β):=by
-        rw[SF,UR,add_zero,Zk]
- rw[← ahL]
- apply abk
+        rw[SG,UU,add_zero,Zk]
+ rw[← ahM]
+ apply abl
  intro t ht
- rw[aiF t]
+ rw[aiG t]
  exact hB t ht
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -776,7 +777,7 @@ lemma PO (a : ℤ) (q:ℕ) (hq:0<q) (ha:YK a q=1):
    =(ZF q:ℂ):=by
  classical
  have Kk:q≠0:=hq.ne'
- have aiG:∀ n:ℕ,n≠0→
+ have aiH:∀ n:ℕ,n≠0→
    (∑ d∈n.divisors,(ZF d:ℂ))=if n=1 then 1 else 0:=by
   intro n hn
   have h:((ZF*XR:
@@ -793,16 +794,16 @@ lemma PO (a : ℤ) (q:ℕ) (hq:0<q) (ha:YK a q=1):
      norm_num
     push_cast at this
     exact this
- have adv:∀ r :ℕ,(ZQ r q).divisors=q.divisors.filter (fun d=>d∣r):=by
+ have adw:∀ r :ℕ,(ZQ r q).divisors=q.divisors.filter (fun d=>d∣r):=by
   intro r
   ext d
   simp only[Zi,ZB]
   constructor
   · rintro ⟨Ob, -⟩
-    rw[SX]at Ob
+    rw[SY]at Ob
     exact ⟨⟨Ob.2,Kk⟩,Ob.1⟩
   · rintro ⟨⟨Q6, -⟩,hdr⟩
-    exact ⟨TN hdr Q6,fun hc=>Kk (WC.mp hc).2⟩
+    exact ⟨TP hdr Q6,fun hc=>Kk (WC.mp hc).2⟩
  have RH : ∑ r∈(ZC q).filter (fun r=>ZQ r q=1),e ((a:ℝ)*r/q)
    = ∑ d∈q.divisors,(ZF d:ℂ)
     *∑ r∈(ZC q).filter (fun r=>d∣r),e ((a:ℝ)*r/q):=by
@@ -812,17 +813,17 @@ lemma PO (a : ℤ) (q:ℕ) (hq:0<q) (ha:YK a q=1):
     = ∑ d∈q.divisors,if d∣r then (ZF d:ℂ)
       *e ((a:ℝ)*r/q) else 0:=by
    intro r _
-   have agB:ZQ r q≠0:= fun hc=>Kk (WC.mp hc).2
+   have agC:ZQ r q≠0:= fun hc=>Kk (WC.mp hc).2
    calc (if ZQ r q=1 then e ((a:ℝ)*r/q) else 0)
      = (if ZQ r q=1 then (1:ℂ) else 0)*e ((a:ℝ)*r/q):=by
          by_cases h:ZQ r q=1
          · rw[if_pos h,if_pos h,one_mul]
          · rw[if_neg h,if_neg h,zero_mul]
     _ = (∑ d∈(ZQ r q).divisors,(ZF d:ℂ))
-          *e ((a:ℝ)*r/q):=by rw[aiG _ agB]
+          *e ((a:ℝ)*r/q):=by rw[aiH _ agC]
     _ = ∑ d∈q.divisors.filter (fun d=>d∣r),
           (ZF d:ℂ)*e ((a:ℝ)*r/q):=by
-         rw[adv r,Z1]
+         rw[adw r,Z1]
     _ = ∑ d∈q.divisors,if d∣r then (ZF d:ℂ)
           *e ((a:ℝ)*r/q) else 0:=by
          rw[Zp]
@@ -841,22 +842,22 @@ lemma PO (a : ℤ) (q:ℕ) (hq:0<q) (ha:YK a q=1):
   have hqe:d*(q/d)=q:=Zb Q6
   have Ih:(∑ r∈(ZC q).filter (fun r=>d∣r),e ((a:ℝ)*r/q))
     =∑ s∈ZC (q/d),e ((a:ℝ)*s /(q/d:ℕ)):=by
-   apply Tv (fun r=>r/d) (fun s=>d*s)
+   apply Tw (fun r=>r/d) (fun s=>d*s)
    · intro r hr
      simp only[ZB,ZI]at hr
      rw[ZI]
-     exact V9 Q6 hr.1
+     exact UA Q6 hr.1
    · intro s hs
      rw[ZI]at hs
      simp only[ZB,ZI]
-     refine ⟨?_,Uk s rfl⟩
+     refine ⟨?_,Um s rfl⟩
      have h1:d*s<d*(q/d):=mul_lt_mul_of_pos_left hs hd0
      rwa[hqe]at h1
    · intro r hr
      simp only[ZB]at hr
      exact Zb hr.2
    · intro s _
-     exact Um s hd0
+     exact Uq s hd0
    · intro r hr
      simp only[ZB,ZI]at hr
      congr 1
@@ -864,8 +865,8 @@ lemma PO (a : ℤ) (q:ℕ) (hq:0<q) (ha:YK a q=1):
       exact_mod_cast hqe.symm
      have hrr :(r :ℝ)=(d:ℝ)*((r/d:ℕ):ℝ):=by
       exact_mod_cast (Zb hr.2).symm
-     have anm:(d:ℝ)≠0:=Xg.mpr hd0.ne'
-     have ano:((q/d:ℕ):ℝ)≠0:=Xg.mpr hm0
+     have anl:(d:ℝ)≠0:=Xg.mpr hd0.ne'
+     have anm:((q/d:ℕ):ℝ)≠0:=Xg.mpr hm0
      rw[oZ,hrr]
      field_simp
   rw[Ih,DX a (q/d) hm0]
@@ -885,15 +886,15 @@ lemma PO (a : ℤ) (q:ℕ) (hq:0<q) (ha:YK a q=1):
    rw[if_neg,mul_zero]
    intro Ob
    have hmq:(q/d:ℕ)∣q:=VQ Q6
-   have aeL:(q/d)∣YK a q:=Int.dvd_gcd Ob (by exact_mod_cast hmq)
-   rw[ha]at aeL
-   have hm1:(q/d:ℕ)=1:=Nat.dvd_one.mp aeL
+   have aeM:(q/d)∣YK a q:=Int.dvd_gcd Ob (by exact_mod_cast hmq)
+   rw[ha]at aeM
+   have hm1:(q/d:ℕ)=1:=Nat.dvd_one.mp aeM
    apply LO
    have hqe:d*(q/d)=q:=Zb Q6
    rw[hm1,mul_one]at hqe
    omega
- · intro agC
-   exact absurd (Nat.mem_divisors_self q Kk) agC
+ · intro agD
+   exact absurd (Nat.mem_divisors_self q Kk) agD
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -909,7 +910,7 @@ lemma LV (a : ℤ) (q:ℕ) (hq:0<q):
     *(if ((q/d:ℕ):ℤ)∣a then ((q/d:ℕ):ℂ) else 0):=by
  classical
  have Kk:q≠0:=hq.ne'
- have aiG:∀ n:ℕ,n≠0→
+ have aiH:∀ n:ℕ,n≠0→
    (∑ d∈n.divisors,(ZF d:ℂ))=if n=1 then 1 else 0:=by
   intro n hn
   have h:((ZF*XR:
@@ -926,16 +927,16 @@ lemma LV (a : ℤ) (q:ℕ) (hq:0<q):
      norm_num
     push_cast at this
     exact this
- have adv:∀ r :ℕ,(ZQ r q).divisors=q.divisors.filter (fun d=>d∣r):=by
+ have adw:∀ r :ℕ,(ZQ r q).divisors=q.divisors.filter (fun d=>d∣r):=by
   intro r
   ext d
   simp only[Zi,ZB]
   constructor
   · rintro ⟨Ob, -⟩
-    rw[SX]at Ob
+    rw[SY]at Ob
     exact ⟨⟨Ob.2,Kk⟩,Ob.1⟩
   · rintro ⟨⟨Q6, -⟩,hdr⟩
-    exact ⟨TN hdr Q6,fun hc=>Kk (WC.mp hc).2⟩
+    exact ⟨TP hdr Q6,fun hc=>Kk (WC.mp hc).2⟩
  have RH : ∑ r∈(ZC q).filter (fun r=>ZQ r q=1),e ((a:ℝ)*r/q)
    = ∑ d∈q.divisors,(ZF d:ℂ)
     *∑ r∈(ZC q).filter (fun r=>d∣r),e ((a:ℝ)*r/q):=by
@@ -945,17 +946,17 @@ lemma LV (a : ℤ) (q:ℕ) (hq:0<q):
     = ∑ d∈q.divisors,if d∣r then (ZF d:ℂ)
       *e ((a:ℝ)*r/q) else 0:=by
    intro r _
-   have agB:ZQ r q≠0:= fun hc=>Kk (WC.mp hc).2
+   have agC:ZQ r q≠0:= fun hc=>Kk (WC.mp hc).2
    calc (if ZQ r q=1 then e ((a:ℝ)*r/q) else 0)
      = (if ZQ r q=1 then (1:ℂ) else 0)*e ((a:ℝ)*r/q):=by
          by_cases h:ZQ r q=1
          · rw[if_pos h,if_pos h,one_mul]
          · rw[if_neg h,if_neg h,zero_mul]
     _ = (∑ d∈(ZQ r q).divisors,(ZF d:ℂ))
-          *e ((a:ℝ)*r/q):=by rw[aiG _ agB]
+          *e ((a:ℝ)*r/q):=by rw[aiH _ agC]
     _ = ∑ d∈q.divisors.filter (fun d=>d∣r),
           (ZF d:ℂ)*e ((a:ℝ)*r/q):=by
-         rw[adv r,Z1]
+         rw[adw r,Z1]
     _ = ∑ d∈q.divisors,if d∣r then (ZF d:ℂ)
           *e ((a:ℝ)*r/q) else 0:=by
          rw[Zp]
@@ -974,22 +975,22 @@ lemma LV (a : ℤ) (q:ℕ) (hq:0<q):
   have hqe:d*(q/d)=q:=Zb Q6
   have Ih:(∑ r∈(ZC q).filter (fun r=>d∣r),e ((a:ℝ)*r/q))
     =∑ s∈ZC (q/d),e ((a:ℝ)*s /(q/d:ℕ)):=by
-   apply Tv (fun r=>r/d) (fun s=>d*s)
+   apply Tw (fun r=>r/d) (fun s=>d*s)
    · intro r hr
      simp only[ZB,ZI]at hr
      rw[ZI]
-     exact V9 Q6 hr.1
+     exact UA Q6 hr.1
    · intro s hs
      rw[ZI]at hs
      simp only[ZB,ZI]
-     refine ⟨?_,Uk s rfl⟩
+     refine ⟨?_,Um s rfl⟩
      have h1:d*s<d*(q/d):=mul_lt_mul_of_pos_left hs hd0
      rwa[hqe]at h1
    · intro r hr
      simp only[ZB]at hr
      exact Zb hr.2
    · intro s _
-     exact Um s hd0
+     exact Uq s hd0
    · intro r hr
      simp only[ZB,ZI]at hr
      congr 1
@@ -997,8 +998,8 @@ lemma LV (a : ℤ) (q:ℕ) (hq:0<q):
       exact_mod_cast hqe.symm
      have hrr :(r :ℝ)=(d:ℝ)*((r/d:ℕ):ℝ):=by
       exact_mod_cast (Zb hr.2).symm
-     have anm:(d:ℝ)≠0:=Xg.mpr hd0.ne'
-     have ano:((q/d:ℕ):ℝ)≠0:=Xg.mpr hm0
+     have anl:(d:ℝ)≠0:=Xg.mpr hd0.ne'
+     have anm:((q/d:ℕ):ℝ)≠0:=Xg.mpr hm0
      rw[oZ,hrr]
      field_simp
   rw[Ih,DX a (q/d) hm0]
@@ -1016,7 +1017,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aaz (N:ℕ):
+lemma aaA (N:ℕ):
   ∑ n∈ZS 0 N,Λ n^2≤(N:ℝ)*ZE N^2:=by
  calc ∑ n∈ZS 0 N,Λ n^2
    ≤ ∑ _n∈ZS 0 N,ZE N^2:=by
@@ -1040,7 +1041,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aap (n:ℕ):
+lemma aaq (n:ℕ):
   (((ZS 0 n).filter (fun m=> ¬ m.Prime∧Λ m≠0)).card:ℝ)
     ≤(YZ n:ℝ)*(Yo 2 n+1):=by
  set s:=(ZS 0 n).filter (fun m=> ¬ m.Prime∧Λ m≠0) with hs
@@ -1055,7 +1056,7 @@ lemma aap (n:ℕ):
     have hmf:(p^k).minFac=p:=Xp hp' hk.ne'
     rw[hmf,Z9]
     have hk2:2≤k:=by
-     by_contra anp
+     by_contra ano
      interval_cases k
      exact hnp (by simpa using hp')
     refine ⟨hp'.pos,?_⟩
@@ -1064,9 +1065,9 @@ lemma aap (n:ℕ):
      _≤p^k:=Xd hp'.pos hk2
      _≤n:=hmn
   · intro p _
-    have ahM:(s.filter (fun m=>m.minFac=p)).card
+    have ahN:(s.filter (fun m=>m.minFac=p)).card
       ≤(ZM 2 (Yo 2 n)).card:=by
-     apply Vk (fun m=>Yo p m)
+     apply Vm (fun m=>Yo p m)
      · intro m hm
        simp only[YD,ZB]at hm
        obtain ⟨hms,hmf⟩:=hm
@@ -1079,7 +1080,7 @@ lemma aap (n:ℕ):
        have hqp:q=p:=by rw[← hqf,hmf]
        subst hqp
        have hk2:2≤k:=by
-        by_contra anp
+        by_contra ano
         interval_cases k
         exact hnp (by simpa using Kk)
        simp only[YD,ZK,Nat.log_pow Kk.one_lt]
@@ -1088,8 +1089,8 @@ lemma aap (n:ℕ):
        exact Nat.le_log_of_pow_le (by norm_num) h2k
      · intro m1 hm1 m2 hm2 m9
        simp only[YD,ZB]at hm1 hm2
-       obtain ⟨ak0,anq⟩:=hm1
-       obtain ⟨ak1,anr⟩:=hm2
+       obtain ⟨ak0,anp⟩:=hm1
+       obtain ⟨ak1,anq⟩:=hm2
        rw[hs,ZB]at ak0 ak1
        obtain ⟨-, -,ak2⟩:=ak0
        obtain ⟨-, -,ak3⟩:=ak1
@@ -1097,21 +1098,21 @@ lemma aap (n:ℕ):
        obtain ⟨q1,k1,hq1,hk1,rfl⟩:=ak2
        obtain ⟨q2,k2,hq2,hk2,rfl⟩:=ak3
        have ak4:=hq1.nat_prime
-       have ant:=hq2.nat_prime
+       have anr :=hq2.nat_prime
        have hf1:(q1^k1).minFac=q1:=Xp ak4 hk1.ne'
-       have hf2:(q2^k2).minFac=q2:=Xp ant hk2.ne'
-       have anu:q1=p:=by rw[← hf1,anq]
-       have anv:q2=p:=by rw[← hf2,anr]
+       have hf2:(q2^k2).minFac=q2:=Xp anr hk2.ne'
+       have ant:q1=p:=by rw[← hf1,anp]
+       have anu:q2=p:=by rw[← hf2,anq]
+       subst ant
        subst anu
-       subst anv
        simp only[Nat.log_pow ak4.one_lt]at m9
        rw[m9]
     calc (s.filter (fun m=>m.minFac=p)).card
-      ≤(ZM 2 (Yo 2 n)).card:=ahM
+      ≤(ZM 2 (Yo 2 n)).card:=ahN
      _≤Yo 2 n+1:=by rw[Nat.card_Icc]; omega
- have anw:(ZS 0 (YZ n)).card=YZ n:=by
+ have anv:(ZS 0 (YZ n)).card=YZ n:=by
   rw[Nat.card_Ioc,Nat.sub_zero]
- rw[anw]at u9
+ rw[anv]at u9
  calc (s.card:ℝ)≤((Yo 2 n+1)*YZ n:ℕ):=by exact_mod_cast u9
   _=(YZ n:ℝ)*(Yo 2 n+1):=by push_cast; ring
 end VonMangoldtParseval
@@ -1125,10 +1126,10 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aaf (P Q:ℕ):MeasurableSet (qP P Q):=by
+lemma aag (P Q:ℕ):MeasurableSet (qP P Q):=by
  apply MeasurableSet.biUnion (Set.to_countable _)
  intro q _
- apply Vt
+ apply Vv
  intro a
  exact measurableSet_closedBall
 open ArithmeticFunction
@@ -1153,8 +1154,8 @@ lemma Q7 (N:ℕ):
        rw [show ZC (N+1)=insert 0 (ZS 0 N) from by
         ext k; simp only[ZI,XS,Z9]; omega,
         VF (by simp)]
-       simp[SG]
-  _≤(N:ℝ)*ZE N^2:=aaz N
+       simp[SH]
+  _≤(N:ℝ)*ZE N^2:=aaA N
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -1169,33 +1170,33 @@ lemma RY (P Q:ℕ) (hP:0<P):
    ⊆ ⋃ pq∈nJ P,
     ZO (((pq.2:ℤ):ℝ)/(pq.1:ℕ)) (1/(pq.1*(Q+1))):=by
  rintro x ⟨hx,ak5⟩
- rw[qP,V5]at hx
+ rw[qP,V6]at hx
  obtain ⟨q,⟨hq1,hqP⟩,hxq⟩:=hx
  rw[Zr]at hxq
  obtain ⟨a,ha⟩:=hxq
  rw[Zm,Z8]at ha
  have hqR:(1:ℝ)≤(q:ℝ):=by exact_mod_cast hq1
  have hQR:(0:ℝ)≤(Q:ℝ):=Yc Q
- have aoU:1/((q:ℝ)*(Q+1))≤1:=by
-  rw[UQ (by nlinarith)]
+ have aoT:1/((q:ℝ)*(Q+1))≤1:=by
+  rw[UR (by nlinarith)]
   nlinarith
  have hx0:(0:ℝ)<x:=ak5.1
  have hx1:x≤1:=ak5.2
- have aiD:=abs_le.mp ha
- have aai:(0:ℝ)< (q:ℝ):=by linarith
- have agD: -(q:ℝ)≤(a:ℝ):=by
+ have aiE:=abs_le.mp ha
+ have aaj:(0:ℝ)< (q:ℝ):=by linarith
+ have agE: -(q:ℝ)≤(a:ℝ):=by
   have h1: -1≤(a:ℝ)/q:=by
-   have:(a:ℝ)/q≥x - 1/((q:ℝ)*(Q+1)):=by linarith[aiD.2]
+   have:(a:ℝ)/q≥x - 1/((q:ℝ)*(Q+1)):=by linarith[aiE.2]
    linarith
-  have:=mul_le_mul_of_nonneg_right h1 aai.le
-  rw[div_mul_cancel₀ _ aai.ne']at this
+  have:=mul_le_mul_of_nonneg_right h1 aaj.le
+  rw[div_mul_cancel₀ _ aaj.ne']at this
   linarith
- have aeG:(a:ℝ)≤2*q:=by
+ have aeH:(a:ℝ)≤2*q:=by
   have h1:(a:ℝ)/q≤2:=by
-   have:(a:ℝ)/q≤x+1/((q:ℝ)*(Q+1)):=by linarith[aiD.1]
+   have:(a:ℝ)/q≤x+1/((q:ℝ)*(Q+1)):=by linarith[aiE.1]
    linarith
-  have:=mul_le_mul_of_nonneg_right h1 aai.le
-  rw[div_mul_cancel₀ _ aai.ne']at this
+  have:=mul_le_mul_of_nonneg_right h1 aaj.le
+  rw[div_mul_cancel₀ _ aaj.ne']at this
   linarith
  set g:ℕ:=YK a q with hg
  have hg0:0<g:=by
@@ -1206,15 +1207,15 @@ lemma RY (P Q:ℕ) (hP:0<P):
  set q':ℕ:=q/g with Kk
  have ajN:(g:ℤ)∣a:=by
   rw[hg]
-  exact SN a (q:ℤ)
- have agg:g∣q:=by
-  have h:=SH a (q:ℤ)
+  exact SO a (q:ℤ)
+ have agh:g∣q:=by
+  have h:=SI a (q:ℤ)
   rw[← hg]at h
   exact_mod_cast h
- have ahN:0<q':=Xl (YS (by omega) agg) hg0
- have acC:q'≤q:=XT q g
- have acg:a=g*a':=(Int.mul_ediv_cancel' ajN).symm
- have abl:q=g*q':=(Zb agg).symm
+ have ahO:0<q':=Xl (YS (by omega) agh) hg0
+ have acD:q'≤q:=XT q g
+ have ach:a=g*a':=(Int.mul_ediv_cancel' ajN).symm
+ have abm:q=g*q':=(Zb agh).symm
  have amd:YK a' q'=1:=by
   rw[ha',Kk]
   have h:=Int.gcd_div_gcd_div_gcd (i:=a) (j:=(q:ℤ)) (by
@@ -1225,46 +1226,46 @@ lemma RY (P Q:ℕ) (hP:0<P):
   push_cast
   rfl
  have dK:((a:ℝ))/q=((a':ℝ))/q':=by
-  rw[acg,abl]
+  rw[ach,abm]
   push_cast
   rw[mul_comm ((g:ℝ)) ((a':ℝ)),mul_comm ((g:ℝ)) ((q':ℝ))]
   rw[mul_div_mul_right _ _ (by exact_mod_cast hg0.ne':((g:ℝ))≠0)]
  have ak6:1/((q:ℝ)*(Q+1))≤1/((q':ℝ)*(Q+1)):=by
   apply YO
-  · have:(0:ℝ)< (q':ℝ):=by exact_mod_cast ahN
+  · have:(0:ℝ)< (q':ℝ):=by exact_mod_cast ahO
     nlinarith
-  · have h1:((q':ℕ):ℝ)≤((q:ℕ):ℝ):=by exact_mod_cast acC
+  · have h1:((q':ℕ):ℝ)≤((q:ℕ):ℝ):=by exact_mod_cast acD
     nlinarith
- have aop:(0:ℝ)< (g:ℝ):=by exact_mod_cast hg0
+ have aoo:(0:ℝ)< (g:ℝ):=by exact_mod_cast hg0
  have ak7: -(q':ℤ)≤a':=by
   have hR: -((q':ℕ):ℝ)≤((a':ℤ):ℝ):=by
    have h1: -((q:ℝ))≤(((g:ℤ)*a':ℤ):ℝ):=by
-    rw[← acg]
-    exact agD
+    rw[← ach]
+    exact agE
    push_cast at h1
-   have h2:(q:ℝ)=(g:ℝ)*((q':ℕ):ℝ):=by exact_mod_cast abl
+   have h2:(q:ℝ)=(g:ℝ)*((q':ℕ):ℝ):=by exact_mod_cast abm
    nlinarith
   exact_mod_cast hR
  have ajO:a'≤2*q':=by
   have hR:((a':ℤ):ℝ)≤2*((q':ℕ):ℝ):=by
    have h1:(((g:ℤ)*a':ℤ):ℝ)≤2*(q:ℝ):=by
-    rw[← acg]
-    exact aeG
+    rw[← ach]
+    exact aeH
    push_cast at h1
-   have h2:(q:ℝ)=(g:ℝ)*((q':ℕ):ℝ):=by exact_mod_cast abl
+   have h2:(q:ℝ)=(g:ℝ)*((q':ℕ):ℝ):=by exact_mod_cast abm
    nlinarith
   exact_mod_cast hR
- rw[V5]
+ rw[V6]
  refine ⟨(q',a'),?_,?_⟩
  · rw [nJ, ZB,ZH,ZK,ZK]
-   refine ⟨⟨⟨ahN,le_trans acC hqP⟩,?_,?_⟩,amd⟩
+   refine ⟨⟨⟨ahO,le_trans acD hqP⟩,?_,?_⟩,amd⟩
    · calc -(P:ℤ)≤ -(q':ℤ):=by
-           have:(q':ℤ)≤P:=by exact_mod_cast le_trans acC hqP
+           have:(q':ℤ)≤P:=by exact_mod_cast le_trans acD hqP
            omega
       _≤a':=ak7
    · calc a'≤2*q':=ajO
       _ ≤ 2*P:=by
-           have:(q':ℤ)≤P:=by exact_mod_cast le_trans acC hqP
+           have:(q':ℤ)≤P:=by exact_mod_cast le_trans acD hqP
            omega
  · rw [Zm,Z8]
    calc |x - ((a':ℤ):ℝ)/(q':ℕ)| = |x - (a:ℝ)/q| :=by rw[dK]
@@ -1318,7 +1319,7 @@ lemma Oc (P Q:ℕ):
  simp only[nJ,ZB,ZH,ZK]at hpq
  obtain ⟨⟨⟨hq1,hqP⟩,_⟩,_⟩:=hpq
  rw[qP]
- refine V5.mpr ⟨pq.1,⟨hq1,hqP⟩,?_⟩
+ refine V6.mpr ⟨pq.1,⟨hq1,hqP⟩,?_⟩
  exact Zr.mpr ⟨pq.2,ame⟩
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -1350,72 +1351,72 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aaA (c:ℝ) (hc:0<c) (k:ℕ) (δ:ℝ) (hδ:0<δ):
+lemma aaB (c:ℝ) (hc:0<c) (k:ℕ) (δ:ℝ) (hδ:0<δ):
   ∃ N₀:ℕ,∀ N:ℕ,N₀≤N→
    (ZE N)^k*ZV (-c*(ZE N)^((1:ℝ)/10))≤δ:=by
- set s:ℝ:= c /(20*k+20) with acD
- have hs:0<s:=by rw[acD]; positivity
+ set s:ℝ:= c /(20*k+20) with acE
+ have hs:0<s:=by rw[acE]; positivity
  have hs2:0<s^2:=by positivity
  have akX:c≠0:=ne_of_gt hc
  have amf:(10*(k:ℝ))*s≤ c /2:=by
-  have anx:(0:ℝ)<20*(k:ℝ)+20:=by positivity
-  have key:(10*(k:ℝ))*s=(10*(k:ℝ)*c)/(20*(k:ℝ)+20):=by rw[acD]; ring
-  rw[key,Y4 anx]
+  have anw:(0:ℝ)<20*(k:ℝ)+20:=by positivity
+  have key:(10*(k:ℝ))*s=(10*(k:ℝ)*c)/(20*(k:ℝ)+20):=by rw[acE]; ring
+  rw[key,Y4 anw]
   have hk0:(0:ℝ)≤(k:ℝ):=by positivity
   nlinarith[hc,hk0,mul_nonneg hk0 hc.le]
- set D:ℝ:=4/s^2+(2/c)* |ZE δ| +1 with aaO
+ set D:ℝ:=4/s^2+(2/c)* |ZE δ| +1 with aaP
  have hD4:4/s^2≤D:=by
-  rw[aaO]; linarith[mul_nonneg (show (0:ℝ)≤2/c by positivity) (abs_nonneg (ZE δ))]
+  rw[aaP]; linarith[mul_nonneg (show (0:ℝ)≤2/c by positivity) (abs_nonneg (ZE δ))]
  have amg:(2/c)* |ZE δ| ≤D:=by
-  rw[aaO]; linarith[show (0:ℝ)≤4/s^2 by positivity]
- have hD0:0<D:=by rw[aaO]; positivity
+  rw[aaP]; linarith[show (0:ℝ)≤4/s^2 by positivity]
+ have hD0:0<D:=by rw[aaP]; positivity
  refine ⟨Nat.ceil (ZV (D^10))+1,fun N hN=>?_⟩
- have acE:ZV (D^10)≤(N:ℝ):=by
+ have acF:ZV (D^10)≤(N:ℝ):=by
   have h1:(⌈ZV (D^10)⌉₊ :ℝ)≤(N:ℝ):=by
    have: ⌈ZV (D^10)⌉₊ ≤N:=by omega
    exact_mod_cast this
   linarith[Nat.le_ceil (ZV (D^10))]
- have agE:(1:ℝ)≤ZV (D^10):=by
-  rw[← UL]; exact Wh.mpr (by positivity)
- have hN1:(1:ℝ)≤(N:ℝ):=le_trans agE acE
+ have agF:(1:ℝ)≤ZV (D^10):=by
+  rw[← UN]; exact Wh.mpr (by positivity)
+ have hN1:(1:ℝ)≤(N:ℝ):=le_trans agF acF
  have ak8:(0:ℝ)≤ZE N:=XP hN1
- have abm:D^10≤ZE N:=by
+ have abn:D^10≤ZE N:=by
   calc D^10=ZE (ZV (D^10)):=(Real.log_exp _).symm
-   _≤ZE N:=YP (Xf _) acE
- have aiH:(0:ℝ)<ZE N:=lt_of_lt_of_le (by positivity) abm
- set L:ℝ:=ZE N^((1:ℝ)/10) with agF
- have hL0:0<L:=by rw[agF]; exact Real.rpow_pos_of_pos aiH _
+   _≤ZE N:=YP (Xf _) acF
+ have aiI:(0:ℝ)<ZE N:=lt_of_lt_of_le (by positivity) abn
+ set L:ℝ:=ZE N^((1:ℝ)/10) with agG
+ have hL0:0<L:=by rw[agG]; exact Real.rpow_pos_of_pos aiI _
  have amh:L^(10*k)=(ZE N)^k:=by
-  rw[agF, ← Yv (ZE N^((1:ℝ)/10)) (10*k),
+  rw[agG, ← Yv (ZE N^((1:ℝ)/10)) (10*k),
    ← W6 ak8, ← Yv (ZE N) k]
   congr 1; push_cast; ring
  have hLD:D ≤L:=by
-  rw[agF]
-  have anz:D =(D^10:ℝ)^((1:ℝ)/10):=by
+  rw[agG]
+  have anx:D =(D^10:ℝ)^((1:ℝ)/10):=by
    rw[← Yv D 10, ← W6 hD0.le]; norm_num
-  rw[anz]
-  exact T7 (by positivity) abm (by norm_num)
- have agG:L≤ZV (s*L):=by
-  have hq:=TP (s*L/2)
+  rw[anx]
+  exact T8 (by positivity) abn (by norm_num)
+ have agH:L≤ZV (s*L):=by
+  have hq:=TQ (s*L/2)
   have hsq:ZV (s*L)=ZV (s*L/2)*ZV (s*L/2):=by
    rw[← VT]; congr 1; ring
-  have adw:(0:ℝ)≤ s*L/2+1:=by positivity
-  have agH:(s*L/2+1)^2≤ZV (s*L):=by
-   rw[hsq]; nlinarith[mul_le_mul hq hq adw (Xf (s*L/2)).le]
+  have adx:(0:ℝ)≤ s*L/2+1:=by positivity
+  have agI:(s*L/2+1)^2≤ZV (s*L):=by
+   rw[hsq]; nlinarith[mul_le_mul hq hq adx (Xf (s*L/2)).le]
   have hge:4/s^2≤L:=le_trans hD4 hLD
-  have anA:(4:ℝ)≤L*s^2:=(Y4 hs2).mp hge
-  have anB:L≤ s^2*L^2/4:=by nlinarith[anA,hL0]
-  nlinarith[agH,anB,mul_nonneg hs.le hL0.le]
+  have anz:(4:ℝ)≤L*s^2:=(Y4 hs2).mp hge
+  have anA:L≤ s^2*L^2/4:=by nlinarith[anz,hL0]
+  nlinarith[agI,anA,mul_nonneg hs.le hL0.le]
  have hLk:L^(10*k)≤ZV ((10*(k:ℝ))*s*L):=by
-  calc L ^(10*k)≤(ZV (s*L))^(10*k):=pow_le_pow_left₀ hL0.le agG (10*k)
+  calc L ^(10*k)≤(ZV (s*L))^(10*k):=pow_le_pow_left₀ hL0.le agH (10*k)
    _ = ZV ((10*(k:ℝ))*(s*L)):=by
-        rw[← SI]; congr 1; push_cast; ring
+        rw[← SJ]; congr 1; push_cast; ring
    _=ZV ((10*(k:ℝ))*s*L):=by congr 1; ring
- have aiI:ZV ((10*(k:ℝ))*s*L)*ZV (-c*L)≤ZV (-(c/2)*L):=by
+ have aiJ:ZV ((10*(k:ℝ))*s*L)*ZV (-c*L)≤ZV (-(c/2)*L):=by
   rw[← VT]
   apply Wh.mpr
   nlinarith[amf,hL0.le]
- have anC:ZV (-(c/2)*L)≤δ:=by
+ have anB:ZV (-(c/2)*L)≤δ:=by
   rw[← Real.le_log_iff_exp_le hδ]
   have h1: -(c/2)*L≤ -(c/2)*D:=by
    nlinarith[mul_nonneg (show (0:ℝ)≤ c/2 by positivity) (show (0:ℝ)≤L - D by linarith[hLD])]
@@ -1423,15 +1424,15 @@ lemma aaA (c:ℝ) (hc:0<c) (k:ℕ) (δ:ℝ) (hδ:0<δ):
    calc |ZE δ| =(c/2)*((2/c)* |ZE δ|):=by field_simp
     _≤(c/2)*D:=mul_le_mul_of_nonneg_left amg (by positivity)
   have h2: -(c/2)*D ≤ZE δ:=by
-   have aeM: -|ZE δ| ≤ZE δ:=neg_abs_le _
-   linarith[PS,aeM]
+   have aeN: -|ZE δ| ≤ZE δ:=neg_abs_le _
+   linarith[PS,aeN]
   linarith
  calc (ZE N)^k*ZV (-c*L)
    =L^(10*k)*ZV (-c*L):=by rw[amh]
   _ ≤ ZV ((10*(k:ℝ))*s*L)*ZV (-c*L):=
        mul_le_mul_of_nonneg_right hLk (Xf _).le
-  _≤ZV (-(c/2)*L):=aiI
-  _≤δ:=anC
+  _≤ZV (-(c/2)*L):=aiJ
+  _≤δ:=anB
 section CrossFileInputsMinor
 end CrossFileInputsMinor
 set_option maxHeartbeats 0 in
@@ -1444,63 +1445,63 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma acF (k:ℕ) (K:ℝ) (hK:0<K):
+lemma acG (k:ℕ) (K:ℝ) (hK:0<K):
   ∃ N₀:ℕ,∀ N:ℕ,N₀≤N→K*(ZE N)^k≤(N:ℝ):=by
- set s:ℝ:=1/(2*k+2) with acD
- have hs:0<s:=by rw[acD]; positivity
+ set s:ℝ:=1/(2*k+2) with acE
+ have hs:0<s:=by rw[acE]; positivity
  have hs2:0<s^2:=by positivity
  have hks:(k:ℝ)*s≤1/2:=by
-  rw[acD]
+  rw[acE]
   rw[show (k:ℝ)*(1/(2*k+2))=(k:ℝ)/(2*k+2) from by ring,
    div_le_div_iff₀ (by positivity) (by norm_num)]
   have hk0:(0:ℝ)≤(k:ℝ):=by positivity
   nlinarith[hk0]
- set D:ℝ:=4/s^2+2* |ZE K| +1 with aaO
+ set D:ℝ:=4/s^2+2* |ZE K| +1 with aaP
  have hD4:4/s^2≤D:=by
-  rw[aaO]; linarith[abs_nonneg (ZE K)]
+  rw[aaP]; linarith[abs_nonneg (ZE K)]
  have hDK:2* |ZE K| ≤D:=by
-  rw[aaO]; linarith[show (0:ℝ)≤4/s^2 by positivity]
- have hD0:0<D:=by rw[aaO]; positivity
+  rw[aaP]; linarith[show (0:ℝ)≤4/s^2 by positivity]
+ have hD0:0<D:=by rw[aaP]; positivity
  refine ⟨Nat.ceil (ZV D)+1,fun N hN=>?_⟩
- have acE:ZV D ≤(N:ℝ):=by
+ have acF:ZV D ≤(N:ℝ):=by
   have h1:(⌈ZV D⌉₊ :ℝ)≤(N:ℝ):=by
    have: ⌈ZV D⌉₊ ≤N:=by omega
    exact_mod_cast this
   linarith[Nat.le_ceil (ZV D)]
- have agE:(1:ℝ)≤ZV D:=by
-  rw[← UL]; exact Wh.mpr (by positivity)
- have hN1:(1:ℝ)≤(N:ℝ):=le_trans agE acE
- have abm:D ≤ZE N:=by
+ have agF:(1:ℝ)≤ZV D:=by
+  rw[← UN]; exact Wh.mpr (by positivity)
+ have hN1:(1:ℝ)≤(N:ℝ):=le_trans agF acF
+ have abn:D ≤ZE N:=by
   calc D =ZE (ZV D):=(Real.log_exp _).symm
-   _≤ZE N:=YP (Xf _) acE
- set u:ℝ:=ZE N with aoI
- have hu0:0<u:=lt_of_lt_of_le hD0 abm
- have huD:D ≤u:=abm
- have anD:(N:ℝ)=ZV u:=(Real.exp_log (by linarith)).symm
- have agG:u≤ZV (s*u):=by
-  have hq:=TP (s*u/2)
+   _≤ZE N:=YP (Xf _) acF
+ set u:ℝ:=ZE N with aoH
+ have hu0:0<u:=lt_of_lt_of_le hD0 abn
+ have huD:D ≤u:=abn
+ have anC:(N:ℝ)=ZV u:=(Real.exp_log (by linarith)).symm
+ have agH:u≤ZV (s*u):=by
+  have hq:=TQ (s*u/2)
   have hsq:ZV (s*u)=ZV (s*u/2)*ZV (s*u/2):=by
    rw[← VT]; congr 1; ring
-  have adw:(0:ℝ)≤ s*u/2+1:=by positivity
-  have agH:(s*u/2+1)^2≤ZV (s*u):=by
-   rw[hsq]; nlinarith[mul_le_mul hq hq adw (Xf (s*u/2)).le]
+  have adx:(0:ℝ)≤ s*u/2+1:=by positivity
+  have agI:(s*u/2+1)^2≤ZV (s*u):=by
+   rw[hsq]; nlinarith[mul_le_mul hq hq adx (Xf (s*u/2)).le]
   have hge:4/s^2≤u:=le_trans hD4 huD
-  have anE:(4:ℝ)≤u*s^2:=(Y4 hs2).mp hge
-  have anF:u≤ s^2*u^2/4:=by nlinarith[anE,hu0]
-  nlinarith[agH,anF,mul_nonneg hs.le hu0.le]
+  have anD:(4:ℝ)≤u*s^2:=(Y4 hs2).mp hge
+  have anE:u≤ s^2*u^2/4:=by nlinarith[anD,hu0]
+  nlinarith[agI,anE,mul_nonneg hs.le hu0.le]
  have huk:u^k≤ZV (u/2):=by
-  calc u ^k≤(ZV (s*u))^k:=pow_le_pow_left₀ hu0.le agG k
-   _=ZV ((k:ℝ)*(s*u)):=by rw[← SI]
+  calc u ^k≤(ZV (s*u))^k:=pow_le_pow_left₀ hu0.le agH k
+   _=ZV ((k:ℝ)*(s*u)):=by rw[← SJ]
    _ ≤ ZV (u/2):=by
         apply Wh.mpr; nlinarith[hks,hu0.le]
  have ami:K≤ZV (u/2):=by
   rw[← Real.log_le_iff_le_exp hK]
-  have aeM:ZE K≤ |ZE K| :=le_abs_self _
-  linarith[hDK,huD,aeM]
+  have aeN:ZE K≤ |ZE K| :=le_abs_self _
+  linarith[hDK,huD,aeN]
  calc K *u^k≤ZV (u/2)*ZV (u/2):=
        mul_le_mul ami huk (by positivity) (Xf _).le
   _=ZV u:=by rw[← VT]; congr 1; ring
-  _=(N:ℝ):=anD.symm
+  _=(N:ℝ):=anC.symm
 open scoped ArithmeticFunction
 open Finset
 section CrossFileInputs
@@ -1546,10 +1547,10 @@ set_option maxHeartbeats 0 in
 lemma Ov (q n:ℕ) (hq:0<q):O3 q n=(KX q n:ℂ):=by
  have h:=LV (n:ℤ) q hq
  rw[O3]
- have anG:(∑ r∈(ZC q).filter (fun r=>ZQ r q=1),e ((n:ℝ)*r/q))
+ have anF:(∑ r∈(ZC q).filter (fun r=>ZQ r q=1),e ((n:ℝ)*r/q))
    =∑ r∈(ZC q).filter (fun r=>ZQ r q=1),e (((n:ℤ):ℝ)*r/q):=by
   apply ZG rfl; intro r _; rw[Zw]
- rw[anG,h,KX,Int.cast_sum]
+ rw[anF,h,KX,Int.cast_sum]
  refine ZG rfl (fun d _=>?_)
  rw[Xh,Int.cast_ite,Zw,X0]
  congr 1
@@ -1565,7 +1566,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-def acG (n:ℕ):ArithmeticFunction ℤ:=
+def acH (n:ℕ):ArithmeticFunction ℤ:=
  ⟨fun m=>if m∣n then (m:ℤ) else 0,by simp⟩
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -1578,7 +1579,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma RZ (n m:ℕ):acG n m=if m∣n then (m:ℤ) else 0:=rfl
+lemma RZ (n m:ℕ):acH n m=if m∣n then (m:ℤ) else 0:=rfl
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -1590,9 +1591,9 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma R4 (q n:ℕ):KX q n=(ZF*acG n) q:=by
- rw[SJ,Nat.sum_divisorsAntidiagonal
-  (f:= fun d e=> (ZF d)*acG n e)]
+lemma R4 (q n:ℕ):KX q n=(ZF*acH n) q:=by
+ rw[SK,Nat.sum_divisorsAntidiagonal
+  (f:= fun d e=> (ZF d)*acH n e)]
  rw[KX]
  apply ZG rfl
  intro d _
@@ -1608,15 +1609,15 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aeb (n:ℕ):(acG n).IsMultiplicative:=by
+lemma aec (n:ℕ):(acH n).IsMultiplicative:=by
  refine ⟨by rw[RZ]; simp,?_⟩
  intro a b hab
  simp only[RZ]
  by_cases ha:a∣n<;>by_cases hb:b∣n
  · rw[if_pos ha,if_pos hb,if_pos (ZD.mul_dvd_of_dvd_of_dvd hab ha hb)]; push_cast; ring
  · rw[if_pos ha,if_neg hb,if_neg (fun h=>hb (dvd_trans (Dvd.intro_left a rfl) h))]; ring
- · rw[if_neg ha,if_pos hb,if_neg (fun h=>ha (dvd_trans (Uk b rfl) h))]; ring
- · rw[if_neg ha,if_neg hb,if_neg (fun h=>ha (dvd_trans (Uk b rfl) h))]; ring
+ · rw[if_neg ha,if_pos hb,if_neg (fun h=>ha (dvd_trans (Um b rfl) h))]; ring
+ · rw[if_neg ha,if_neg hb,if_neg (fun h=>ha (dvd_trans (Um b rfl) h))]; ring
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -1628,10 +1629,10 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aiJ (n q1 q2:ℕ) (h:ZD q1 q2):
+lemma aiK (n q1 q2:ℕ) (h:ZD q1 q2):
   KX (q1*q2) n=KX q1 n*KX q2 n:=by
  rw[R4,R4,R4]
- exact (Y5.mul (aeb n)).2 h
+ exact (Y5.mul (aec n)).2 h
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -1643,13 +1644,13 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aeN (p n:ℕ) (hp:p.Prime):
+lemma aeO (p n:ℕ) (hp:p.Prime):
   O3 p n=if p∣n then (p - 1:ℂ) else -1:=by
  by_cases hd:p∣n
  · rw [if_pos hd]
    have hp0:(p:ℝ)≠0:=Xg.mpr hp.pos.ne'
    obtain ⟨k,hk⟩:=hd
-   have aaM :O3 p n
+   have aaN :O3 p n
      =∑ _r∈(ZC p).filter (fun r=>ZQ r p=1),(1:ℂ):=by
     rw[O3]
     apply ZG rfl
@@ -1661,10 +1662,10 @@ lemma aeN (p n:ℕ) (hp:p.Prime):
     rw[show (2*ZW*X8*(((k*r :ℕ):ℝ):ℂ))
           =((k*r :ℤ):ℂ)*(2*(ZW:ℂ)*X8) by push_cast; ring]
     exact Complex.exp_int_mul_two_pi_mul_I _
-   rw[aaM,YQ,XB,mul_one]
+   rw[aaN,YQ,XB,mul_one]
    have u9:((ZC p).filter (fun r=>ZQ r p=1)).card=p - 1:=by
-    rw[← Xq hp,UA]
-    apply Vm (fun r _=>r)
+    rw[← Xq hp,UB]
+    apply Vq (fun r _=>r)
     · intro r hr
       rw[ZB]at hr⊢
       exact ⟨hr.1,by rw[ZD,WG]; exact hr.2⟩
@@ -1677,18 +1678,18 @@ lemma aeN (p n:ℕ) (hp:p.Prime):
    push_cast[Y0 hp1]
    ring
  · rw [if_neg hd]
-   have aeO:YK (n:ℤ) p=1:=by
+   have aeP:YK (n:ℤ) p=1:=by
     have hc:ZD n p:=(hp.coprime_iff_not_dvd.mpr hd).symm
     rw[WZ]; exact hc
-   have hr :=PO (n:ℤ) p hp.pos aeO
-   have adx :O3 p n
+   have hr :=PO (n:ℤ) p hp.pos aeP
+   have ady :O3 p n
      = ∑ r∈(ZC p).filter (fun r=>ZQ r p=1),
       e ((((n:ℤ):ℝ))*r/p):=by
     rw[O3]
     apply ZG rfl
     intro r _
     rw[Zw]
-   rw[adx,hr]
+   rw[ady,hr]
    norm_num[XE hp]
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -1701,10 +1702,10 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma agI (p n:ℕ) (hp:p.Prime):
+lemma agJ (p n:ℕ) (hp:p.Prime):
   KX p n=if p∣n then ((p:ℤ) - 1) else -1:=by
  have h1:(KX p n:ℂ)=if p∣n then ((p:ℂ) - 1) else -1:=by
-  rw[← Ov p n hp.pos,aeN p n hp]
+  rw[← Ov p n hp.pos,aeO p n hp]
  have h2:((if p∣n then ((p:ℤ) - 1) else -1:ℤ):ℂ)
    =if p∣n then ((p:ℂ) - 1) else -1:=by
   split<;>push_cast<;>ring
@@ -1720,7 +1721,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-def aeP (n:ℕ):ArithmeticFunction ℝ:=
+def aeQ (n:ℕ):ArithmeticFunction ℝ:=
  ⟨fun q=> (ZF q:ℝ)^2*(KX q n:ℝ)/(ZT q:ℝ)^2,
   by simp⟩
 set_option maxHeartbeats 0 in
@@ -1734,8 +1735,8 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma abn (n q:ℕ):
- aeP n q=(ZF q:ℝ)^2*(KX q n:ℝ)
+lemma abo (n q:ℕ):
+ aeQ n q=(ZF q:ℝ)^2*(KX q n:ℝ)
   /(ZT q:ℝ)^2:=rfl
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -1748,10 +1749,10 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma abZ (p:ℕ) (hp:3≤p):
+lemma ab0 (p:ℕ) (hp:3≤p):
   (p:ℝ)^((6:ℝ)/5)≤((p:ℝ) - 1)^2:=by
  have hpR:(3:ℝ)≤(p:ℝ):=by exact_mod_cast hp
- have aiK:(p:ℝ)^6≤((p:ℝ) - 1)^10:=by
+ have aiL:(p:ℝ)^6≤((p:ℝ) - 1)^10:=by
   obtain ⟨k,rfl⟩:∃ k,p=k+3:=⟨p - 3,by omega⟩
   push_cast
   have hpm:((k:ℝ)+3 - 1)=(k:ℝ)+2:=by ring
@@ -1763,7 +1764,7 @@ lemma abZ (p:ℕ) (hp:3≤p):
    _≤(((k:ℝ)+2)^5)^2:=by apply pow_le_pow_left₀ (by positivity) h5
    _=((k:ℝ)+2)^10:=by ring
    _=((k:ℝ)+3 - 1)^10:=by rw[hpm]
- have h15:=T7 (by positivity:(0:ℝ)≤(p:ℝ)^6) aiK
+ have h15:=T8 (by positivity:(0:ℝ)≤(p:ℝ)^6) aiL
   (by norm_num:(0:ℝ)≤(1:ℝ)/5)
  rw [← Yv (p:ℝ) 6, ← Yv ((p:ℝ) - 1) 10,
   ← W6 (by positivity:(0:ℝ)≤(p:ℝ)),
@@ -1805,28 +1806,28 @@ lemma Q8 (q :ℕ) (hq:Squarefree q) (vh:Odd q):
        exact (Wz.mpr vh) (even_iff_two_dvd.mpr h2q)
       have:=hpp.two_le; omega
      have amj:m∣q:=⟨p,by rw[← hpm]; ring⟩
-     have aeO:ZD p m:=by
+     have aeP:ZD p m:=by
       rw[hpp.coprime_iff_not_dvd]
       intro Ob
-      have anH:p*p∣q:=by rw[← hpm]; exact mul_dvd_mul_left p Ob
-      exact hpp.ne_one (Nat.isUnit_iff.mp (hq p anH))
-     have aiL:Squarefree m:=XG amj hq
-     have aeH:Odd m:=by
-      rcases V6 m with he | ho
+      have anG:p*p∣q:=by rw[← hpm]; exact mul_dvd_mul_left p Ob
+      exact hpp.ne_one (Nat.isUnit_iff.mp (hq p anG))
+     have aiM:Squarefree m:=XG amj hq
+     have aeI:Odd m:=by
+      rcases V7 m with he | ho
       · exfalso
         have hqe:Even q:=by rw[← hpm]; exact he.mul_left p
         exact (Wz.mpr vh) hqe
       · exact ho
-     have anI:m<q:=by
+     have anH:m<q:=by
       rw[← hpm]; exact (Nat.lt_mul_iff_one_lt_left ajC).mpr hpp.one_lt
-     have hIH:=IH m anI aiL aeH
-     rw[← hpm,WA aeO,Xq hpp]
+     have hIH:=IH m anH aiM aeI
+     rw[← hpm,WA aeP,Xq hpp]
      have hp1:1≤p:=hpp.one_le
      push_cast[Y0 hp1]
      rw[Real.mul_rpow (by positivity) (by positivity)]
      calc (p:ℝ)^((6:ℝ)/5)*(m:ℝ)^((6:ℝ)/5)
        ≤ ((p:ℝ) - 1)^2*(ZT m:ℝ)^2:=
-           mul_le_mul (abZ p hp3) hIH (by positivity) (by positivity)
+           mul_le_mul (ab0 p hp3) hIH (by positivity) (by positivity)
       _=(((p:ℝ) - 1)*(ZT m:ℝ))^2:=by ring
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
@@ -1839,29 +1840,29 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma aaB (q:ℕ) (hq:Squarefree q):
+lemma aaC (q:ℕ) (hq:Squarefree q):
   (q:ℝ)^((6:ℝ)/5)≤4*(ZT q:ℝ)^2:=by
- rcases V6 q with he | ho
+ rcases V7 q with he | ho
  · obtain ⟨m,hm⟩:=he
    have hm2:q=2*m:=by omega
    have ajC:0< m:=by
     rcases WM m with h | h
     · rw[h,mul_zero]at hm2; exact absurd hm2 hq.ne_zero
     · exact h
-   have aeH:Odd m:=by
-    rcases V6 m with hme | hmo
+   have aeI:Odd m:=by
+    rcases V7 m with hme | hmo
     · exfalso
       obtain ⟨k,hk⟩:=hme
       have:(2*2)∣q:=⟨k,by omega⟩
       exact (by decide:¬ IsUnit 2) (hq 2 this)
     · exact hmo
-   have aiL:Squarefree m:=hq.squarefree_of_dvd ⟨2,by rw[hm2]; ring⟩
-   have aeO:ZD 2 m:=by
+   have aiM:Squarefree m:=hq.squarefree_of_dvd ⟨2,by rw[hm2]; ring⟩
+   have aeP:ZD 2 m:=by
     rw[Z7.coprime_iff_not_dvd YG]
     intro h
-    exact (Wz.mpr aeH) (even_iff_two_dvd.mpr h)
-   have hIH:=Q8 m aiL aeH
-   rw[hm2,WA aeO,Xq YG]
+    exact (Wz.mpr aeI) (even_iff_two_dvd.mpr h)
+   have hIH:=Q8 m aiM aeI
+   rw[hm2,WA aeP,Xq YG]
    push_cast
    rw[Real.mul_rpow (by positivity) (by positivity)]
    have h2r :(2:ℝ)^((6:ℝ)/5)≤4:=by
@@ -1885,7 +1886,7 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma afH (q n :ℕ) (hn:1≤n):
+lemma afI (q n :ℕ) (hn:1≤n):
   |KX q n| ≤∑ d∈n.divisors,(d:ℤ):=by
  rw[KX]
  calc |∑ d ∈ q.divisors,ZF d
@@ -1924,12 +1925,12 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
-lemma acH (n:ℕ) (hn:1≤n):Summable (fun q=> ‖aeP n q‖):=by
+lemma acI (n:ℕ) (hn:1≤n):Summable (fun q=> ‖aeQ n q‖):=by
  have hσ:(0:ℝ)≤(∑ d∈n.divisors,(d:ℝ)):=by positivity
- apply V0 (fun q=>norm_nonneg _)
+ apply V5 (fun q=>norm_nonneg _)
   (f:= fun q:ℕ=>4*(∑ d∈n.divisors,(d:ℝ))*(1/(q:ℝ)^((6:ℝ)/5)))
  · intro q
-   rw[abn,norm_div,YN]
+   rw[abo,norm_div,YN]
    have amk: ‖(ZF q:ℝ)^2‖ =(ZF q:ℝ)^2:=by
     rw[Yq,abs_of_nonneg (by positivity)]
    have aml: ‖(ZT q:ℝ)^2‖ =(ZT q:ℝ)^2:=by
@@ -1940,11 +1941,11 @@ lemma acH (n:ℕ) (hn:1≤n):Summable (fun q=> ‖aeP n q‖):=by
      rw[Yq,Int.cast_abs]
     rw[m9]
     calc ((|KX q n| :ℤ):ℝ)≤((∑ d∈n.divisors,(d:ℤ):ℤ):ℝ):=by
-          exact_mod_cast afH q n hn
+          exact_mod_cast afI q n hn
      _=∑ d∈n.divisors,(d:ℝ):=by push_cast; rfl
    have ajD:(0:ℝ)≤ ‖(KX q n:ℝ)‖ :=norm_nonneg _
    by_cases hsf:Squarefree q
-   · have anJ:(ZF q:ℝ)^2≤1:=by
+   · have anI:(ZF q:ℝ)^2≤1:=by
       have h': |(ZF q:ℝ)| ≤1:=by
          exact_mod_cast WH (n:=q)
       nlinarith[sq_abs (ZF q:ℝ),
@@ -1952,14 +1953,14 @@ lemma acH (n:ℕ) (hn:1≤n):Summable (fun q=> ‖aeP n q‖):=by
      have ak9:(0:ℝ)< (ZT q:ℝ)^2:=by
       have:0<ZT q:=Y9.mpr hsf.ne_zero.bot_lt
       positivity
-     have aai:(0:ℝ)< (q:ℝ)^((6:ℝ)/5):=by
+     have aaj:(0:ℝ)< (q:ℝ)^((6:ℝ)/5):=by
       have hq0:0<q:=hsf.ne_zero.bot_lt
       have:(0:ℝ)< (q:ℝ):=by exact_mod_cast hq0
       positivity
-     rw[mul_one_div,div_le_div_iff₀ ak9 aai]
-     nlinarith[anJ,hcR,ajD,hσ,aaB q hsf,
-      mul_le_mul hcR (aaB q hsf) aai.le hσ,
-      mul_nonneg ajD aai.le]
+     rw[mul_one_div,div_le_div_iff₀ ak9 aaj]
+     nlinarith[anI,hcR,ajD,hσ,aaC q hsf,
+      mul_le_mul hcR (aaC q hsf) aaj.le hσ,
+      mul_nonneg ajD aaj.le]
    · rw[Xj hsf]
      simp
      positivity
@@ -2029,7 +2030,7 @@ lemma Nm
     if n % bC=residue % bC
     then (bC:ℂ)
     else 0:=by
- have aec:
+ have aed:
    ((bC:ℤ)∣(n:ℤ) - (residue:ℤ))↔
      n % bC=residue % bC:=by
   constructor
@@ -2037,11 +2038,11 @@ lemma Nm
     exact (WR.mpr h).symm
   · intro h
     exact WR.mp h.symm
- have ady:=
+ have adz:=
   GoldbachChain.MinorArc.DX
    ((n:ℤ) - (residue:ℤ)) bC f7.ne'
- simpa only[Int.cast_sub,Zw,aec]
-  using ady
+ simpa only[Int.cast_sub,Zw,aed]
+  using adz
 lemma MQ
   (iG:Finset ℕ) (c5:ℕ→ℂ)
   (bC residue:ℕ) (f7:0<bC) (α:ℝ):
@@ -2055,10 +2056,10 @@ lemma MQ
         aO iG c5 1
          (α+(j:ℝ)/bC):=by
  classical
- have acI:(bC:ℂ)≠0:=by
+ have acJ:(bC:ℂ)≠0:=by
   exact_mod_cast f7.ne'
  unfold aO
- simp only[U5,one_mul]
+ simp only[U6,one_mul]
  rw[Zp,Zk]
  simp_rw[Zk]
  rw[YB]
@@ -2085,7 +2086,7 @@ lemma MQ
           if n % bC=residue % bC
           then (bC:ℂ)
           else 0):=by
-    split<;>simp[acI]
+    split<;>simp[acJ]
   _ = c5 n * GoldbachChain.e ((n:ℝ)*α)*
         ((bC : ℂ)⁻¹*
           ∑ j ∈ZC bC,
@@ -2132,7 +2133,7 @@ lemma Ij
   ‖aO
    (iG.filter fun n=>n % bC=residue % bC)
    c5 1 α‖ ≤bound:=by
- have aeQ:(0:ℝ)< (bC:ℝ):=by
+ have aeR:(0:ℝ)< (bC:ℝ):=by
   exact_mod_cast f7
  have oP:0≤bound:=by
   have iO:0∈ZC bC:=ZI.mpr f7
@@ -2150,7 +2151,7 @@ lemma Ij
       GoldbachChain.e (-((residue:ℝ)*j/bC))*
        aO iG c5 1
         (α+(j:ℝ)/bC)‖ :=by
-   rw[YN,norm_inv,UU]
+   rw[YN,norm_inv,UZ]
   _ ≤ (bC : ℝ)⁻¹*
     ∑ j ∈ ZC bC,
      ‖GoldbachChain.e (-((residue:ℝ)*j/bC))*
@@ -2207,7 +2208,7 @@ lemma JI
   apply XC
   unfold GoldbachChain.e
   fun_prop
- have abQ : ∀ x : ℕ,
+ have abR : ∀ x : ℕ,
    IntervalIntegrable
     (fun α : ℝ =>
      ∑ y ∈ center,∑ z∈right,
@@ -2220,7 +2221,7 @@ lemma JI
   apply XC
   unfold GoldbachChain.e
   fun_prop
- have aaP : ∀ α ∈Set.uIcc (0:ℝ) 1,
+ have aaQ : ∀ α ∈Set.uIcc (0:ℝ) 1,
    aO left wX jg α*
     aO center r7 jz α*
      aO right uW n7 α=
@@ -2250,8 +2251,8 @@ lemma JI
    ring
   rw[Ao, ← GoldbachChain.LH, ← GoldbachChain.LH]
   ring
- rw[intervalIntegral.integral_congr aaP]
- rw[intervalIntegral.integral_finsetSum (fun x _=>abQ x)]
+ rw[intervalIntegral.integral_congr aaQ]
+ rw[intervalIntegral.integral_finsetSum (fun x _=>abR x)]
  apply ZG rfl
  intro x _
  rw[intervalIntegral.integral_finsetSum (fun y _=>LQ x y)]
@@ -2261,7 +2262,7 @@ lemma JI
  apply ZG rfl
  intro z _
  rw [intervalIntegral.integral_const_mul,
-  GoldbachChain.MinorArc.agz]
+  GoldbachChain.MinorArc.agA]
  split<;>simp_all
 def dN
   (left center right:Finset ℕ) (n8 m7:ℕ):
@@ -2367,11 +2368,11 @@ lemma Ow
     ∑ n∈iG,
      c5 n*(starRingEnd ℂ) (c5 n):=by
  classical
- have afI:∀ α:ℝ,
+ have afJ:∀ α:ℝ,
    aO {0} (fun _=> (1:ℂ)) 0 α=1:=by
   intro α
   simp[aO,GoldbachChain.e]
- have acJ:∀ x y:ℕ,
+ have acK:∀ x y:ℕ,
    b7*(x:ℤ)+(-b7)*(y:ℤ)=0↔x =y:=by
   intro x y
   have vk:
@@ -2393,15 +2394,15 @@ lemma Ow
   (fun _=> (1:ℂ))
   b7 (-b7) 0
  simp only[Finset.sum_singleton,zero_mul,add_zero,mul_one]at R5
- simp_rw[afI,mul_one, ← Rq]at R5
+ simp_rw[afJ,mul_one, ← Rq]at R5
  rw[R5]
  apply ZG rfl
  intro x hx
  rw[Xw x]
- · rw[if_pos ((acJ x x).mpr rfl)]
+ · rw[if_pos ((acK x x).mpr rfl)]
  · intro y _ hy
    rw[if_neg]
-   exact fun h=>hy ((acJ x y).mp h).symm
+   exact fun h=>hy ((acK x y).mp h).symm
  · intro h
    exact (h hx).elim
 lemma zE
@@ -2415,7 +2416,7 @@ lemma zE
  have ajE:∀ z:ℂ,
    z*(starRingEnd ℂ) z=((‖z‖ ^2:ℝ):ℂ):=by
   intro z
-  rw[Complex.mul_conj,Vw]
+  rw[Complex.mul_conj,Vz]
  have PV :
    (∫ α in (0:ℝ)..1,
      aO iG c5 b7 α*
@@ -2468,12 +2469,12 @@ lemma qX
   (qZ:l5⊆ZR (0:ℝ) 1)
   (bound:ℝ)
   (oP:0≤bound)
-  (adz:∀ α∈l5, ‖first α‖ ≤bound):
+  (adA:∀ α∈l5, ‖first α‖ ≤bound):
   ‖∫ α in l5,first α*je α*jN α‖ ≤
    bound/2*
     ((∫ α in (0:ℝ)..1, ‖je α‖ ^2)+
       (∫ α in (0:ℝ)..1, ‖jN α‖ ^2)):=by
- have ach:
+ have aci:
    IntegrableOn (fun α=> ‖first α*je α*jN α‖)
     l5 volume:=
   (((ko.mul kA).mul LW).norm.integrableOn_Ioc).mono_set qZ
@@ -2483,12 +2484,12 @@ lemma qX
  have R6:
    IntegrableOn (fun α=> ‖jN α‖ ^2) l5 volume:=
   ((LW.norm.pow 2).integrableOn_Ioc).mono_set qZ
- have aci:
+ have acj:
    IntegrableOn
     (fun α=>bound/2*(‖je α‖ ^2+ ‖jN α‖ ^2))
     l5 volume:=
   (RB.add R6).const_mul (bound/2)
- have aaP:∀ α∈l5,
+ have aaQ:∀ α∈l5,
    ‖first α*je α*jN α‖ ≤
     bound/2*(‖je α‖ ^2+ ‖jN α‖ ^2):=by
   intro α oE
@@ -2502,7 +2503,7 @@ lemma qX
     rw[YN,YN]
     ring
    _ ≤ bound*(‖je α‖ * ‖jN α‖):=
-    mul_le_mul_of_nonneg_right (adz α oE)
+    mul_le_mul_of_nonneg_right (adA α oE)
         (mul_nonneg (norm_nonneg _) (norm_nonneg _))
    _ ≤ bound*
         ((‖je α‖ ^2+ ‖jN α‖ ^2)/2):=
@@ -2514,8 +2515,8 @@ lemma qX
    Y8 _
   _ ≤ ∫ α in l5,
     bound/2*(‖je α‖ ^2+ ‖jN α‖ ^2):=
-   Wf ach
-    aci F5 aaP
+   Wf aci
+    acj F5 aaQ
   _ = bound/2*
     ((∫ α in l5, ‖je α‖ ^2)+
           (∫ α in l5, ‖jN α‖ ^2)):=by
@@ -2526,9 +2527,9 @@ lemma qX
           (∫ α in (0:ℝ)..1, ‖jN α‖ ^2)):=by
    apply mul_le_mul_of_nonneg_left _ (by positivity)
    exact add_le_add
-    (GoldbachChain.MinorArc.aah
+    (GoldbachChain.MinorArc.aai
       je kA l5 qZ)
-    (GoldbachChain.MinorArc.aah
+    (GoldbachChain.MinorArc.aai
       jN LW l5 qZ)
 abbrev _root_.Od:Prop:=
  ∀ (N P Q :ℕ)
@@ -2555,11 +2556,11 @@ def Aw (P Q:ℕ):Set ℝ:=
 lemma Ox (P Q:ℕ):
   MeasurableSet (q5 P Q):=by
  unfold q5
- apply Vt
+ apply Vv
  intro k
  exact
   (measurableSet_Ioc.diff
-    (GoldbachChain.MinorArc.aaf P Q)).preimage
+    (GoldbachChain.MinorArc.aag P Q)).preimage
     (continuous_id.sub continuous_const).measurable
 lemma vY (bC P Q:ℕ):
   MeasurableSet (gR bC P Q):=by
@@ -2579,7 +2580,7 @@ lemma Qb
       α +(j:ℝ)/bC - (k:ℝ)∈
        ZR (0:ℝ) 1 \ GoldbachChain.qP P Q:=by
  simp only[gR,q5,
-  WS,Set.mem_iInter,Vv,Zr]
+  WS,Set.mem_iInter,Vw,Zr]
  constructor
  · rintro ⟨oE,pJ⟩
    refine ⟨oE,?_⟩
@@ -2606,7 +2607,7 @@ lemma Lq
          (((b7*(n:ℤ)*k:ℤ):ℝ)):=by
   push_cast
   ring
- rw [Ao, ← GoldbachChain.LH,GoldbachChain.MinorArc.aaL,
+ rw [Ao, ← GoldbachChain.LH,GoldbachChain.MinorArc.aaM,
   mul_one]
 lemma N6
   (bC P Q:ℕ):
@@ -2630,7 +2631,7 @@ lemma NG
  have BL:
    Disjoint (ZS 0 lower) (ZS lower upper):=
   Finset.Ioc_disjoint_Ioc_of_le (le_refl lower)
- have aeR:
+ have aeS:
    ZS 0 lower∪ZS lower upper=
     ZS 0 upper :=
   Finset.Ioc_union_Ioc_eq_Ioc (Nat.zero_le lower) jZ
@@ -2639,7 +2640,7 @@ lemma NG
     aO (ZS lower upper) c5 b7 α=
      aO (ZS 0 upper) c5 b7 α:=by
   unfold aO
-  rw[← WT BL,aeR]
+  rw[← WT BL,aeS]
  apply (eq_sub_iff_add_eq).2
  simpa[add_comm] using Io
 lemma JJ
@@ -2648,21 +2649,21 @@ lemma JJ
   (jZ:lower≤upper):
   300*(lower :ℝ)*(ZE lower+2)^3/YL P≤
    300*(upper :ℝ)*(ZE upper+2)^3/YL P:=by
- have agJ:(lower :ℝ)≤(upper :ℝ):=by
+ have agK:(lower :ℝ)≤(upper :ℝ):=by
   exact_mod_cast jZ
- have aed:(0:ℝ)<lower :=by
+ have aee:(0:ℝ)<lower :=by
   exact_mod_cast gT
  have am6:0≤ZE lower :=
   XP (by exact_mod_cast gT)
- have aaQ:ZE (lower :ℝ)≤ZE (upper :ℝ):=
-  YP aed agJ
+ have aaR:ZE (lower :ℝ)≤ZE (upper :ℝ):=
+  YP aee agK
  gcongr
 lemma DY (hOMAStop2:_root_.Od)
   (lower N P Q bC residue:ℕ)
   (hP:2≤P)
-  (abR:P^3≤lower)
+  (abS:P^3≤lower)
   (R7:P≤Q)
-  (aaR:P*Q≤lower)
+  (aaS:P*Q≤lower)
   (jZ:lower≤N)
   (f7:0<bC)
   (α:ℝ)
@@ -2673,11 +2674,11 @@ lemma DY (hOMAStop2:_root_.Od)
    (fun n=> ((ZA n:ℝ):ℂ))
    1 α‖ ≤
    600*(N:ℝ)*(ZE N+2)^3/YL P:=by
- have hPN:P^3≤N:=abR.trans jZ
- have hPQ:P*Q≤N:=aaR.trans jZ
+ have hPN:P^3≤N:=abS.trans jZ
+ have hPQ:P*Q≤N:=aaS.trans jZ
  have gT:1≤lower :=by
-  have agK:1≤P:=by omega
-  have:1≤P^3:= one_le_pow₀ agK
+  have agL:1≤P:=by omega
+  have:1≤P^3:= one_le_pow₀ agL
   omega
  apply Ij
   (ZS lower N)
@@ -2699,7 +2700,7 @@ lemma DY (hOMAStop2:_root_.Od)
    Lq (ZS lower N)
        (fun n=> ((ZA n:ℝ):ℂ))
        1 β k
- have afJ :
+ have afK :
    ‖aO (ZS 0 N)
         (fun n=> ((ZA n:ℝ):ℂ))
         1 β‖ ≤
@@ -2707,7 +2708,7 @@ lemma DY (hOMAStop2:_root_.Od)
   simpa[aO] using
    hOMAStop2
        N P Q hP hPN R7 hPQ β hk
- have afK :
+ have afL :
    ‖aO (ZS 0 lower)
         (fun n=> ((ZA n:ℝ):ℂ))
         1 β‖ ≤
@@ -2719,7 +2720,7 @@ lemma DY (hOMAStop2:_root_.Od)
         300*(lower :ℝ)*(ZE lower+2)^3/YL P:=by
        simpa[aO] using
         hOMAStop2
-         lower P Q hP abR R7 aaR β hk
+         lower P Q hP abS R7 aaS β hk
    _ ≤300*(N:ℝ)*(ZE N+2)^3/YL P:=
        JJ lower N P gT jZ
  rw [Oy,
@@ -2736,7 +2737,7 @@ lemma DY (hOMAStop2:_root_.Od)
    norm_sub_le _ _
   _ ≤(300*(N:ℝ)*(ZE N+2)^3/YL P)+
         (300*(N:ℝ)*(ZE N+2)^3/YL P):=
-   add_le_add afJ afK
+   add_le_add afK afL
   _ =600*(N:ℝ)*(ZE N+2)^3/YL P:=by
    ring
 lemma Qc
@@ -2769,13 +2770,13 @@ lemma Qc
    _ ≤ ‖oF‖ + ‖jN - oF‖ :=
     norm_add_le _ _
    _≤ ‖oF‖ +Dx:=by gcongr
- have agL :
+ have agM :
    first *je *jN - lX*lD * oF=
     (first - lX)*je *jN+
       lX*(je - lD)*jN+
       lX*lD *(jN - oF):=by
   ring
- rw[agL]
+ rw[agM]
  calc
   ‖(first - lX)*je *jN+
     lX*(je - lD)*jN+
@@ -2825,12 +2826,12 @@ lemma Oz
   (ZB.mp hn).2
  have ala:bC*(n/bC)+residue=n:=by
   rw[← jI]
-  exact SY n bC
+  exact SZ n bC
  have ajP:
    (n :ℝ)=(bC:ℝ)*((n/bC:ℕ):ℝ)+
        (residue:ℝ):=by
   exact_mod_cast ala.symm
- have aeQ:(bC:ℝ)≠0:=by
+ have aeR:(bC:ℝ)≠0:=by
   exact_mod_cast f7.ne'
  have Ao :
    ((b7 : ℝ)*n)*((aP:ℝ)/bC+β)=
@@ -2840,7 +2841,7 @@ lemma Oz
   rw[Xh,Xh,Zw,ajP]
   field_simp
   ring
- rw [Ao, ← GoldbachChain.LH,GoldbachChain.MinorArc.aaL,
+ rw [Ao, ← GoldbachChain.LH,GoldbachChain.MinorArc.aaM,
   one_mul, ← GoldbachChain.LH]
  ring
 def e4
@@ -2921,7 +2922,7 @@ lemma Gq (hOMAStop1 :_root_.vX)
  have Kp:0≤error :=by
   dsimp[error]
   positivity
- have agh : ∀ T:ℕ,T≤N→
+ have agi : ∀ T:ℕ,T≤N→
    ‖aO
          ((ZC T).filter
            fun n=>n % bC=residue)
@@ -2931,7 +2932,7 @@ lemma Gq (hOMAStop1 :_root_.vX)
          (ZC T) (fun _=>1) b7 β‖ ≤
        e4 c C N b7 β:=by
   intro T hT
-  have agA:=GoldbachChain.MinorArc.acf
+  have agB:=GoldbachChain.MinorArc.acg
     (fun n=> ((ZA n:ℝ):ℂ))
     κ bC residue T ((b7:ℝ)*β) error
     (fun t ht=>
@@ -2972,7 +2973,7 @@ lemma Gq (hOMAStop1 :_root_.vX)
         κ *∑ n∈ZC T,
           GoldbachChain.e ((n:ℝ)*((b7:ℝ)*β))‖ ≤
         error*(1+2*ZW*T* |(b7:ℝ)*β|):=
-       agA
+       agB
    _ ≤error*(1+2*ZW*N* |(b7:ℝ)*β|):=by
        gcongr
    _=e4 c C N b7 β:=rfl
@@ -2993,8 +2994,8 @@ lemma Gq (hOMAStop1 :_root_.vX)
  rw [LX
   lower upper jZ bC residue,
   O4 lower upper jZ]
- have aeS:=agh upper jO
- have aeT:=agh lower (jZ.trans jO)
+ have aeT:=agi upper jO
+ have aeU:=agi lower (jZ.trans jO)
  calc
   ‖phase *
         (aO
@@ -3063,7 +3064,7 @@ lemma Gq (hOMAStop1 :_root_.vX)
    norm_sub_le _ _
   _ ≤ e4 c C N b7 β+
         e4 c C N b7 β:=
-   add_le_add aeS aeT
+   add_le_add aeT aeU
   _=2*e4 c C N b7 β:=by ring
 lemma Cu (hOMAStop1 :_root_.vX)
   (B:ℝ) (hB:1≤B):
@@ -3075,12 +3076,12 @@ lemma Cu (hOMAStop1 :_root_.vX)
        i6≤g6→ g6≤N→
        ∀ bC : ℕ, 0 <bC→
         (bC:ℝ)≤ZE N^B→
-        ∀ dS d7 dV :ℕ,
+        ∀ dS d8 dV :ℕ,
          dS<bC→
-         d7<bC→
+         d8<bC→
          dV<bC→
          ZQ dS bC=1→
-         ZQ d7 bC=1→
+         ZQ d8 bC=1→
          ZQ dV bC=1→
          ∀ a d : ℕ,∀ aP:ℤ,∀ β:ℝ,
               let jc:=aO
@@ -3090,7 +3091,7 @@ lemma Cu (hOMAStop1 :_root_.vX)
                1 ((aP:ℝ)/bC+β)
               let left:=aO
                ((ZJ g3 gC).filter
-                 fun n=>n % bC=d7)
+                 fun n=>n % bC=d8)
                (fun n=> ((ZA n:ℝ):ℂ))
                (a:ℤ) ((aP:ℝ)/bC+β)
               let right:=aO
@@ -3101,12 +3102,12 @@ lemma Cu (hOMAStop1 :_root_.vX)
               let OC:=e5
                eD d9 bC dS 1 aP β
               let PW:=e5
-               g3 gC bC d7
+               g3 gC bC d8
                (a:ℤ) aP β
               let OD:=e5
                i6 g6 bC dV
                (-2*(d:ℤ)) aP β
-              let aaS:=
+              let aaT:=
                2*e4 c C N 1 β
               let Q9:=
                2*e4 c C N (a:ℤ) β
@@ -3115,7 +3116,7 @@ lemma Cu (hOMAStop1 :_root_.vX)
                  c C N (-2*(d:ℤ)) β
               ‖jc * left *right -
                  OC*PW*OD‖ ≤
-               aaS *(‖PW‖ +Q9)*
+               aaT *(‖PW‖ +Q9)*
                   (‖OD‖ +MS)+
                  ‖OC‖ *Q9*
                   (‖OD‖ +MS)+
@@ -3124,23 +3125,23 @@ lemma Cu (hOMAStop1 :_root_.vX)
   (Gq (hOMAStop1:=hOMAStop1)) B hB
  refine ⟨c,C,hc,hC,N₀,?_⟩
  intro N hN eD d9 g3 gC i6 g6
-  KY rD aaT s8 aaq rE
-  bC f7 RJ dS d7 dV
+  KY rD aaU s8 aar rE
+  bC f7 RJ dS d8 dV
   Ka LY Np
   oG mO lQ a d aP β
  apply Qc
  · exact yI N hN eD d9 KY rD
     bC f7 RJ dS Ka oG
     1 aP β
- · exact yI N hN g3 gC aaT s8
-    bC f7 RJ d7 LY mO
+ · exact yI N hN g3 gC aaU s8
+    bC f7 RJ d8 LY mO
     (a:ℤ) aP β
- · exact yI N hN i6 g6 aaq rE
+ · exact yI N hN i6 g6 aar rE
     bC f7 RJ dV Np lQ
     (-2*(d:ℤ)) aP β
 lemma OX
   (arc:Set ℝ)
-  (anK:MeasurableSet arc)
+  (anJ:MeasurableSet arc)
   (t6 Kq:ℝ→ℂ)
   (error :ℝ→ℝ)
   (mD:IntegrableOn t6 arc volume)
@@ -3156,7 +3157,7 @@ lemma OX
    Y8 _
   _ ≤ ∫ α in arc,error α:=
    Wf
-       (mD.sub yI).norm Kp anK LZ
+       (mD.sub yI).norm Kp anJ LZ
 lemma JL
   (eD d9 g3 gC i6 g6:ℕ)
   (a d:ℕ):
@@ -3286,7 +3287,7 @@ lemma Az
  · exact False.elim
     ((NR aR ha' hq f8)
       lO)
- · have abl:=(Z5 hq Kk).mp iE
+ · have abm:=(Z5 hq Kk).mp iE
    subst q'
    exact ⟨Nat.mul_right_cancel hq.pos m9,rfl⟩
 lemma Ip
@@ -3311,18 +3312,18 @@ lemma JM
   (hd':d'∣∏ s∈S,s)
   (hq:q.Prime) (Kk:q'.Prime)
   (hr :r.Prime) (hr':r'.Prime)
-  (Oe:q∉S) (abo:r∉S)
+  (Oe:q∉S) (abp:r∉S)
   (Kt:MU a d q r=MU a' d' q' r'):
   a=a'∧d=d'∧q=q'∧r=r':=by
  have iQ:a*q=a'*q':=by
   exact congrArg (fun e:OE=>e.1) Kt
  have jP:2*d*r=2*d'*r':=by
   exact congrArg (fun e:OE=>e.2.1) Kt
- obtain ⟨acg,abl⟩:=Az
+ obtain ⟨ach,abm⟩:=Az
   aR ha' hq Kk Oe iQ
- obtain ⟨aiM,aiN⟩:=Ip
-  aR hd' hr hr' abo jP
- exact ⟨acg,aiM,abl,aiN⟩
+ obtain ⟨aiN,aiO⟩:=Ip
+  aR hd' hr hr' abp jP
+ exact ⟨ach,aiN,abm,aiO⟩
 abbrev jL:=(ℕ×ℕ)×(ℕ×ℕ)
 def Jj (S:Finset ℕ) (v:jL):Prop:=
  v.1.1∣∏ s∈S,s∧
@@ -3335,16 +3336,16 @@ lemma Rr
   {S:Finset ℕ} (E5:Finset jL)
   (aR:∀ s∈S,s.Prime)
   (z8:∀ v∈E5,Jj S v):
-  Uq gP (↑E5:Set jL):=by
+  Ur gP (↑E5:Set jL):=by
  intro v hv w hw Kt
- obtain ⟨_,_,hvq,agM,hvr,agN⟩:=
+ obtain ⟨_,_,hvq,agN,hvr,agO⟩:=
   z8 v (YD.mp hv)
  obtain ⟨hwa,hwd,hwq,_,hwr,_⟩:=
   z8 w (YD.mp hw)
- obtain ⟨acg,aiM,abl,aiN⟩:=
+ obtain ⟨ach,aiN,abm,aiO⟩:=
   JM
-   aR hwa hwd hvq hwq hvr hwr agM agN Kt
- exact XQ (XQ acg aiM) (XQ abl aiN)
+   aR hwa hwd hvq hwq hvr hwr agN agO Kt
+ exact XQ (XQ ach aiN) (XQ abm aiO)
 lemma Qd
   {S:Finset ℕ} (E5:Finset jL)
   (aR:∀ s∈S,s.Prime)
@@ -3357,14 +3358,14 @@ lemma KZ
   (E5:Finset jL)
   (aR:∀ s∈S,s.Prime)
   (z8:∀ v∈E5,Jj S v)
-  (ahO:∀ v∈E5,
+  (ahP:∀ v∈E5,
     gP v∈yJ S b n J τ ell):
   E5.card≤(yJ S b n J τ ell).card:=by
  rw[← Qd E5 aR z8]
  apply YV
  intro e he
  obtain ⟨v,hv,rfl⟩:=Ze.mp he
- exact ahO v hv
+ exact ahP v hv
 def jW
   (S:Finset ℕ) (b:ℕ→ℕ) (n J:ℕ) (τ ell:ℝ):
   Finset jL:=by
@@ -3382,12 +3383,12 @@ lemma vZ
   (hv:v∈jW S b n J τ ell):
   Jj S v:=by
  classical
- obtain ⟨n9,hq,Oe,hr,abo,_⟩:=
+ obtain ⟨n9,hq,Oe,hr,abp,_⟩:=
   ZB.mp hv
  obtain ⟨wY,_⟩:=ZH.mp n9
  obtain ⟨ha,hd⟩:=ZH.mp wY
  exact ⟨(Zi.mp ha).1,
-  (Zi.mp hd).1,hq,Oe,hr,abo⟩
+  (Zi.mp hd).1,hq,Oe,hr,abp⟩
 lemma qg
   {S:Finset ℕ} {b:ℕ→ℕ} {n J:ℕ} {τ ell:ℝ}
   {v:jL}
@@ -3404,12 +3405,12 @@ lemma qg
   Za (Zi.mp ha).1 hW
  have amp:0<v.1.2:=
   Za (Zi.mp hd).1 hW
- have anL:0< (gP v).1:=by
+ have anK:0< (gP v).1:=by
   exact YW amn hq.pos
  have am7:0< (gP v).2.1:=by
   exact YW (YW (by norm_num) amp) hr.pos
  have am8:0< (gP v).2.2:=Kt.1.pos
- have acK:=Kt.2.2.1
+ have acL:=Kt.2.2.1
  have alU:=Kt.2.2.2.1
  have am9:=Kt.2.1
  apply ZB.mpr
@@ -3441,12 +3442,12 @@ def BT : Prop :=
              (ZE n)^3≤
            ((jW S b n J τ ell).card:ℝ)
 lemma yQ
-  (abp:BT):
+  (abq:BT):
   Dv:=by
- obtain ⟨c,hc,abp⟩:=abp
+ obtain ⟨c,hc,abq⟩:=abq
  refine ⟨c,hc,?_⟩
  intro S b J τ ell aR k_ j3 jG
- filter_upwards [abp S b J τ ell aR k_ j3 jG] with n hn
+ filter_upwards [abq S b J τ ell aR k_ j3 jG] with n hn
  refine hn.trans ?_
  exact_mod_cast Ep
   (S:=S) (b:=b) (n:=n) (J:=J) (τ:=τ) (ell:=ell)
@@ -3460,7 +3461,7 @@ namespace Erdos689
 lemma L7
   {ι:Type*} (F:Finset ι) (u v w:ι→ℝ) (L:ℝ)
   (hL:0≤L)
-  (aiO:∀ x∈F,
+  (aiP:∀ x∈F,
     (0≤u x∧u x≤L)∧
     (0≤v x∧v x≤L)∧
     (0≤w x∧w x≤L)):
@@ -3469,7 +3470,7 @@ lemma L7
   (∑ x ∈F,u x*v x*w x)≤∑ _x∈F,L^3:=by
     apply ZP
     intro x hx
-    obtain ⟨⟨hu0,hu⟩,⟨hv0,hv⟩,⟨hw0,hw⟩⟩:=aiO x hx
+    obtain ⟨⟨hu0,hu⟩,⟨hv0,hv⟩,⟨hw0,hw⟩⟩:=aiP x hx
     calc
      u x*v x*w x≤L*L*L:=by gcongr
      _=L^3:=by ring
@@ -3545,7 +3546,7 @@ lemma EY
    ZQ (r' % (∏ s∈S,s)) W=1
   rw[pD]
  constructor
- · rintro ⟨qA,agO⟩
+ · rintro ⟨qA,agP⟩
    refine ⟨cI.mp qA,?_⟩
    intro j hj
    have jV : (j*r) % (∏ s∈S,s)=
@@ -3558,8 +3559,8 @@ lemma EY
           (∏ s∈S,s):=by rw[pD]
      _=(j*r') % (∏ s∈S,s):=(Yj j r' _).symm
    rw[← GO jV]
-   exact agO j hj
- · rintro ⟨qA,agO⟩
+   exact agP j hj
+ · rintro ⟨qA,agP⟩
    refine ⟨cI.mpr qA,?_⟩
    intro j hj
    have jV : (j*r) % (∏ s∈S,s)=
@@ -3572,7 +3573,7 @@ lemma EY
           (∏ s∈S,s):=by rw[pD]
      _=(j*r') % (∏ s∈S,s):=(Yj j r' _).symm
    rw[GO jV]
-   exact agO j hj
+   exact agP j hj
 lemma Ru {S:Finset ℕ}
   {b:ℕ→ℕ} {J p:ℕ}
   (aR:∀ s∈S,0<s):
@@ -3584,12 +3585,12 @@ lemma Ru {S:Finset ℕ}
  change p % (∏ s∈S,s)∈
   (ZC (∏ s∈S,s)).filter (qV S b J)↔_
  rw[ZB,ZI]
- have ahP:=EY
+ have ahQ:=EY
   (S:=S) (b:=b) (J:=J) (r :=p) (r':=p % (∏ s∈S,s))
   (by simp)
  constructor
- · exact fun h=>ahP.mpr h.2
- · exact fun h=> ⟨Yh p jV,ahP.mp h⟩
+ · exact fun h=>ahQ.mpr h.2
+ · exact fun h=> ⟨Yh p jV,ahQ.mp h⟩
 end Erdos689
 end
 section
@@ -3612,7 +3613,7 @@ lemma Oi (n:ℕ):
    ∏ i∈ZC n,(1 - 1/((i+2:ℕ):ℝ)^2):=by
  rw[Qj]
  have gT:(0:ℝ)<2*((n+1:ℕ):ℝ):=by positivity
- apply (Tn gT).mpr
+ apply (Tu gT).mpr
  push_cast
  linarith
 lemma wM {j:ℕ} (hj:2≤j):
@@ -3630,7 +3631,7 @@ lemma EZ (T:Finset ℕ)
   intro j hj
   apply Zv.mpr
   refine ⟨qC j hj,?_⟩
-  have adz:j≤T.sup id:=Finset.le_sup (f:=id) hj
+  have adA:j≤T.sup id:=Finset.le_sup (f:=id) hj
   dsimp[N]
   omega
  have MW:(1/2:ℝ)≤
@@ -3653,7 +3654,7 @@ lemma yT {p:ℕ}
   (iE:p.Prime) (qC:3<p):
   1 - 1/((p/2:ℕ):ℝ)^2≤
    1 - 3/((p:ℝ) - 1)^2:=by
- obtain ⟨BU,aoq⟩:=qB iE qC
+ obtain ⟨BU,aop⟩:=qB iE qC
  have qU:(p:ℝ) - 1=2*((p/2:ℕ):ℝ):=by
   have oZ:(p:ℝ)=2*((p/2:ℕ):ℝ)+1:=by
    exact_mod_cast BU
@@ -3669,22 +3670,22 @@ lemma OY (S:Finset ℕ)
    ∏ s∈S,(1 - 3/((s:ℝ) - 1)^2):=by
  classical
  let T:=S.image fun s=>s /2
- have aiP:∀ j∈T,2≤j:=by
+ have aiQ:∀ j∈T,2≤j:=by
   intro j hj
   obtain ⟨s,hs,rfl⟩:=Ze.mp hj
   exact (qB (aR s hs).1 (aR s hs).2).2
- have Qk:Uq (fun s:ℕ=>s /2) ↑S:=by
+ have Qk:Ur (fun s:ℕ=>s /2) ↑S:=by
   intro p hp q hq m9
   change p/2=q/2 at m9
-  have aor :=(qB
+  have aoq:=(qB
    (aR p hp).1 (aR p hp).2).1
-  have aos:=(qB
+  have aor :=(qB
    (aR q hq).1 (aR q hq).2).1
   omega
  have O5:
    (∏ s∈S,(1 - 1/((s /2:ℕ):ℝ)^2))≤
      ∏ s∈S,(1 - 3/((s:ℝ) - 1)^2):=by
-  apply U6
+  apply U7
   · intro s hs
     exact wM
      (qB (aR s hs).1 (aR s hs).2).2
@@ -3693,7 +3694,7 @@ lemma OY (S:Finset ℕ)
      (aR s hs).1 (aR s hs).2
  calc
   (1 /2:ℝ)≤∏ j∈T,(1 - 1/(j:ℝ)^2):=
-   EZ T aiP
+   EZ T aiQ
   _ =∏ s∈S,(1 - 1/((s /2:ℕ):ℝ)^2):=
    VG Qk
   _≤∏ s∈S,(1 - 3/((s:ℝ) - 1)^2):= O5
@@ -3722,7 +3723,7 @@ lemma L8 (S:Finset ℕ)
   (1 /2:ℝ)≤
    ∏ s∈S,jD s (l7 s):=by
  apply (OY S aR).trans
- apply U6
+ apply U7
  · intro s hs
    have O5:=yT
     (aR s hs).1 (aR s hs).2
@@ -3765,7 +3766,7 @@ lemma N7 {ι:Type*}
     (div_le_div_iff_of_pos_right bR).mpr vW
   _ = ∑ r∈R,∏ s∈S,
      jD s (l7 r s)/((s:ℝ) - 1):=by
-    simp_rw[UG]
+    simp_rw[UH]
     rw[Yt]
 lemma QJ (S:Finset ℕ)
   (aR:∀ s∈S,s.Prime):
@@ -3773,21 +3774,21 @@ lemma QJ (S:Finset ℕ)
  classical
  induction S using Finset.induction_on with
  | empty=>simp
- | @insert p T adA ih=>
+ | @insert p T adB ih=>
    have hp:p.Prime:=aR p (by simp)
-   have aeI:∀ s∈T,s.Prime:=by
+   have aeJ:∀ s∈T,s.Prime:=by
     intro s hs
     exact aR s (by simp[hs])
    have ajQ:¬ p∣∏ s∈T,s:=by
     intro pC
     obtain ⟨s,hs,Ob⟩:=
      (hp.prime.dvd_finsetProd_iff (fun s:ℕ=>s)).mp pC
-    have m9:=(Z5 hp (aeI s hs)).mp Ob
-    exact adA (by simpa[m9] using hs)
+    have m9:=(Z5 hp (aeJ s hs)).mp Ob
+    exact adB (by simpa[m9] using hs)
    have cI:p.Coprime (∏ s∈T,s):=
     hp.coprime_iff_not_dvd.mpr ajQ
-   rw [TI adA,WA cI,
-    Xq hp,TI adA,ih aeI]
+   rw [TJ adB,WA cI,
+    Xq hp,TJ adB,ih aeJ]
 lemma v5 (S:Finset ℕ)
   (aR:∀ s∈S,s.Prime):
   (((∏ s∈S,s).totient:ℕ):ℝ)=
@@ -3839,12 +3840,12 @@ lemma r9
  have hqn:v.2.1≤n:=(ZK.mp ajR).2
  have hrn:v.2.2≤n:=(ZK.mp ajS).2
  have Kt:=qg hv
- obtain ⟨ab0,acj⟩:=ZB.mp Kt
- obtain ⟨_,o3⟩:=ZH.mp ab0
- obtain ⟨_,afL⟩:=ZH.mp o3
+ obtain ⟨ab1,acn⟩:=ZB.mp Kt
+ obtain ⟨_,o3⟩:=ZH.mp ab1
+ obtain ⟨_,afM⟩:=ZH.mp o3
  have ajT:(gP v).2.2≤n:=
-  (ZK.mp afL).2
- exact ⟨hq,hqn,hr,hrn,acj.1.1,ajT⟩
+  (ZK.mp afM).2
+ exact ⟨hq,hqn,hr,hrn,acn.1.1,ajT⟩
 lemma Jm
   {S:Finset ℕ} {b:ℕ→ℕ} {n J:ℕ} {τ ell:ℝ}
   {v:jL}
@@ -3974,7 +3975,7 @@ lemma Ls
 def pL
   (b:ℕ→ℕ) (r s:ℕ):Bool:=
  decide ((2*r) % s=b s % s∨(2*r+b s) % s=0)
-def d6
+def d7
   (S:Finset ℕ) (b:ℕ→ℕ) (r :ℕ):ℝ:=
  ∏ s ∈S,
   jD s (pL b r s)/
@@ -3985,15 +3986,15 @@ lemma N9
  have qC:(4:ℝ)≤ s:=by exact_mod_cast (by omega:4≤ s)
  have n9:0< (s:ℝ) - 1:=by linarith
  have bR:0< ((s:ℝ) - 1)^2:=by positivity
- have aeU:(3:ℝ)< ((s:ℝ) - 1)^2:=by nlinarith
- have aiQ:(0:ℝ)<1 - 3/((s:ℝ) - 1)^2:=by
-  exact sub_pos.mpr ((Ve bR).mpr aeU)
- exact aiQ.trans_le (Iq s l7)
+ have aeV:(3:ℝ)< ((s:ℝ) - 1)^2:=by nlinarith
+ have aiR:(0:ℝ)<1 - 3/((s:ℝ) - 1)^2:=by
+  exact sub_pos.mpr ((Ve bR).mpr aeV)
+ exact aiR.trans_le (Iq s l7)
 lemma wN
   (S:Finset ℕ) (b:ℕ→ℕ) (r :ℕ)
   (aR:∀ s∈S,3<s):
-  0<d6 S b r :=by
- unfold d6
+  0<d7 S b r :=by
+ unfold d7
  apply ZL
  intro s hs
  have qC:(3:ℝ)<s:=by exact_mod_cast aR s hs
@@ -4007,7 +4008,7 @@ lemma NU
   (((fo S b J).card:ℝ)/
     (((∏ s∈S,s).totient:ℕ):ℝ))/2≤
       ∑ r∈fo S b J,
-       d6 S b r :=by
+       d7 S b r :=by
  exact N8
   (fo S b J) S aR
     (fun r s=>pL b r s)
@@ -4018,7 +4019,7 @@ def qw : Prop :=
    0 < τ → 0<ell→τ+ell<1/10→
      ∀ᶠ n : ℕ in Xn,
       ∀ r ∈fo S b J,
-           c *d6 S b r*ell*(n:ℝ)^2≤
+           c *d7 S b r*ell*(n:ℝ)^2≤
             jQ S b n J τ ell r
 lemma zU
   (sw:qw):
@@ -4026,14 +4027,14 @@ lemma zU
  obtain ⟨c,hc,sw⟩:=sw
  refine ⟨c /2,by positivity,?_⟩
  intro S b J τ ell aR k_ j3 jG
- have aaC:∀ s∈S,s.Prime:= fun s hs=> (aR s hs).1
+ have aaD:∀ s∈S,s.Prime:= fun s hs=> (aR s hs).1
  have qC:∀ s∈S,s.Prime∧3<s:=
   fun s hs=> ⟨(aR s hs).1,(aR s hs).2.1⟩
  filter_upwards [sw S b J τ ell aR k_ j3 jG] with n hn
  have Ol:=NU S b J qC
  have vW :
    (∑ r ∈ fo S b J,
-       c * d6 S b r*ell*(n:ℝ)^2)≤
+       c * d7 S b r*ell*(n:ℝ)^2)≤
         ∑ r∈fo S b J,
          jQ S b n J τ ell r :=by
   apply ZP
@@ -4046,15 +4047,15 @@ lemma zU
        (((∏ s∈S,s).totient:ℕ):ℝ))/2)*ell*
          (n:ℝ)^2:=by ring
   _ ≤ c *(∑ r∈fo S b J,
-        d6 S b r)*ell*(n:ℝ)^2:=by
+        d7 S b r)*ell*(n:ℝ)^2:=by
    gcongr
   _ = ∑ r∈fo S b J,
-        c*d6 S b r*ell*(n:ℝ)^2:=by
+        c*d7 S b r*ell*(n:ℝ)^2:=by
    rw[Zk,Z1,Z1]
   _ ≤ ∑ r∈fo S b J,
         jQ S b n J τ ell r :=vW
   _ =mJ S b n J τ ell:=
-   Ls S b n J τ ell aaC
+   Ls S b n J τ ell aaD
 end Erdos689
 end
 section
@@ -4067,7 +4068,7 @@ def Iw (n:ℕ):Finset ℕ:=
 lemma Pv (n:ℕ):
   ((Iw n).card:ℝ)≤
     (YZ n:ℝ)*(Yo 2 n+1):=by
- exact GoldbachChain.MinorArc.aap n
+ exact GoldbachChain.MinorArc.aaq n
 def s9
   (v:ℕ×(ℕ×ℕ)):ℝ:=
  ArithmeticFunction.vonMangoldt v.1*
@@ -4079,7 +4080,7 @@ def dW (n:ℕ):ℝ:=
 lemma F7 :
   Tendsto (fun n:ℕ=>dW n/(n:ℝ)^2)
    atTop (nhds 0):=by
- have adB:(0:ℝ)<ZE 2:=Wg (by norm_num)
+ have adC:(0:ℝ)<ZE 2:=Wg (by norm_num)
  have amq :
    Tendsto
     (fun n:ℕ=>
@@ -4088,8 +4089,8 @@ lemma F7 :
   have qU:=
    (isLittleO_log_rpow_rpow_atTop 4
      (by norm_num:0< (1/2:ℝ))).tendsto_div_nhds_zero
-  have anM:=qU.comp (YA (R:=ℝ))
-  simpa[U7,Yv] using anM
+  have anL:=qU.comp (YA (R:=ℝ))
+  simpa[U8,Yv] using anL
  have jO :
    Tendsto
     (fun n:ℕ=>
@@ -4109,29 +4110,29 @@ lemma F7 :
     exact_mod_cast (by omega:1≤n)
    have JN:(0:ℝ)<ZE (n:ℝ):=
     Wg (by exact_mod_cast (by omega:1<n))
-   have aaQ:ZE (2:ℝ)≤ZE (n:ℝ):=
+   have aaR:ZE (2:ℝ)≤ZE (n:ℝ):=
     YP (by norm_num) (by exact_mod_cast hn)
-   have adC:=TQ n 2
-   simp only[Real.logb,Nat.cast_ofNat]at adC
+   have adD:=TU n 2
+   simp only[Real.logb,Nat.cast_ofNat]at adD
    have ajU:(1:ℝ)≤ZE (n:ℝ)/ZE 2:=
-    (Tn adB).mpr (by simpa using aaQ)
+    (Tu adC).mpr (by simpa using aaR)
    have ajV:
      (Yo 2 n:ℝ)+1≤
       2*(ZE (n:ℝ)/ZE 2):=by
     linarith
    have ams:(YZ n:ℝ)≤(n:ℝ)^(1/2:ℝ):=by
-    rw[← T8]
-    exact UB
-   have acn:0< (n:ℝ)^(1/2:ℝ):=by positivity
-   have aeV:
+    rw[← T9]
+    exact UC
+   have aco:0< (n:ℝ)^(1/2:ℝ):=by positivity
+   have aeW:
      (n:ℝ)^(1/2:ℝ)*(n:ℝ)^(1/2:ℝ)=n:=by
     rw[← Real.rpow_add Qm]
     norm_num
    have Qn:
      (n :ℝ)^(1/2:ℝ)/(n:ℝ)=
       1/(n:ℝ)^(1/2:ℝ):=by
-    apply (Wj Qm.ne' acn.ne').mpr
-    simpa using aeV
+    apply (Wj Qm.ne' aco.ne').mpr
+    simpa using aeW
    unfold dW
    calc
     (3 * (n:ℝ)*(YZ n:ℝ)*
@@ -4149,7 +4150,7 @@ lemma F7 :
       rw[Qn]
       ring
 def AG
-  (bC dS d7 dV a d:ℕ)
+  (bC dS d8 dV a d:ℕ)
   (eD d9 g3 gC i6 g6:ℕ)
   (aP:ℤ) (β:ℝ):ℂ:=
  aO
@@ -4159,7 +4160,7 @@ def AG
    1 ((aP:ℝ)/bC+β)*
   aO
    ((ZJ g3 gC).filter
-     fun n=>n % bC=d7)
+     fun n=>n % bC=d8)
    (fun n=> ((ZA n:ℝ):ℂ))
    (a:ℤ) ((aP:ℝ)/bC+β)*
   aO
@@ -4168,21 +4169,21 @@ def AG
    (fun n=> ((ZA n:ℝ):ℂ))
    (-2*(d:ℤ)) ((aP:ℝ)/bC+β)
 def iW
-  (c C:ℝ) (N bC dS d7 dV a d:ℕ)
+  (c C:ℝ) (N bC dS d8 dV a d:ℕ)
   (eD d9 g3 gC i6 g6:ℕ)
   (aP:ℤ) (β:ℝ):ℝ:=
  let OC:=e5
   eD d9 bC dS 1 aP β
  let PW:=e5
-  g3 gC bC d7 (a:ℤ) aP β
+  g3 gC bC d8 (a:ℤ) aP β
  let OD:=e5
   i6 g6 bC dV
    (-2*(d:ℤ)) aP β
- let aaS:=2*e4 c C N 1 β
+ let aaT:=2*e4 c C N 1 β
  let Q9:=2*e4 c C N (a:ℤ) β
  let MS:=
   2*e4 c C N (-2*(d:ℤ)) β
- aaS *(‖PW‖ +Q9)*
+ aaT *(‖PW‖ +Q9)*
    (‖OD‖ +MS)+
   ‖OC‖ *Q9*(‖OD‖ +MS)+
   ‖OC‖ * ‖PW‖ *MS
@@ -4201,8 +4202,8 @@ lemma rH
    ((ZJ lower upper).card:ℝ):=by
  have QW:0<bC.totient:=Y9.mpr f7
  have vk: ‖(1/(bC.totient:ℂ))‖ ≤(1:ℝ):=by
-  rw[norm_div,norm_one,UU]
-  exact (UQ (by exact_mod_cast QW)).mpr (by
+  rw[norm_div,norm_one,UZ]
+  exact (UR (by exact_mod_cast QW)).mpr (by
    exact_mod_cast QW)
  unfold e5
  rw[YN,GoldbachChain.Nl,one_mul,YN]
@@ -4221,7 +4222,7 @@ lemma rH
    simp[GoldbachChain.Nl]
 lemma NV
   (c C:ℝ) (hC:0≤C)
-  (n bC dS d7 dV a d:ℕ)
+  (n bC dS d8 dV a d:ℕ)
   (f7:0<bC)
   (eD d9 g3 gC i6 g6:ℕ)
   (rD:d9≤n)
@@ -4234,7 +4235,7 @@ lemma NV
   (jP:
     2*e4 c C n (-2*(d:ℤ)) β≤E):
   iW
-     c C n bC dS d7 dV a d
+     c C n bC dS d8 dV a d
      eD d9 g3 gC
      i6 g6 aP β≤
     3*E*((n:ℝ)+E)^2:=by
@@ -4248,18 +4249,18 @@ lemma NV
      eD d9 bC dS 1 aP β f7
    _ ≤ (n:ℝ):=by
     exact_mod_cast (show (ZJ eD d9).card≤n by
-     simpa using (UF d9 eD).trans rD)
+     simpa using (UG d9 eD).trans rD)
  have amt:
    ‖e5
-    g3 gC bC d7 (a:ℤ) aP β‖ ≤
+    g3 gC bC d8 (a:ℤ) aP β‖ ≤
     (n:ℝ):=by
   calc
    _ ≤ ((ZJ g3 gC).card:ℝ):=
     rH
-     g3 gC bC d7 (a:ℤ) aP β f7
+     g3 gC bC d8 (a:ℤ) aP β f7
    _ ≤ (n:ℝ):=by
     exact_mod_cast (show (ZJ g3 gC).card≤n by
-     simpa using (UF gC g3).trans s8)
+     simpa using (UG gC g3).trans s8)
  have alW :
    ‖e5
     i6 g6 bC dV
@@ -4271,14 +4272,14 @@ lemma NV
      (-2*(d:ℤ)) aP β f7
    _ ≤ (n:ℝ):=by
     exact_mod_cast (show (ZJ i6 g6).card≤n by
-     simpa using (UF g6 i6).trans rE)
- have adD (b7:ℤ):
+     simpa using (UG g6 i6).trans rE)
+ have adG (b7:ℤ):
    0≤2*e4 c C n b7 β:=by
   unfold e4
   positivity
- have alb:=adD 1
- have alX:=adD (a:ℤ)
- have ald:=adD (-2*(d:ℤ))
+ have alb:=adG 1
+ have alX:=adG (a:ℤ)
+ have ald:=adG (-2*(d:ℤ))
  have hnE:(n:ℝ)≤(n:ℝ)+E:=by linarith
  dsimp[iW]
  calc
@@ -4289,7 +4290,7 @@ lemma NV
   _ ≤ E * ((n:ℝ)+E)*((n:ℝ)+E)+
     E*((n:ℝ)+E)*((n:ℝ)+E)+
     E*((n:ℝ)+E)*((n:ℝ)+E):=by
-   have abQ:
+   have abR:
      (n :ℝ)*E*((n:ℝ)+E)≤
       E*((n:ℝ)+E)*((n:ℝ)+E):=by
     calc
@@ -4318,15 +4319,15 @@ lemma QK
 lemma Qo
   (x b:ℕ) (hb:0<b):
   b∣x+sD x b:=by
- have anN:x % b<b:=Yh x hb
+ have anM:x % b<b:=Yh x hb
  by_cases iO:x % b=0
  · rw[XJ,XK]
    simp[sD,iO]
- · have adw:0<x % b:=WO iO
-   have aaN:b - x % b<b:=Nat.sub_lt hb adw
+ · have adx:0<x % b:=WO iO
+   have aaO:b - x % b<b:=Nat.sub_lt hb adx
    have vW:x % b+(b - x % b)=b:=by omega
    rw[XJ,XK]
-   simp[sD,Zo aaN,vW]
+   simp[sD,Zo aaO,vW]
 lemma MG
   (a b g3 gC eD d9
     z9 Aa:ℕ)
@@ -4343,60 +4344,60 @@ lemma MG
       (ZJ eD d9) a b).card:=by
  classical
  let L:ℕ:=d9 - eD
- let aeW:ℕ→ℕ:= fun q=>
+ let aeX:ℕ→ℕ:= fun q=>
   sD (a*q+eD) b
- let jc:ℕ→ℕ→ℕ:= fun q k=>eD +aeW q+b*k
+ let jc:ℕ→ℕ→ℕ:= fun q k=>eD +aeX q+b*k
  let center :ℕ→ℕ→ℕ:= fun q k=> (a*q+jc q k)/b
- let acL:ℕ×ℕ→ℕ×(ℕ×ℕ):= fun v=>
+ let acM:ℕ×ℕ→ℕ×(ℕ×ℕ):= fun v=>
   (v.1,(center v.1 v.2,jc v.1 v.2))
- let ahQ:Finset (ℕ×ℕ):=
+ let ahR:Finset (ℕ×ℕ):=
   (ZJ g3 gC).product (ZC (L/b))
- have Qk:Ur acL:=by
+ have Qk:Ut acM:=by
   rintro ⟨q,k⟩ ⟨q',k'⟩ m9
   have ko:q=q':=by
-   simpa[acL] using
+   simpa[acM] using
     congrArg (fun z:ℕ×(ℕ×ℕ)=>z.1) m9
   subst q'
   have ajF:jc q k=jc q k':=by
-   simpa[acL] using
+   simpa[acM] using
     congrArg (fun z:ℕ×(ℕ×ℕ)=>z.2.2) m9
-  have ahR:b*k=b*k':=by
+  have ahS:b*k=b*k':=by
    dsimp[jc]at ajF
    omega
-  have kA:k=k':=Nat.mul_left_cancel hb ahR
+  have kA:k=k':=Nat.mul_left_cancel hb ahS
   exact XQ rfl kA
- have qZ:ahQ.image acL⊆
+ have qZ:ahR.image acM⊆
    dN
     (ZJ g3 gC)
     (ZJ z9 Aa)
     (ZJ eD d9) a b:=by
   intro z hz
   obtain ⟨v,hv,rfl⟩:=Ze.mp hz
-  have agi:=ZH.mp hv
-  have iQ:v.1∈ZJ g3 gC:=agi.1
-  have hk:v.2<L/b:=ZI.mp agi.2
-  have aoe:aeW v.1<b:=
+  have agj:=ZH.mp hv
+  have iQ:v.1∈ZJ g3 gC:=agj.1
+  have hk:v.2<L/b:=ZI.mp agj.2
+  have aod:aeX v.1<b:=
    QK (a*v.1+eD) b hb
   have RH:(v.2+1)*b≤L:=
    (Zt hb).mp (Nat.succ_le_of_lt hk)
-  have ab3:jc v.1 v.2∈
+  have ab4:jc v.1 v.2∈
     ZJ eD d9:=by
    rw[Zv]
    constructor
    · dsimp[jc]
      omega
    · dsimp[jc,L]at RH⊢
-     have aaD:eD +(d9 - eD)=d9:=by
+     have aaE:eD +(d9 - eD)=d9:=by
       omega
      nlinarith
-  have n9:b∣a*v.1+eD +aeW v.1:=
+  have n9:b∣a*v.1+eD +aeX v.1:=
    Qo (a*v.1+eD) b hb
   have RK:b∣a*v.1+jc v.1 v.2:=by
    simpa[jc,Nat.add_assoc] using
     dvd_add n9 (dvd_mul_right b v.2)
   have R9:center v.1 v.2∈
     ZJ z9 Aa:=
-   dK v.1 iQ (jc v.1 v.2) ab3 RK
+   dK v.1 iQ (jc v.1 v.2) ab4 RK
   have BK:a*v.1+jc v.1 v.2=
     b*center v.1 v.2:=by
    dsimp[center]
@@ -4409,16 +4410,16 @@ lemma MG
   apply ZB.mpr
   refine ⟨?_,BK⟩
   exact ZH.mpr
-   ⟨iQ,ZH.mpr ⟨R9,ab3⟩⟩
+   ⟨iQ,ZH.mpr ⟨R9,ab4⟩⟩
  have u9:=YV qZ
  rw[VY _ Qk]at u9
- simpa[ahQ,L,Wq] using u9
+ simpa[ahR,L,Wq] using u9
 lemma L9
   (L b:ℕ) (hb:0<b) (hL:2*b≤L):
   (L:ℝ)/(2*b:ℝ)≤(L/b:ℕ):=by
- have anN:L % b<b:=Yh L hb
- have aaE:b*(L/b)+L % b=L:=
-  SY L b
+ have anM:L % b<b:=Yh L hb
+ have aaF:b*(L/b)+L % b=L:=
+  SZ L b
  have ale:L≤2*(b*(L/b)):=by
   omega
  have qU:(L:ℝ)≤2*((b:ℝ)*(L/b:ℕ)):=by
@@ -4475,8 +4476,8 @@ lemma JP
   Zu
  have O6:IntegrableOn f (ZR (0:ℝ) 1) volume:=
   hf.integrableOn_Ioc
- have acM:=setIntegral_sdiff F5 O6 qZ
- exact (eq_sub_iff_add_eq.mp acM).symm
+ have acN:=setIntegral_sdiff F5 O6 qZ
+ exact (eq_sub_iff_add_eq.mp acN).symm
 end Erdos689
 end
 section
@@ -4491,7 +4492,7 @@ lemma jq:
   Tendsto c8 atTop atTop:=by
  unfold c8
  exact tendsto_nat_floor_atTop.comp
-  (Ut.comp YA)
+  (Uv.comp YA)
 lemma g9:
   Tendsto aE atTop atTop:=by
  apply tendsto_atTop.2
@@ -4501,7 +4502,7 @@ lemma g9:
  have n9:b≤ c8 n:=le_trans (le_max_left _ _) hn
  have m_:1≤ c8 n:=le_trans (le_max_right _ _) hn
  unfold aE
- exact n9.trans (SZ (by norm_num) _)
+ exact n9.trans (Sa (by norm_num) _)
 lemma yW (n:ℕ):
   (aE n:ℝ)≤ZE (n:ℝ)^12:=by
  have JN:0≤ZE (n:ℝ):=Zz n
@@ -4516,7 +4517,7 @@ lemma BX
    (M :ℝ)*(aE n:ℝ)≤
     ZE (n:ℝ)^13:=by
  have ajW:=
-  Ut.comp
+  Uv.comp
    (YA (R:=ℝ))
  filter_upwards [(tendsto_atTop.1 ajW (M:ℝ))] with n hn
  calc
@@ -4534,7 +4535,7 @@ lemma OZ (n:ℕ):
  push_cast
  rw [show (c8 n:ℝ)^12=
   ((c8 n:ℝ)^6)^2 by ring]
- exact Uj (by positivity)
+ exact Uk (by positivity)
 lemma E9 :
   Tendsto
    (fun n:ℕ=>
@@ -4542,7 +4543,7 @@ lemma E9 :
      YL (aE n:ℝ))
    atTop (nhds 0):=by
  let K:ℝ:=600*4^(3:ℕ)*2^(2:ℕ)
- have ad2:
+ have ad3:
    Tendsto (fun n:ℕ=> (c8 n:ℝ)) atTop atTop:=
   (YA (R:=ℝ)).comp
     jq
@@ -4550,13 +4551,13 @@ lemma E9 :
    Tendsto
     (fun n:ℕ=>K*(c8 n:ℝ)⁻¹)
     atTop (nhds 0):=by
-  simpa using ad2.inv_tendsto_atTop.const_mul K
+  simpa using ad3.inv_tendsto_atTop.const_mul K
  apply Zq
   (Eventually.of_forall (fun n=>by positivity)) _ sw
  filter_upwards
   [(tendsto_atTop.1 jq 1)] with n hL
  let L:= c8 n
- have acN:0< (L:ℝ):=by exact_mod_cast hL
+ have acO:0< (L:ℝ):=by exact_mod_cast hL
  have Nq:ZE (n:ℝ)< (L:ℝ)+1:=
   W0 (ZE (n:ℝ))
  have JN:0≤ZE (n:ℝ):=Zz n
@@ -4601,12 +4602,12 @@ lemma mC
   ∀ᶠ n:ℕ in atTop,
    K*aE n^3≤lower n:=by
  obtain ⟨N₀,amw⟩:=
-  GoldbachChain.acF 36 ((K:ℝ)/κ) (by positivity)
+  GoldbachChain.acG 36 ((K:ℝ)/κ) (by positivity)
  filter_upwards [eventually_ge_atTop N₀,Bn] with n hn nO
  let L:= c8 n
  have Nq:(L:ℝ)≤ZE (n:ℝ):=
   Vg (Zz n)
- have aeV:(L:ℝ)^36≤ZE (n:ℝ)^36:=
+ have aeW:(L:ℝ)^36≤ZE (n:ℝ)^36:=
   pow_le_pow_left₀ (Yc _) Nq 36
  have alf:=amw n hn
  have Ku:
@@ -4615,7 +4616,7 @@ lemma mC
   field_simp at h
   nlinarith
  have oP:(K:ℝ)*(L:ℝ)^36≤(lower n:ℝ):=by
-  exact (mul_le_mul_of_nonneg_left aeV (Yc K)).trans
+  exact (mul_le_mul_of_nonneg_left aeW (Yc K)).trans
    (Ku.trans nO)
  have oZ:
    ((K*aE n^3:ℕ):ℝ)=
@@ -4636,9 +4637,9 @@ lemma r5
   [(tendsto_atTop.1 g9 1),
    mC
     lower κ tj Bn (2*(M+1)^2) (by positivity)]
-  with n hP acO
+  with n hP acP
  let P:=aE n
- have acP:0<P:=hP
+ have acQ:0<P:=hP
  have hM:M^2≤(M+1)^2:=
   W5 (Nat.le_succ M) 2
  have eO:2*(M*P)^2*P≤lower n:=by
@@ -4648,9 +4649,9 @@ lemma r5
     2*(M*P)^2*P=(2*M^2)*P^3:=by ring
     _ ≤(2*(M+1)^2)*P^3:=
      X4 (P^3) (W9 2 hM)
-  exact vk.trans acO
+  exact vk.trans acP
  have pC:2*(M*P)^2≤lower n/P:=
-  (Zt acP).mpr eO
+  (Zt acQ).mpr eO
  change 2*(M*P)^2<lower n/P+1
  omega
 lemma t7
@@ -4665,9 +4666,9 @@ lemma t7
   with n hP nO
  let P:=aE n
  let Q:=bZ lower n
- have acP:0<P:=hP
+ have acQ:0<P:=hP
  have jZ:lower n< (Q+1)*P:=by
-  have h:=(Wk acP).mp
+  have h:=(Wk acQ).mp
    (Nat.lt_succ_self (lower n/P))
   simpa[Q,bZ,P] using h
  have amx:(lower n:ℝ)<
@@ -4720,22 +4721,22 @@ lemma Pw
   (LO:(a:ℝ)/q≠(a':ℝ)/q'):
   1/((q:ℝ)*q')≤dist ((a:ℝ)/q) ((a':ℝ)/q'):=by
  have Om:(0:ℝ)<q:=by exact_mod_cast hq
- have agj:(0:ℝ)<q':=by exact_mod_cast Kk
- have anO:a*(q':ℤ)≠a'*(q:ℤ):=by
+ have agk:(0:ℝ)<q':=by exact_mod_cast Kk
+ have anN:a*(q':ℤ)≠a'*(q:ℤ):=by
   intro h
   apply LO
-  apply (Wj Om.ne' agj.ne').mpr
+  apply (Wj Om.ne' agk.ne').mpr
   exact_mod_cast h
  rw[Z8]
- have aaM:
+ have aaN:
    (a :ℝ)/q - (a':ℝ)/q'=
     ((a*q' - a'*q:ℤ):ℝ)/((q:ℝ)*q'):=by
   push_cast
   field_simp
- rw[aaM,abs_div,abs_of_pos (by positivity:0< (q:ℝ)*q')]
+ rw[aaN,abs_div,abs_of_pos (by positivity:0< (q:ℝ)*q')]
  apply div_le_div_of_nonneg_right _ (by positivity)
  have h1:(1:ℤ)≤ |a*q' - a'*q| :=
-  Int.one_le_abs (sub_ne_zero_of_ne anO)
+  Int.one_le_abs (sub_ne_zero_of_ne anN)
  exact_mod_cast
   (by exact_mod_cast h1:(1:ℝ)≤ |((a*q' - a'*q:ℤ):ℝ)|)
 lemma qL
@@ -4743,25 +4744,25 @@ lemma qL
   bY M q a j=
    ((a*(M:ℤ) - j*(q:ℤ):ℤ):ℝ)/(q*M:ℕ):=by
  unfold bY
- have acQ:(0:ℝ)<M:=by exact_mod_cast hM
+ have acR:(0:ℝ)<M:=by exact_mod_cast hM
  have Om:(0:ℝ)<q:=by exact_mod_cast hq
  push_cast
  field_simp
 lemma Gt
   (M P Q q q':ℕ) (a a' j j':ℤ)
   (hM:0<M) (hq:0<q) (Kk:0<q')
-  (hqP:q≤P) (anP:q'≤P)
+  (hqP:q≤P) (anO:q'≤P)
   (hPQ:2*(M*P)^2<Q+1)
   (LO:bY M q a j≠
    bY M q' a' j'):
   Disjoint (dL M Q q a j)
    (dL M Q q' a' j'):=by
  have hP:0<P:=hq.trans_le hqP
- have acQ:(0:ℝ)<M:=by exact_mod_cast hM
- have aot:(0:ℝ)<P:=by exact_mod_cast hP
+ have acR:(0:ℝ)<M:=by exact_mod_cast hM
+ have aos:(0:ℝ)<P:=by exact_mod_cast hP
  have Om:(0:ℝ)<q:=by exact_mod_cast hq
- have agj:(0:ℝ)<q':=by exact_mod_cast Kk
- have aeX:(0:ℝ)< (Q:ℝ)+1:=by positivity
+ have agk:(0:ℝ)<q':=by exact_mod_cast Kk
+ have aeY:(0:ℝ)< (Q:ℝ)+1:=by positivity
  let A:ℤ:=a*(M:ℤ) - j*(q:ℤ)
  let A':ℤ:=a'*(M:ℤ) - j'*(q':ℤ)
  have dK:=qL M q a j hM hq
@@ -4780,24 +4781,24 @@ lemma Gt
  calc
   1 / ((q:ℝ)*(Q+1))+1/((q':ℝ)*(Q+1))≤
     1/((Q:ℝ)+1)+1/((Q:ℝ)+1):=by
-   have aoJ:(1:ℝ)≤q:=by exact_mod_cast hq
-   have aou:(1:ℝ)≤q':=by exact_mod_cast Kk
+   have aoI:(1:ℝ)≤q:=by exact_mod_cast hq
+   have aot:(1:ℝ)≤q':=by exact_mod_cast Kk
    apply add_le_add
-   · apply YO aeX
+   · apply YO aeY
      nlinarith
-   · apply YO aeX
+   · apply YO aeY
      nlinarith
   _=2/((Q:ℝ)+1):=by ring
   _ < 1/((M:ℝ)*P)^2:=by
-   rw[div_lt_div_iff₀ aeX (by positivity)]
+   rw[div_lt_div_iff₀ aeY (by positivity)]
    have qU:(2*(M*P)^2:ℝ)< (Q:ℝ)+1:=by
     exact_mod_cast hPQ
    nlinarith
   _ ≤ 1 /(((q*M:ℕ):ℝ)*(q'*M:ℕ)):=by
    apply YO (by positivity)
    push_cast
-   have agP:(q:ℝ)≤P:=by exact_mod_cast hqP
-   have acC:(q':ℝ)≤P:=by exact_mod_cast anP
+   have agQ:(q:ℝ)≤P:=by exact_mod_cast hqP
+   have acD:(q':ℝ)≤P:=by exact_mod_cast anO
    calc
     ((q:ℝ)*M)*((q':ℝ)*M)≤
       ((P:ℝ)*M)*((P:ℝ)*M):=by gcongr
@@ -4813,9 +4814,9 @@ namespace Erdos689
 lemma yZ (hOMAStop2:_root_.Od)
   (lower upper N P Q bC residue:ℕ)
   (hP:2≤P)
-  (abR:P^3≤lower)
+  (abS:P^3≤lower)
   (R7:P≤Q)
-  (aaR:P*Q≤lower)
+  (aaS:P*Q≤lower)
   (jZ:lower≤upper)
   (jO:upper≤N)
   (f7:0<bC)
@@ -4856,11 +4857,11 @@ lemma yZ (hOMAStop2:_root_.Od)
  let l5:Set ℝ:=gR bC P Q
  let bound:ℝ:=
   600*(N:ℝ)*(ZE N+2)^3/YL P
- have agK:1≤P:=by omega
- have ad3:1≤upper :=by
-  have:1≤P^3:= one_le_pow₀ agK
+ have agL:1≤P:=by omega
+ have ad4:1≤upper :=by
+  have:1≤P^3:= one_le_pow₀ agL
   omega
- have amz:1≤N:=ad3.trans jO
+ have amz:1≤N:=ad4.trans jO
  have JN:0≤ZE N:=
   XP (by exact_mod_cast amz)
  have oP:0≤bound:=by
@@ -4881,12 +4882,12 @@ lemma yZ (hOMAStop2:_root_.Od)
  have F5:MeasurableSet l5:=
   vY bC P Q
  have qZ:l5⊆ZR (0:ℝ) 1:=Zu
- have adz :∀ α∈l5, ‖first α‖ ≤bound:=by
+ have adA :∀ α∈l5, ‖first α‖ ≤bound:=by
   intro α oE
   have alh:=(DY (hOMAStop2:=hOMAStop2))
-   lower upper P Q bC residue hP abR R7 aaR
+   lower upper P Q bC residue hP abS R7 aaS
    jZ f7 α oE
-  have aoK:=JJ upper N P ad3 jO
+  have aoJ:=JJ upper N P ad4 jO
   change ‖first α‖ ≤bound
   calc
    ‖first α‖ ≤
@@ -4899,13 +4900,13 @@ lemma yZ (hOMAStop2:_root_.Od)
    _=bound:=by dsimp[bound]; ring
  have OI:=qX
   first je jN ko kA LW l5 F5 qZ
-  bound oP adz
+  bound oP adA
  have O7:
    (∫ α in (0:ℝ)..1, ‖je α‖ ^2)≤
      (N:ℝ)*ZE N^2:=
   nL
    left N iQ jg C8
- have Sj:
+ have Sl:
    (∫ α in (0:ℝ)..1, ‖jN α‖ ^2)≤
      (N:ℝ)*ZE N^2:=
   nL
@@ -4923,7 +4924,7 @@ lemma yZ (hOMAStop2:_root_.Od)
     ((N:ℝ)*ZE N^2+
           (N:ℝ)*ZE N^2):=by
    apply mul_le_mul_of_nonneg_left
-    (add_le_add O7 Sj)
+    (add_le_add O7 Sl)
    positivity
   _ =600 *(N:ℝ)^2*(ZE N+2)^3*
     ZE N^2/YL P:=by
@@ -4964,22 +4965,22 @@ lemma y3 (hOMAStop2:_root_.Od)
  filter_upwards [eventually_ge_atTop 1,
   (tendsto_atTop.1 g9 2),
   mC
-    lower κ tj jZ 1 (by norm_num)] with n hn hP acO
+    lower κ tj jZ 1 (by norm_num)] with n hn hP acP
  let P:=aE n
  let Q:=bZ lower n
- have acP:0<P:=by omega
- have ahS:P^3≤lower n:=by simpa[P] using acO
+ have acQ:0<P:=by omega
+ have ahT:P^3≤lower n:=by simpa[P] using acP
  have R7:P≤Q:=by
-  apply (Zt acP).mpr
+  apply (Zt acQ).mpr
   have ajX:P*P≤P^3:=by
    nlinarith[Yb (P:ℤ)]
-  exact ajX.trans ahS
+  exact ajX.trans ahT
  have jV:P*Q≤lower n:=
   Dw lower n
  have F5:=
   (yZ (hOMAStop2:=hOMAStop2))
     (lower n) (upper n) n P Q bC residue
-    hP ahS R7 jV (Qt n) (jO n) f7
+    hP ahT R7 jV (Qt n) (jO n) f7
     (left n) (center n) (iQ n) (dK n)
     (a:ℤ) (-2*(d:ℤ))
     (by exact_mod_cast ha.ne') (by
@@ -5010,8 +5011,8 @@ lemma rF
   p ∈ ZJ (dO τ n)
     (c7 τ ell n)↔
    τ*(n:ℝ)< (p:ℝ)∧(p:ℝ)≤(τ+ell)*n:=by
- have agD:0≤τ*(n:ℝ):=by positivity
- have aeG:0≤(τ+ell)*(n:ℝ):=by positivity
+ have agE:0≤τ*(n:ℝ):=by positivity
+ have aeH:0≤(τ+ell)*(n:ℝ):=by positivity
  rw[Zv]
  constructor
  · intro h
@@ -5021,13 +5022,13 @@ lemma rF
    have jP:p≤ZU ((τ+ell)*(n:ℝ)):=by
     dsimp[c7]at h
     omega
-   exact ⟨(U8 agD).mp iQ,
-    (SO aeG).mp jP⟩
+   exact ⟨(U9 agE).mp iQ,
+    (SP aeH).mp jP⟩
  · rintro ⟨iQ,jP⟩
    have amA:ZU (τ*(n:ℝ))<p:=
-    (U8 agD).mpr iQ
+    (U9 agE).mpr iQ
    have alY:p≤ZU ((τ+ell)*(n:ℝ)):=
-    (SO aeG).mpr jP
+    (SP aeH).mpr jP
    dsimp[dO,c7]
    omega
 lemma JK
@@ -5066,7 +5067,7 @@ lemma Mb
  let RD:=dO τ n
  let O0:= c7 τ ell n
  have aj0:0≤τ*(n:ℝ):=by positivity
- have anQ:0≤(τ+ell)*(n:ℝ):=by positivity
+ have anP:0≤(τ+ell)*(n:ℝ):=by positivity
  have Qt:RD ≤O0:=by
   dsimp[RD,O0,dO,c7]
   have Nq:=W2
@@ -5119,7 +5120,7 @@ lemma y4
   [eventually_ge_atTop (20*a),
    Mb τ ell k_.le j3,
    (tendsto_atTop.1 oZ ((8*(d:ℝ))/ell))]
-  with n hn afM qC
+  with n hn afN qC
  let K:=l8 a n
  let RD:=dO τ n
  let O0:= c7 τ ell n
@@ -5130,52 +5131,52 @@ lemma y4
    (show τ*(n:ℝ)≤(τ+ell)*n by nlinarith)
   omega
  have lO:0<2*d:=by omega
- have agQ:(4*d:ℝ)≤((O0 - RD:ℕ):ℝ):=by
+ have agR:(4*d:ℝ)≤((O0 - RD:ℕ):ℝ):=by
   have Bn:(8*(d:ℝ))≤ell*n:=by
    have:=(Y4 j3).mp qC
    nlinarith
   dsimp[RD,O0]
   nlinarith
  have Rb:2*(2*d)≤O0 - RD:=by
-  have h:4*d≤O0 - RD:=by exact_mod_cast agQ
+  have h:4*d≤O0 - RD:=by exact_mod_cast agR
   omega
  have dK :∀ q∈ZJ (K+1) (2*K+1),
    ∀ p ∈ZJ RD O0,
     2 *d∣a*q+p→
      (a*q+p)/(2*d)∈ZJ 1 (n+1):=by
   intro q hq p hp RK
-  have aiR:=JK a n q ha hq
-  have aeY:=(rF
+  have aiS:=JK a n q ha hq
+  have aeZ:=(rF
    τ ell n p k_.le j3.le).mp hp
   have gT:0<a*q+p:=by
    have ali:(0:ℝ)<p:=lt_of_le_of_lt
-    (by positivity:(0:ℝ)≤τ*n) aeY.1
-   have aoL:0<p:=by exact_mod_cast ali
+    (by positivity:(0:ℝ)≤τ*n) aeZ.1
+   have aoK:0<p:=by exact_mod_cast ali
    omega
-  have aiS:((a*q+p:ℕ):ℝ)< (n:ℝ):=by
+  have aiT:((a*q+p:ℕ):ℝ)< (n:ℝ):=by
    push_cast
    have nO:(p:ℝ)< (n:ℝ)/10:=
-    aeY.2.trans_lt (by
+    aeZ.2.trans_lt (by
      nlinarith[show (0:ℝ)≤n by positivity])
-   have Om:=aiR.2
+   have Om:=aiS.2
    push_cast at Om
    nlinarith
   have vW:a*q+p≤n:=by
-   have aof:(a*q+p:ℕ)<n:=by exact_mod_cast aiS
+   have aoe:(a*q+p:ℕ)<n:=by exact_mod_cast aiT
    omega
   have alj:0< (a*q+p)/(2*d):=
    Xl (YS gT RK) lO
   have alZ:=XT (a*q+p) (2*d)
   rw[Zv]
   omega
- have acR:=JO
+ have acS:=JO
   a (2*d) (K+1) (2*K+1) RD O0 1 (n+1)
    lO Qt Rb dK
- have agR:(2*K+1) - (K+1)=K:=by omega
- rw[agR]at acR
+ have agS:(2*K+1) - (K+1)=K:=by omega
+ rw[agS]at acS
  have bR:(0:ℝ)<4*d:=by positivity
  have amC:ell*(n:ℝ)/2≤((O0 - RD:ℕ):ℝ):=
-  afM
+  afN
  calc
   ell * (n:ℝ)^2/(160*(a:ℝ)*d)=
     ((n:ℝ)/(20*a))*
@@ -5188,7 +5189,7 @@ lemma y4
     (ZJ (K+1) (2*K+1))
     (ZJ 1 (n+1))
     (ZJ RD O0) a (2*d)).card:ℝ):=by
-   convert acR using 1
+   convert acS using 1
    push_cast
    ring
 end Erdos689
@@ -5238,7 +5239,7 @@ lemma rP
      (c7 τ ell n)).filter fun p=>
        p % (∏ s∈S,s)=residue).filter Z7:=by
  classical
- have ad4:
+ have ad5:
    residue< (∏ s∈S,s)∧qV S b J residue:=by
   obtain ⟨O8,yP⟩:=ZB.mp jI
   exact ⟨ZI.mp O8,yP⟩
@@ -5246,15 +5247,15 @@ lemma rP
  unfold e7
  simp only[ZB]
  constructor
- · rintro ⟨lN,iE,_,acS⟩
-   exact ⟨⟨lN,acS⟩,iE⟩
- · rintro ⟨⟨lN,acS⟩,iE⟩
-   refine ⟨lN,iE,?_,acS⟩
+ · rintro ⟨lN,iE,_,acT⟩
+   exact ⟨⟨lN,acT⟩,iE⟩
+ · rintro ⟨⟨lN,acT⟩,iE⟩
+   refine ⟨lN,iE,?_,acT⟩
    have pD:p % (∏ s∈S,s)=residue % (∏ s∈S,s):=by
-    rw[acS,Zo ad4.1]
+    rw[acT,Zo ad5.1]
    exact (EY
     (S :=S) (b:=b) (J:=J) (r :=p) (r':=residue) pD).mpr
-      ad4.2
+      ad5.2
 lemma C9
   (S:Finset ℕ) (b:ℕ→ℕ)
   (n J residue:ℕ) (τ ell:ℝ)
@@ -5283,16 +5284,16 @@ lemma vI
  classical
  constructor
  · intro nU
-   obtain ⟨aco,_,jI⟩:=ZB.mp nU
-   obtain ⟨_,_,QX,Oe,vq,abq⟩:=
-    vZ aco
+   obtain ⟨acp,_,jI⟩:=ZB.mp nU
+   obtain ⟨_,_,QX,Oe,vq,abr⟩:=
+    vZ acp
    obtain ⟨_,hqn,_,htn,_,_⟩:=
-    r9 aco
+    r9 acp
    obtain ⟨_,Kt,yP⟩:=
-    ZB.mp (qg aco)
+    ZB.mp (qg acp)
    change L6 S b n τ ell
     (a*q,2*d*t,2*d*t - a*q) at Kt
-   obtain ⟨adG,BK,iQ,dK,
+   obtain ⟨adH,BK,iQ,dK,
     Rw,Qu,aj1,aj2,_,_⟩:=Kt
    unfold oc dN
    apply ZB.mpr
@@ -5305,12 +5306,12 @@ lemma vI
    · unfold e9
      exact ZB.mpr
       ⟨ZK.mpr ⟨vq.one_le,htn⟩,
-         vq,abq,dK,Qu⟩
+         vq,abr,dK,Qu⟩
    · unfold e7
      apply ZB.mpr
      refine ⟨(rF
       τ ell n (2*d*t - a*q) k_ j3).mpr
-         ⟨aj1,aj2⟩,adG,?_,?_⟩
+         ⟨aj1,aj2⟩,adH,?_,?_⟩
      · exact yP
      · exact jI
    · simpa[VJ] using BK.symm
@@ -5322,14 +5323,14 @@ lemma vI
    unfold f6 at iQ
    unfold e9 at dK
    unfold e7 at nO
-   obtain ⟨agS,QX,Oe,acK,Rw⟩:=
+   obtain ⟨agT,QX,Oe,acL,Rw⟩:=
     ZB.mp iQ
-   obtain ⟨agT,vq,abq,R9,
+   obtain ⟨agU,vq,abr,R9,
     Qu⟩:=ZB.mp dK
-   obtain ⟨agU,adG,yP,jI⟩:=
+   obtain ⟨agV,adH,yP,jI⟩:=
     ZB.mp nO
    have jG:=(rF
-    τ ell n (2*d*t - a*q) k_ j3).mp agU
+    τ ell n (2*d*t - a*q) k_ j3).mp agV
    unfold sI
    apply ZB.mpr
    refine ⟨?_,rfl,jI⟩
@@ -5337,11 +5338,11 @@ lemma vI
    apply ZB.mpr
    refine ⟨ZH.mpr
     ⟨ZH.mpr ⟨ha,hd⟩,
-     ZH.mpr ⟨agS,agT⟩⟩,
-    QX,Oe,vq,abq,?_,yP⟩
+     ZH.mpr ⟨agT,agU⟩⟩,
+    QX,Oe,vq,abr,?_,yP⟩
    change L6 S b n τ ell
     (a*q,2*d*t,2*d*t - a*q)
-   refine ⟨adG,?_,acK,R9,
+   refine ⟨adH,?_,acL,R9,
     Rw,Qu,jG.1,jG.2,?_,?_⟩
    · simpa[VJ] using BK.symm
    · exact ⟨a,q,(Zi.mp ha).1,QX,rfl⟩
@@ -5361,7 +5362,7 @@ lemma Dz
   (fun v _=> (v.2.1,v.2.2,(gP v).2.2))
  · intro v hv
    obtain ⟨_,lO,_⟩:=ZB.mp hv
-   have ko:v.1.1=a:= congrArg Sa lO
+   have ko:v.1.1=a:= congrArg Sb lO
    have kA:v.1.2=d:= congrArg Prod.snd lO
    subst a
    subst d
@@ -5370,13 +5371,13 @@ lemma Dz
     ha hd k_ j3).mp (by simpa using hv)
    simpa[gP,MU] using h
  · intro v hv w hw m9
-   have aee:=(ZB.mp hv).2.1
-   have aef:=(ZB.mp hw).2.1
+   have aef:=(ZB.mp hv).2.1
+   have aeg:=(ZB.mp hw).2.1
    have hq:v.2.1=w.2.1:=
     congrArg (fun x:ℕ×(ℕ×ℕ)=>x.1) m9
    have ht:v.2.2=w.2.2:=
     congrArg (fun x:ℕ×(ℕ×ℕ)=>x.2.1) m9
-   exact XQ (aee.trans aef.symm)
+   exact XQ (aef.trans aeg.symm)
     (XQ hq ht)
  · intro v hv
    have BK:a*v.1+v.2.2=(2*d)*v.2.1:=by
@@ -5432,7 +5433,7 @@ lemma BZ
       simp[LI]
     · intro hnot
       exact (hnot hd).elim
-   have aeZ :
+   have ae0 :
      (∑ a ∈ W.divisors,∑ d∈W.divisors,
          if v.1=(a,d)∧
           (gP v).2.2 % W=residue
@@ -5447,11 +5448,11 @@ lemma BZ
       intro d hd'
       have LI:v.1≠(a,d):=by
        intro LI
-       exact LO (congrArg Sa LI).symm
+       exact LO (congrArg Sb LI).symm
       simp[LI]
     · intro hnot
       exact (hnot ha).elim
-   exact (aeZ.trans LQ).symm
+   exact (ae0.trans LQ).symm
   _ = ∑ a ∈ W.divisors,∑ d∈W.divisors,
     ∑ v ∈F,
      if v.1=(a,d)∧
@@ -5514,9 +5515,9 @@ lemma Fd
  have lW:(-(2*d:ℕ):ℤ)= -2*(d:ℤ):=by
   push_cast
   ring
- have ae0:=EW
+ have ae1:=EW
   left center j8 c5 c5 c5 a (2*d)
- rw[lW]at ae0
+ rw[lW]at ae1
  have mD :
      (∫ α in (0:ℝ)..1,
        dQ S b n J residue a d τ ell α)=
@@ -5528,13 +5529,13 @@ lemma Fd
       dQ S b n J residue a d τ ell α)=
        ∑ v∈dN left center j8 a (2*d),
            c5 v.1*c5 v.2.1*c5 v.2.2
-  rw[← ae0]
+  rw[← ae1]
   apply intervalIntegral.integral_congr
   intro α oE
   dsimp[dQ,left,center,j8,c5]
   ring
  rw[mD]
- simp[s9,c5,Tz]
+ simp[s9,c5,T7]
 lemma AH
   (S:Finset ℕ) (b:ℕ→ℕ)
   (n J residue:ℕ) (τ ell:ℝ)
@@ -5689,14 +5690,14 @@ lemma lY
   · rfl
   · dsimp[c5]
     have iO:ZA k=0:=
-     Vq h
+     Vr h
     simp[iO]
  have alm:O9⊆Iw n:=by
   intro k hk
-  obtain ⟨amD,aiT⟩:=ZB.mp hk
+  obtain ⟨amD,aiU⟩:=ZB.mp hk
   obtain ⟨hkw,aj4⟩:=ZB.mp amD
   apply ZB.mpr
-  exact ⟨wJ hkw,aj4,aiT⟩
+  exact ⟨wJ hkw,aj4,aiU⟩
  have JN:0≤ZE (n:ℝ):=Zz n
  rw[Io,aj3]
  calc
@@ -5778,28 +5779,28 @@ lemma JQ
  have hZ: ‖Z - z‖ ≤E:=
   lY
    center n dK jz α
- have aog: ‖Y‖ ≤B:=
+ have aof: ‖Y‖ ≤B:=
   jX
    left n iQ jg α
- have aoh: ‖Z‖ ≤B:=
+ have aog: ‖Z‖ ≤B:=
   jX
    center n dK jz α
- have aoi: ‖x‖ ≤B:=
+ have aoh: ‖x‖ ≤B:=
   jX
    (j8.filter Z7) n
    (fun k hk=>NC (Yr k hk))
    GW α
- have aoj: ‖y‖ ≤B:=
+ have aoi: ‖y‖ ≤B:=
   jX
    (left.filter Z7) n
    (fun k hk=>iQ (Yr k hk))
    jg α
  change ‖X*Y*Z - x*y *z‖ ≤3*B^2*E
- have anR:
+ have anQ:
    X *Y*Z - x*y *z=
     (X - x)*Y*Z+x*(Y - y)*Z+x*y *(Z - z):=by
   ring
- rw[anR]
+ rw[anQ]
  calc
   ‖(X - x) * Y*Z+x*(Y - y)*Z+x*y *(Z - z)‖ ≤
     ‖(X - x)*Y*Z‖ + ‖x*(Y - y)*Z‖ +
@@ -5829,7 +5830,7 @@ lemma oH
  intro k hk
  split<;>rename_i h
  · rfl
- · have ahT:k=0:=by omega
+ · have ahU:k=0:=by omega
    subst k
    simp
 lemma t8
@@ -5839,12 +5840,12 @@ lemma t8
  ext k
  simp only[ZB]
  constructor
- · rintro ⟨⟨hk,adw⟩,iE⟩
+ · rintro ⟨⟨hk,adx⟩,iE⟩
    exact ⟨hk,iE⟩
  · rintro ⟨hk,iE⟩
    exact ⟨⟨hk,iE.pos⟩,iE⟩
 def nP
-  (bC dS d7 dV a d:ℕ)
+  (bC dS d8 dV a d:ℕ)
   (eD d9 g3 gC i6 g6:ℕ)
   (aP:ℤ) (β:ℝ):ℂ:=
  aO
@@ -5854,7 +5855,7 @@ def nP
    1 ((aP:ℝ)/bC+β)*
   aO
    (((ZJ g3 gC).filter
-     fun n=>n % bC=d7).filter Z7)
+     fun n=>n % bC=d8).filter Z7)
    (fun n=> ((ZA n:ℝ):ℂ))
    (a:ℤ) ((aP:ℝ)/bC+β)*
   aO
@@ -5863,18 +5864,18 @@ def nP
    (fun n=> ((ZA n:ℝ):ℂ))
    (-2*(d:ℤ)) ((aP:ℝ)/bC+β)
 lemma K3
-  (bC dS d7 dV a d n:ℕ)
+  (bC dS d8 dV a d n:ℕ)
   (eD d9 g3 gC i6 g6:ℕ)
   (rD:d9≤n)
   (s8:gC≤n)
   (rE:g6≤n)
   (aP:ℤ) (β:ℝ):
   ‖AG
-    bC dS d7 dV a d
+    bC dS d8 dV a d
     eD d9 g3 gC
     i6 g6 aP β -
    nP
-    bC dS d7 dV a d
+    bC dS d8 dV a d
     eD d9 g3 gC
     i6 g6 aP β‖ ≤
    3 *((n:ℝ)*ZE n)^2*
@@ -5882,15 +5883,15 @@ lemma K3
  let j8:=(ZJ eD d9).filter
   fun k=>k % bC=dS
  let left:=(ZJ g3 gC).filter
-  fun k=>k % bC=d7
+  fun k=>k % bC=d8
  let center :=(ZJ i6 g6).filter
   fun k=>k % bC=dV
  let α:ℝ:=(aP:ℝ)/bC+β
  have NC:
    (j8.filter fun k=> 0<k)⊆ZS 0 n:=by
   intro k hk
-  obtain ⟨aiU,Qv⟩:=ZB.mp hk
-  obtain ⟨Qw,ad5⟩:=ZB.mp aiU
+  obtain ⟨aiV,Qv⟩:=ZB.mp hk
+  obtain ⟨Qw,ad6⟩:=ZB.mp aiV
   exact Z9.mpr
    ⟨Qv,(Vh (Zv.mp Qw).2).trans
     rD⟩
@@ -5898,15 +5899,15 @@ lemma K3
    (left.filter fun k=> 0<k)⊆ZS 0 n:=by
   intro k hk
   obtain ⟨aln,Qv⟩:=ZB.mp hk
-  obtain ⟨Qw,ad5⟩:=ZB.mp aln
+  obtain ⟨Qw,ad6⟩:=ZB.mp aln
   exact Z9.mpr
    ⟨Qv,(Vh (Zv.mp Qw).2).trans
     s8⟩
  have dK:
    (center.filter fun k=> 0<k)⊆ZS 0 n:=by
   intro k hk
-  obtain ⟨aiV,Qv⟩:=ZB.mp hk
-  obtain ⟨Qw,ad5⟩:=ZB.mp aiV
+  obtain ⟨aiW,Qv⟩:=ZB.mp hk
+  obtain ⟨Qw,ad6⟩:=ZB.mp aiW
   exact Z9.mpr
    ⟨Qv,(Vh (Zv.mp Qw).2).trans
     rE⟩
@@ -5989,19 +5990,19 @@ lemma Fe
   exact mul_nonneg
    (mul_nonneg (by positivity) (by positivity))
    (Zz n)
- have adz:∀ α∈l5, ‖first α‖ ≤bound:=by
+ have adA:∀ α∈l5, ‖first α‖ ≤bound:=by
   intro α oE
   exact lY
    j8 n NC 1 α
  have OI:=qX
   first je jN ko kA LW l5 F5 qZ
-  bound oP adz
+  bound oP adA
  have O7:
    (∫ α in (0:ℝ)..1, ‖je α‖ ^2)≤
      (n:ℝ)*ZE n^2:=
   nL
    left n iQ jg C8
- have aeg:
+ have aeh:
    (∫ α in (0:ℝ)..1, ‖jN α‖ ^2)≤
      (n:ℝ)*ZE n^2:=
   nL
@@ -6050,7 +6051,7 @@ lemma Fe
     ((n:ℝ)*ZE n^2+
           (n:ℝ)*ZE n^2):=by
    exact mul_le_mul_of_nonneg_left
-    (add_le_add O7 aeg) (by positivity)
+    (add_le_add O7 aeh) (by positivity)
   _ ≤ dW n :=by
    dsimp[bound,dW]
    have JN:0≤ZE (n:ℝ):=Zz n
@@ -6145,7 +6146,7 @@ lemma tD (hOMAStop2:_root_.Od)
  have NC:∀ n,j8 n⊆ZS 0 n:=by
   intro n m hm
   obtain ⟨aj5,_⟩:=ZB.mp hm
-  obtain ⟨aok,aj6⟩:=Z9.mp aj5
+  obtain ⟨aoj,aj6⟩:=Z9.mp aj5
   exact Z9.mpr ⟨by omega,aj6.trans (jO n)⟩
  have aj7:(a:ℤ)≠0:=by exact_mod_cast ha.ne'
  have aj8:(-2*(d:ℤ))≠0:=by
@@ -6194,20 +6195,20 @@ lemma tD (hOMAStop2:_root_.Od)
    aO ((j8 n).filter Z7) c5 1 α*
     aO (left n) c5 (a:ℤ) α*
     aO (center n) c5 (-2*(d:ℤ)) α
-  have abr : ‖zD‖ ≤ ‖full‖ + ‖full - zD‖ :=by
+  have abt: ‖zD‖ ≤ ‖full‖ + ‖full - zD‖ :=by
    calc
     ‖zD‖ = ‖full - (full - zD)‖ :=by ring_nf
     _≤ ‖full‖ + ‖full - zD‖ :=norm_sub_le _ _
   change ‖zD‖ /(n:ℝ)^2≤
    ‖full‖ /(n:ℝ)^2+ ‖full - zD‖ /(n:ℝ)^2
   rw[← add_div]
-  exact div_le_div_of_nonneg_right abr (Yb _)
+  exact div_le_div_of_nonneg_right abt (Yb _)
 lemma Mc
   (S:Finset ℕ) (b:ℕ→ℕ) (n a:ℕ) (ha:0<a):
   f6 S b n a⊆ZC n:=by
  intro q hq
  obtain ⟨_,iE,_,oP,_⟩:=ZB.mp hq
- have agP:q≤a*q:=U9 q ha
+ have agQ:q≤a*q:=TA q ha
  have jV:0<a*q:=YW ha iE.pos
  exact ZI.mpr (by omega)
 lemma K4
@@ -6216,8 +6217,8 @@ lemma K4
  intro q hq
  obtain ⟨_,iE,_,oP,_⟩:=ZB.mp hq
  have lO:0<2*d:=YW (by norm_num) hd
- have agP:q≤(2*d)*q:=
-  U9 q lO
+ have agQ:q≤(2*d)*q:=
+  TA q lO
  have jV:0< (2*d)*q:=
   YW lO iE.pos
  exact ZI.mpr (by omega)
@@ -6377,7 +6378,7 @@ lemma zG (hOMAStop2:_root_.Od)
    apply ZP
    intro d hd
    exact Xk (I n a d)
-  have aaD:=ko.trans (kA.trans LW)
+  have aaE:=ko.trans (kA.trans LW)
   change
    |∑ a ∈W.divisors,∑ d∈W.divisors,(I n a d).re| /
      (n:ℝ)^2≤
@@ -6386,7 +6387,7 @@ lemma zG (hOMAStop2:_root_.Od)
   calc
    _ ≤ (∑ a∈W.divisors,∑ d∈W.divisors, ‖I n a d‖)/
      (n:ℝ)^2:=
-    div_le_div_of_nonneg_right aaD (Yb _)
+    div_le_div_of_nonneg_right aaE (Yb _)
    _ =_:=by
     simp_rw[Yt]
 def o4
@@ -6419,7 +6420,7 @@ def m4 : Prop :=
    0 < τ → 0 <ell→τ+ell<1/10→
      ∀ᶠ n : ℕ in Xn,
       ∀ residue∈fo S b J,
-           c * d6 S b residue *
+           c * d7 S b residue *
              ell*(n:ℝ)^2≤
             o4
              S b n J residue τ ell
@@ -6435,14 +6436,14 @@ lemma sK (hOMAStop2:_root_.Od)
        ∀ residue∈fo S b J,
         |nQ
          S b n J residue τ ell| /(n:ℝ)^2<
-         (c /2)*d6 S b residue *ell:=by
+         (c /2)*d7 S b residue *ell:=by
   apply (XL
    (fo S b J)).mpr
   intro residue jI
   apply (tendsto_order.1
    ((zG (hOMAStop2:=hOMAStop2))
        S b J residue τ ell jI k_ j3 jG)).2
-  have Ol:0<d6 S b residue:=
+  have Ol:0<d7 S b residue:=
    wN S b residue
        (fun s hs=> (aR s hs).2.1)
   positivity
@@ -6452,15 +6453,15 @@ lemma sK (hOMAStop2:_root_.Od)
  intro residue jI
  have Rg:0< (n:ℝ):=by exact_mod_cast hn
  have Kp:=aj_ residue jI
- have aol :
+ have aok :
    |nQ
        S b n J residue τ ell| <
-        ((c /2)*d6
+        ((c /2)*d7
           S b residue *ell)*(n:ℝ)^2:=
-  (div_lt_iff₀ (UK Rg)).mp Kp
+  (div_lt_iff₀ (UL Rg)).mp Kp
  rw [xQ
   S b n J residue τ ell k_.le j3.le]
- have aaU:=aj9 residue jI
+ have aaV:=aj9 residue jI
  have Rh:=
   neg_abs_le (nQ
    S b n J residue τ ell)
@@ -6485,24 +6486,24 @@ lemma IG
   (T:Finset ℕ) (qC:∀ p∈T,2<p):
   (1/2:ℝ)≤∏ p∈T,jT p:=by
  classical
- let abS:=T.image fun p=>p - 1
- have aiW:∀ j∈abS,2≤j:=by
+ let abT:=T.image fun p=>p - 1
+ have aiX:∀ j∈abT,2≤j:=by
   intro j hj
   obtain ⟨p,hp,rfl⟩:=Ze.mp hj
   have h:=qC p hp
   omega
- have O5:=EZ abS aiW
+ have O5:=EZ abT aiX
  have Qk:
-   Uq (fun p:ℕ=>p - 1) (↑T:Set ℕ):=by
+   Ur (fun p:ℕ=>p - 1) (↑T:Set ℕ):=by
   intro p hp q hq m9
   change p - 1=q - 1 at m9
   have hp':=qC p (YD.mp hp)
   have Kk:=qC q (YD.mp hq)
   omega
  have jV:
-   (∏ j∈abS,(1 - 1/(j:ℝ)^2))=
+   (∏ j∈abT,(1 - 1/(j:ℝ)^2))=
      ∏ p∈T,jT p:=by
-  dsimp[abS]
+  dsimp[abT]
   rw[VG Qk]
   apply YM rfl
   intro p hp
@@ -6557,7 +6558,7 @@ lemma wO
   ((ZC bC).filter
     (fun h=>ZQ h bC=1)).card=
       ZT bC:=by
- rw[UA]
+ rw[UB]
  congr 1
  ext h
  simp[ZD,WG]
@@ -6568,17 +6569,17 @@ lemma F8
   (qA:ZD h bC):
   dY bC a d h=
    (ZF bC:ℂ)^3:=by
- have ae1:ZD a bC:=by
+ have ae2:ZD a bC:=by
   apply sL.symm.coprime_dvd_left
   refine ⟨2*d,?_⟩
   ring
- have ae2:ZD (2*d) bC:=by
+ have ae3:ZD (2*d) bC:=by
   apply sL.symm.coprime_dvd_left
   refine ⟨a,?_⟩
   ring
- have hah:ZD (a*h) bC:=ae1.mul_left qA
+ have hah:ZD (a*h) bC:=ae2.mul_left qA
  have hdh:ZD (2*d*h) bC:=
-  ae2.mul_left qA
+  ae3.mul_left qA
  unfold dY
  rw [kB
    bC (h:ℤ) f7
@@ -6684,7 +6685,7 @@ lemma K6
    ZF bC:=by
  rcases WM bC with rfl | f7
  · simp[GoldbachChain.MajorArcMainTerm.KX]
- · have adx:
+ · have ady:
      i7 bC (1:ℤ)=
       GoldbachChain.MajorArcMainTerm.O3 bC 1:=by
     unfold i7
@@ -6692,16 +6693,16 @@ lemma K6
     simp
    have Ao:=kB
     bC 1 f7 (by simp)
-   rw [adx,
+   rw [ady,
     GoldbachChain.MajorArcMainTerm.Ov
      bC 1 f7]at Ao
    exact_mod_cast Ao
 lemma IL
   (bC:ℕ):
   kW bC=
-   GoldbachChain.MajorArcMainTerm.aeP 1 bC:=by
+   GoldbachChain.MajorArcMainTerm.aeQ 1 bC:=by
  rw [j4,
-  GoldbachChain.MajorArcMainTerm.abn,
+  GoldbachChain.MajorArcMainTerm.abo,
   K6 bC]
  obtain iO | m_ | Md:=
   WU bC
@@ -6715,7 +6716,7 @@ lemma Da:
   Summable (fun bC:ℕ=>
    ‖kW bC‖):=by
  simpa only[IL] using
-  GoldbachChain.MajorArcMainTerm.acH 1 (by norm_num)
+  GoldbachChain.MajorArcMainTerm.acI 1 (by norm_num)
 def aW
   (b8:ℕ):ArithmeticFunction ℝ:=
  ⟨fun bC=>if ZD bC b8 then
@@ -6734,7 +6735,7 @@ lemma qG
     j4]
  · intro left right cI
    simp only[jv,
-    UZ]
+    Ud]
    by_cases iQ:ZD left b8<;>
     by_cases jP:ZD right b8
    · rw [if_pos ⟨iQ,jP⟩,if_pos iQ,if_pos jP]
@@ -6750,7 +6751,7 @@ lemma jR
   (b8:ℕ):
   Summable (fun bC:ℕ=>
    ‖aW b8 bC‖):=by
- apply V0
+ apply V5
   (fun bC=>norm_nonneg
     (aW b8 bC))
   _ Da
@@ -6802,59 +6803,59 @@ lemma D3
  · ring
 lemma w5
   (b8:ℕ) (Qy:2∣b8)
-  (Sl:Finset Xy):
+  (Sm:Finset Xy):
   (1 / 2 :ℝ)≤
-   ∏ p ∈Sl,
+   ∏ p ∈Sm,
     (1 +aW b8
       (p:ℕ)):=by
  classical
- let acT:Finset Xy:=
-  Sl.filter fun p=>ZD (p:ℕ) b8
- let abd:Finset ℕ:=
-  acT.image fun p:Xy=> (p:ℕ)
+ let acU:Finset Xy:=
+  Sm.filter fun p=>ZD (p:ℕ) b8
+ let abe:Finset ℕ:=
+  acU.image fun p:Xy=> (p:ℕ)
  have PI :
-   (∏ p ∈Sl,
+   (∏ p ∈Sm,
      (1 +aW b8
        (p:ℕ)))=
-     ∏ p∈acT,jT (p:ℕ):=by
+     ∏ p∈acU,jT (p:ℕ):=by
   calc
-   (∏ p ∈ Sl,
+   (∏ p ∈ Sm,
      (1 + aW b8
        (p:ℕ)))=
-       ∏ p∈Sl,if ZD (p:ℕ) b8 then
+       ∏ p∈Sm,if ZD (p:ℕ) b8 then
         jT (p:ℕ) else 1:=by
        apply YM rfl
        intro p hp
        exact D3
         b8 (p:ℕ) p.2
-   _ = ∏ p ∈acT,
+   _ = ∏ p ∈acU,
      jT (p:ℕ):=by
-     exact (TJ
+     exact (TK
       (fun p:Xy=>ZD (p:ℕ) b8)
       (fun p:Xy=>jT
        (p:ℕ))).symm
  have Db:
-   (∏ p∈acT,jT (p:ℕ))=
-     ∏ p∈abd,jT p:=by
-  dsimp[abd]
+   (∏ p∈acU,jT (p:ℕ))=
+     ∏ p∈abe,jT p:=by
+  dsimp[abe]
   rw[VG]
   intro p hp q hq nW
-  exact Sb nW
+  exact Sd nW
  rw[PI,Db]
  apply IG
  intro p hp
  obtain ⟨q,hq,nW⟩:=Ze.mp hp
  have QX:=q.2
- have ahU:ZD (q:ℕ) b8:=
+ have ahV:ZD (q:ℕ) b8:=
   (ZB.mp hq).2
- have aoM:(q:ℕ)≠2:=by
+ have aoL:(q:ℕ)≠2:=by
   intro oI
   have akb:ZD 2 b8:=by
-   simpa[oI] using ahU
+   simpa[oI] using ahV
   have m_:b8.gcd 2=1:=akb.symm
-  have aom:b8.gcd 2=2:=SP Qy
+  have aol:b8.gcd 2=2:=SU Qy
   omega
- have aoN:=QX.two_le
+ have aoM:=QX.two_le
  omega
 lemma D4
   (b8:ℕ) (Qy:2∣b8):
@@ -6884,9 +6885,9 @@ lemma D4
     b8 (p:ℕ) p.2
   rwa[Ol]at alo
  exact ge_of_tendsto jV
-  (Filter.Eventually.of_forall fun Sl=>
+  (Filter.Eventually.of_forall fun Sm=>
     w5
-     b8 Qy Sl)
+     b8 Qy Sm)
 lemma lT
   (b8:ℕ):
   Tendsto
@@ -6910,7 +6911,7 @@ lemma lT
   atTop
   (nhds (∑' bC:ℕ,
     aW b8 bC)) at O8
- have agV :
+ have agW :
    (fun bD:ℕ=>
      ∑ bC∈ZC (bD +1),
       aW b8 bC)=
@@ -6925,7 +6926,7 @@ lemma lT
    omega
   rw[akc,VF (by simp)]
   simp
- rw[agV]at O8
+ rw[agW]at O8
  exact O8
 lemma vN
   (b8:ℕ) (Qy:2∣b8):
@@ -6966,14 +6967,14 @@ namespace Sieve
 lemma qH (s:Finset ℕ) (h:∀ p∈s,p.Prime):
   Squarefree (∏ p∈s,p):=by
  refine Iff.mpr VK ?_
- intro p hp; by_contra agW
+ intro p hp; by_contra agX
  by_cases hps:p∈s
  · rw [←Finset.mul_prod_erase (a:=p) (h:=hps),mul_dvd_mul_iff_left (Z7.ne_zero hp)]
-    at agW
-   obtain ⟨q,hq⟩:=hp.prime.exists_mem_finset_dvd agW
-   rw[Tw]at hq
+    at agX
+   obtain ⟨q,hq⟩:=hp.prime.exists_mem_finset_dvd agX
+   rw[Tx]at hq
    exact hq.1.1<| symm<| (Z5 hp (h q hq.1.2)).mp hq.2
- · have:p∣∏ p∈s,p:=Trans.trans (dvd_mul_right p p) agW
+ · have:p∣∏ p∈s,p:=Trans.trans (dvd_mul_right p p) agX
    obtain ⟨q,hq⟩:=hp.prime.exists_mem_finset_dvd this
    have m9:p=q:=by
     rw[←Z5 hp (h q hq.1)]
@@ -6992,7 +6993,7 @@ lemma wP {s:ℝ}
   (m_:s≠1):
   s *(s - 3)/(s - 1)^2+1/(s - 1)=
    1 - 2/(s - 1)^2:=by
- have aaN:s - 1≠0:=sub_ne_zero.mpr m_
+ have aaO:s - 1≠0:=sub_ne_zero.mpr m_
  field_simp
  ring
 lemma og
@@ -7006,7 +7007,7 @@ def v9
   (T:∀ i,Finset (ZMod (a i))):
   Finset (ZMod (∏ i,a i)):=by
  classical
- exact (TU T).image (Y3 a cI).symm
+ exact (TV T).image (Y3 a cI).symm
 lemma OJ
   {ι:Type*} [Fintype ι] (a:ι→ℕ)
   (cI:Pairwise fun i j=> (a i).Coprime (a j))
@@ -7014,17 +7015,17 @@ lemma OJ
   y ∈v9 a cI T↔
     ∀ i,(Y3 a cI y i)∈T i:=by
  classical
- change y∈(TU T).image
+ change y∈(TV T).image
   (Y3 a cI).symm↔_
  rw[Ze]
  constructor
  · rintro ⟨f,hf,rfl⟩
    intro i
    rw[(Y3 a cI).apply_symm_apply]
-   exact Ud.mp hf i
+   exact Ue.mp hf i
  · intro hy
    refine ⟨Y3 a cI y,
-    Ud.mpr hy,?_⟩
+    Ue.mpr hy,?_⟩
    exact (Y3 a cI).symm_apply_apply y
 lemma PL
   {ι:Type*} [Fintype ι] (a:ι→ℕ)
@@ -7046,30 +7047,30 @@ lemma K7
  have hq:(q:ℕ).Prime:=iE q q.property
  apply hp.coprime_iff_not_dvd.mpr
  intro pC
- exact LO (Sb ((Z5 hp hq).mp pC))
+ exact LO (Sd ((Z5 hp hq).mp pC))
 lemma D6
   (S:Finset ℕ) (iE:∀ p∈S,p.Prime):
   (∏ p∈S,p).divisors=
     S.powerset.image fun T=> ∏ p∈T,p:=by
  classical
- have agX:Squarefree (∏ p∈S,p):=
+ have agY:Squarefree (∏ p∈S,p):=
   Sieve.qH S iE
- have alq:(∏ p∈S,p)≠0:=agX.ne_zero
+ have alq:(∏ p∈S,p)≠0:=agY.ne_zero
  ext d
  rw[Zi,Ze]
  constructor
  · rintro ⟨hd,_⟩
-   have anS:Squarefree d:=XG hd agX
+   have anR:Squarefree d:=XG hd agY
    refine ⟨d.primeFactors,XD.mpr ?_,?_⟩
    · rw[← YF iE]
      exact Xx hd alq
-   · exact VL anS
+   · exact VL anR
  · rintro ⟨T,hT,rfl⟩
    exact ⟨Finset.prod_dvd_prod_of_subset T S id
     (XD.mp hT),alq⟩
 lemma Fh
   (S:Finset ℕ) (iE:∀ p∈S,p.Prime):
-  Uq (fun T:Finset ℕ=> ∏ p∈T,p)
+  Ur (fun T:Finset ℕ=> ∏ p∈T,p)
    (↑S.powerset:Set (Finset ℕ)):=by
  intro T hT U hU m9
  have amE:T⊆S:=XD.mp (YD.mp hT)
@@ -7087,7 +7088,7 @@ lemma BW
     ∑ T∈S.powerset,f (∏ p∈T,p):=by
  classical
  rw [D6 S iE,
-  Tx]
+  Ty]
  intro T hT U hU m9
  exact Fh S iE
   (YD.mpr hT) (YD.mpr hU) m9
@@ -7115,11 +7116,11 @@ lemma o5
      t % p=(t % (∏ s∈S,s)) % p:=
       (YI t pC).symm
      _=r % p:=by rw[jI]
-   have aaV:(c*t) % p=(c*r) % p:=by
+   have aaW:(c*t) % p=(c*r) % p:=by
     simp[Yj,pD]
    change b p % p=(c*t) % p at R8
    change b p % p=(c*r) % p
-   exact R8.trans aaV
+   exact R8.trans aaW
  · rintro ⟨hp,R8⟩
    refine ⟨hp,?_⟩
    have pC:p∣∏ s∈S,s:=
@@ -7129,11 +7130,11 @@ lemma o5
      t % p=(t % (∏ s∈S,s)) % p:=
       (YI t pC).symm
      _=r % p:=by rw[jI]
-   have aaV:(c*t) % p=(c*r) % p:=by
+   have aaW:(c*t) % p=(c*r) % p:=by
     simp[Yj,pD]
    change b p % p=(c*r) % p at R8
    change b p % p=(c*t) % p
-   exact R8.trans aaV.symm
+   exact R8.trans aaW.symm
 end Erdos689
 end
 section
@@ -7190,7 +7191,7 @@ lemma tJ
  classical
  ext x
  simp only[kR,ZB,
-  YY,true_and,Tw]
+  YY,true_and,Tx]
  have ko:(2:K)*x≠b↔x≠b/2:=
   not_congr (og x b oI)
  have kA:(2:K)*(x+z)≠b↔x≠b/2 - z:=by
@@ -7204,7 +7205,7 @@ lemma tJ
     have Pa:=
      (og (x+z) b oI).mp m9
     linear_combination Pa
- have Sm:x+z≠0↔x≠ -z:=by
+ have Sz:x+z≠0↔x≠ -z:=by
   constructor
   · intro h m9
     apply h
@@ -7213,36 +7214,36 @@ lemma tJ
   · intro h m9
     apply h
     linear_combination m9
- rw[ko,kA,Sm]
+ rw[ko,kA,Sz]
  tauto
 lemma Pd
   {K:Type*} [Field K] (x:K)
   (oI:(2:K)≠0) (hx:x≠0):
   -x≠x:=by
  intro m9
- have anT:x+x =0:=by
+ have anS:x+x =0:=by
   linear_combination -m9
  have iO:(2:K)*x =0:=by
-  simpa[two_mul] using anT
+  simpa[two_mul] using anS
  exact (mul_ne_zero oI hx) iO
 lemma K8
   {K:Type*} [Field K] [Fintype K]
   (b:K) (oI:(2:K)≠0) (hb:b≠0):
   (kR K (b/2) b).card=
-    UH K - 3:=by
+    UJ K - 3:=by
  classical
- have hc:b/(2:K)≠0:=Tu hb oI
- have aeM: -(b/(2:K))≠b/2:=
+ have hc:b/(2:K)≠0:=Tv hb oI
+ have aeN: -(b/(2:K))≠b/2:=
   Pd (b/2) oI hc
  rw[tJ (b/2) b oI]
  rw[sub_self,Finset.erase_eq_of_notMem (by simp)]
- have acU:b/(2:K)∈
+ have acV:b/(2:K)∈
    (YJ.erase 0).erase (-(b/2)):=by
-  simp[hc,Ne.symm aeM]
- have adH: -(b/(2:K))∈YJ.erase 0:=by
+  simp[hc,Ne.symm aeN]
+ have adI: -(b/(2:K))∈YJ.erase 0:=by
   simp[hc]
- rw [Z4 acU,
-  Z4 adH,
+ rw [Z4 acV,
+  Z4 adI,
   Z4 (YY (0:K)),
   VZ]
  omega
@@ -7250,31 +7251,31 @@ lemma IQ
   {K:Type*} [Field K] [Fintype K]
   (b:K) (oI:(2:K)≠0) (hb:b≠0):
   (kR K (-(b/2)) b).card=
-    UH K - 3:=by
+    UJ K - 3:=by
  classical
- have hc:b/(2:K)≠0:=Tu hb oI
- have aaF:b/2 - -(b/2)≠0:=by
+ have hc:b/(2:K)≠0:=Tv hb oI
+ have aaG:b/2 - -(b/2)≠0:=by
   intro h
-  have aaV:(2:K)*(b/2)=0:=by
+  have aaW:(2:K)*(b/2)=0:=by
    linear_combination h
-  exact (mul_ne_zero oI hc) aaV
- have anU:b/2 - -(b/2)≠b/2:=by
+  exact (mul_ne_zero oI hc) aaW
+ have anT:b/2 - -(b/2)≠b/2:=by
   intro h
   apply hc
   linear_combination h
  rw[tJ (-(b/2)) b oI]
  simp only[neg_neg,sub_neg_eq_add,Finset.erase_idem]
- have aiX:b/2+b/2≠(0:K):=by
-  simpa[sub_neg_eq_add] using aaF
+ have aiY:b/2+b/2≠(0:K):=by
+  simpa[sub_neg_eq_add] using aaG
  have amG:b/2+b/2≠b/2:=by
-  simpa[sub_neg_eq_add] using anU
- have agY:b/2+b/2∈
+  simpa[sub_neg_eq_add] using anT
+ have agZ:b/2+b/2∈
    (YJ.erase 0).erase (b/2):=by
-  simp[aiX,amG]
- have acU:b/(2:K)∈YJ.erase 0:=by
+  simp[aiY,amG]
+ have acV:b/(2:K)∈YJ.erase 0:=by
   simp[hc]
- rw [Z4 agY,
-  Z4 acU,
+ rw [Z4 agZ,
+  Z4 acV,
   Z4 (YY (0:K)),
   VZ]
  omega
@@ -7284,19 +7285,19 @@ lemma K9
   (hz:z≠0) (RM:z≠b/2)
   (Md:z≠ -(b/2)):
   (kR K z b).card=
-    UH K - 4:=by
+    UJ K - 4:=by
  classical
- have hc:b/(2:K)≠0:=Tu hb oI
- have aiY: -z≠0:=neg_ne_zero.mpr hz
+ have hc:b/(2:K)≠0:=Tv hb oI
+ have aiZ: -z≠0:=neg_ne_zero.mpr hz
  have amH:b/(2:K)≠ -z:=by
   intro m9
   apply Md
   linear_combination m9
- have agZ:b/2 - z≠(0:K):=by
+ have ag0:b/2 - z≠(0:K):=by
   intro m9
   apply RM
   exact (sub_eq_zero.mp m9).symm
- have ahV:b/2 - z≠ -z:=by
+ have ahW:b/2 - z≠ -z:=by
   intro m9
   apply hc
   linear_combination m9
@@ -7305,37 +7306,37 @@ lemma K9
   apply hz
   exact sub_eq_self.mp m9
  rw[tJ z b oI]
- have ahW:b/2 - z∈
+ have ahX:b/2 - z∈
    ((YJ.erase 0).erase (-z)).erase (b/2):=by
-  simp[agZ,ahV,akf]
- have acU:b/(2:K)∈
+  simp[ag0,ahW,akf]
+ have acV:b/(2:K)∈
    (YJ.erase 0).erase (-z):=by
   simp[hc,amH]
- have adH: -z∈YJ.erase (0:K):=by
-  simp[aiY]
- rw [Z4 ahW,
-  Z4 acU,
-  Z4 adH,
+ have adI: -z∈YJ.erase (0:K):=by
+  simp[aiZ]
+ rw [Z4 ahX,
+  Z4 acV,
+  Z4 adI,
   Z4 (YY (0:K)),
   VZ]
  omega
 lemma NX
-  (p:ℕ) [Fact p.Prime] (hp:p.Prime) (aaW:p≠2)
+  (p:ℕ) [Fact p.Prime] (hp:p.Prime) (aaX:p≠2)
   (z b:ZMod p) (hz:z≠0) (hb:b≠0):
   (kR (ZMod p) z b).card=
     if z=b/2∨z= -(b/2) then p - 3 else p - 4:=by
  have oI:(2:ZMod p)≠0:=by
   intro iO
   have pC:=(Zd 2 p).mp iO
-  exact aaW ((Z5 hp YG).mp pC)
- split_ifs with Sz
- · rcases Sz with RM | Md
+  exact aaX ((Z5 hp YG).mp pC)
+ split_ifs with S5
+ · rcases S5 with RM | Md
    · subst z
      simpa using K8 b oI hb
    · subst z
      simpa using IQ b oI hb
- · have RM:z≠b/2:= fun h=>Sz (Or.inl h)
-   have Md:z≠ -(b/2):= fun h=>Sz (Or.inr h)
+ · have RM:z≠b/2:= fun h=>S5 (Or.inl h)
+   have Md:z≠ -(b/2):= fun h=>S5 (Or.inr h)
    simpa using K9
     z b oI hb hz RM Md
 def mK
@@ -7346,7 +7347,7 @@ def mK
    (z:ZMod p) (b:ZMod p)
  else ∅
 lemma M5
-  (p z b:ℕ) (hp:p.Prime) (aaW:p≠2)
+  (p z b:ℕ) (hp:p.Prime) (aaX:p≠2)
   (hz:(z:ZMod p)≠0) (hb:(b:ZMod p)≠0):
   (mK p z b).card=
     if (2:ZMod p)*(z:ZMod p)=(b:ZMod p)∨
@@ -7357,11 +7358,11 @@ lemma M5
  have oI:(2:ZMod p)≠0:=by
   intro iO
   have pC:=(Zd 2 p).mp iO
-  exact aaW ((Z5 hp YG).mp pC)
+  exact aaX ((Z5 hp YG).mp pC)
  unfold mK
  simp only[hp, ↓reduceDIte]
  rw [NX
-  p hp aaW (z:ZMod p) (b:ZMod p) hz hb]
+  p hp aaX (z:ZMod p) (b:ZMod p) hz hb]
  congr 1
  rw [og (z:ZMod p) (b:ZMod p) oI,
   og (-(z:ZMod p)) (b:ZMod p) oI,
@@ -7383,7 +7384,7 @@ lemma JR
   s * (s - 4)/(s - 1)^2+
     1 /(s - 1)+1/(s - 1)=
      1 - 3/(s - 1)^2:=by
- have aaN:s - 1≠0:=sub_ne_zero.mpr m_
+ have aaO:s - 1≠0:=sub_ne_zero.mpr m_
  field_simp
  ring
 lemma OL
@@ -7396,7 +7397,7 @@ lemma OL
      (decide ((2:ZMod p)*(z:ZMod p)=(b:ZMod p)∨
        (2:ZMod p)*(-(z:ZMod p))=(b:ZMod p))):=by
  let _:Fact p.Prime:=⟨hp⟩
- have aaW:p≠2:=by omega
+ have aaX:p≠2:=by omega
  have hp3:3≤p:=by omega
  have hp4:4≤p:=by omega
  have m_:(p:ℝ)≠1:=by
@@ -7404,13 +7405,13 @@ lemma OL
  have oI:(2:ZMod p)≠0:=by
   intro iO
   have pC:=(Zd 2 p).mp iO
-  exact aaW ((Z5 hp YG).mp pC)
- have Kw:(b:ZMod p)/2≠0:=Tu hb oI
- have abt: -((b:ZMod p)/2)≠(b:ZMod p)/2:=
+  exact aaX ((Z5 hp YG).mp pC)
+ have Kw:(b:ZMod p)/2≠0:=Tv hb oI
+ have abu: -((b:ZMod p)/2)≠(b:ZMod p)/2:=
   Pd ((b:ZMod p)/2) oI Kw
  unfold j_ kO
   kF
- rw[M5 p z b hp aaW hz hb]
+ rw[M5 p z b hp aaX hz hb]
  by_cases RM:(2:ZMod p)*(z:ZMod p)=(b:ZMod p)
  · have Md:(2:ZMod p)*(-(z:ZMod p))≠(b:ZMod p):=by
     intro m9
@@ -7418,7 +7419,7 @@ lemma OL
      (og (z:ZMod p) (b:ZMod p) oI).mp RM
     have akg:=
      (og (-(z:ZMod p)) (b:ZMod p) oI).mp m9
-    exact abt
+    exact abu
      (akg.symm.trans (congrArg Neg.neg alr)).symm
    simp only[RM,Md,true_or, ↓reduceIte,decide_true,
     jD,add_zero]
@@ -7462,24 +7463,24 @@ lemma K_
       S.powerset.filter (fun D =>Disjoint A D)=
           (S \ A).powerset:=by
      ext D
-     simp[TA,disjoint_comm]
+     simp[TB,disjoint_comm]
     rw[← Zp,PX,Zk]
     apply ZG rfl
     intro D hD
-    have acM:S \ (A∪D)=(S \ A) \ D:=by
+    have acN:S \ (A∪D)=(S \ A) \ D:=by
      ext p
      simp only[Vc,WV]
      tauto
-    rw[acM]
+    rw[acN]
     ring
   _ = ∑ A ∈S.powerset,
      (∏ p∈A,left p)*
        ∏ p∈S \ A,(right p+principal p):=by
     apply ZG rfl
     intro A _
-    rw[← T9 right principal (S \ A)]
+    rw[← SD right principal (S \ A)]
   _ =∏ p∈S,(left p+(right p+principal p)):=
-    (T9 left (fun p=>right p+principal p) S).symm
+    (SD left (fun p=>right p+principal p) S).symm
   _ =∏ p∈S,(left p+right p+principal p):=by
     apply YM rfl
     intro p _
@@ -7515,26 +7516,26 @@ lemma IT
     rw[BW S iE]
     apply ZG rfl
     intro D hD
-    have ag0:A⊆S:=XD.mp hA
-    have ag1:D⊆S:=XD.mp hD
-    have adI:∀ p∈A,p.Prime:=
-     fun p hp=>iE p (ag0 hp)
-    have adJ:∀ p∈D,p.Prime:=
+    have ag1:A⊆S:=XD.mp hA
+    have ag2:D⊆S:=XD.mp hD
+    have adJ:∀ p∈A,p.Prime:=
      fun p hp=>iE p (ag1 hp)
+    have adK:∀ p∈D,p.Prime:=
+     fun p hp=>iE p (ag2 hp)
     have amI:0< ∏ p∈A,p:=
-     ZL fun p hp=> (adI p hp).pos
-    have amJ:0< ∏ p∈D,p:=
      ZL fun p hp=> (adJ p hp).pos
+    have amJ:0< ∏ p∈D,p:=
+     ZL fun p hp=> (adK p hp).pos
     have cI:
       ZD (∏ p∈A,p) (∏ p∈D,p)↔
           Disjoint A D:=by
      rw [← Nat.disjoint_primeFactors
       (Yf amI) (Yf amJ),
-      YF adI,
-      YF adJ]
+      YF adJ,
+      YF adK]
     simp only[cI,
-     YF adI,
-     YF adJ]
+     YF adJ,
+     YF adK]
   _ =_:=K_
     S left right principal
 def b9
@@ -7653,13 +7654,13 @@ lemma M6
    simpa only[Xt,WI] using
     congrArg (fun n:ℕ=> (n:ZMod p)) Pa
   constructor
-  · intro ae3 iO
+  · intro ae4 iO
     rw[oZ]at iO
-    exact ae3 ((mul_eq_zero.mp iO).resolve_left hdZ)
-  · intro iO ae3
+    exact ae4 ((mul_eq_zero.mp iO).resolve_left hdZ)
+  · intro iO ae4
     apply iO
-    rw[oZ,ae3,mul_zero]
- have ag2:
+    rw[oZ,ae4,mul_zero]
+ have ag3:
    (¬ b ≡ 2*x [MOD p])↔
      (2:ZMod p)*(x:ZMod p)≠(b:ZMod p):=by
   constructor
@@ -7674,7 +7675,7 @@ lemma M6
      (Z3 b (2*x) p).mpr pD
     push_cast at m9
     exact m9.symm
- have ag3 :
+ have ag4 :
    (¬ b ≡ 2*(x+z) [MOD p])↔
      (2 :ZMod p)*((x:ZMod p)+(z:ZMod p))≠
       (b:ZMod p):=by
@@ -7699,7 +7700,7 @@ lemma M6
       (z:ZMod p) (b:ZMod p)
  simp only[kR,ZB,
   YY,true_and]
- rw[hq,hr,ag2,ag3]
+ rw[hq,hr,ag3,ag4]
 lemma E0
   (p a d q₀ r₀ z b k:ℕ)
   (ha:p∣a)
@@ -7822,25 +7823,25 @@ lemma Me
   ((ZC m).filter fun r :ℕ=>GR (r :ZMod m)).card=
     (YJ.filter GR).card:=by
  classical
- apply Vm
+ apply Vq
   (s:=(ZC m).filter fun r :ℕ=>GR (r :ZMod m))
   (t:=YJ.filter GR)
   (fun r _=> (r :ZMod m))
  · intro r hr
-   obtain ⟨_,aaX⟩:=ZB.mp hr
-   exact ZB.mpr ⟨YY _,aaX⟩
+   obtain ⟨_,aaY⟩:=ZB.mp hr
+   exact ZB.mpr ⟨YY _,aaY⟩
  · intro r hr s hs m9
-   have anV:r< m:=ZI.mp (ZB.mp hr).1
-   have anW:s< m:=ZI.mp (ZB.mp hs).1
-   have aaM:= congrArg ZMod.val m9
-   simpa[Xo anV,
-    Xo anW] using aaM
+   have anU:r< m:=ZI.mp (ZB.mp hr).1
+   have anV:s< m:=ZI.mp (ZB.mp hs).1
+   have aaN:= congrArg ZMod.val m9
+   simpa[Xo anU,
+    Xo anV] using aaN
  · intro x hx
-   have aaX:=(ZB.mp hx).2
+   have aaY:=(ZB.mp hx).2
    refine ⟨x.val,?_,YC x⟩
    apply ZB.mpr
    exact ⟨ZI.mpr x.val_lt,
-    by simpa[YC] using aaX⟩
+    by simpa[YC] using aaY⟩
 lemma OM
   (S:Finset ℕ)
   (iE:∀ p∈S,p.Prime)
@@ -7855,7 +7856,7 @@ lemma OM
  let _:NeZero W:=⟨Yf hW⟩
  let cI:=K7 S iE
  let e:=Y3 (fun p:S=> (p:ℕ)) cI
- have afN:∀ (r :ℕ) (p:S),
+ have afO:∀ (r :ℕ) (p:S),
    e (r :ZMod W) p=(r :ZMod (p:ℕ)):=by
   intro r p
   exact congrFun (map_natCast e r) p
@@ -7868,7 +7869,7 @@ lemma OM
   ext r
   simp only[ZB,ZI]
   unfold GR
-  simp only[afN]
+  simp only[afO]
  have jP :
    (YJ.filter GR)=
      v9
@@ -7972,26 +7973,26 @@ lemma D8
  constructor
  · intro nU
    unfold gY at nU
-   obtain ⟨ag4,ahX,ahY⟩:=ZB.mp nU
-   unfold oQ at ag4
-   obtain ⟨AN,aaY⟩:=ZB.mp ag4
+   obtain ⟨ag5,ahY,ahZ⟩:=ZB.mp nU
+   unfold oQ at ag5
+   obtain ⟨AN,aaZ⟩:=ZB.mp ag5
    refine ⟨ZI.mp AN,?_⟩
-   unfold t9 at aaY
-   have ag5:=
+   unfold t9 at aaZ
+   have ag6:=
     (o6 S b
-      (2*a*(q₀+2*d*k))).mp aaY.1
-   have afO:=
+      (2*a*(q₀+2*d*k))).mp aaZ.1
+   have afP:=
     (o6 S b
-      (2*(a*(q₀+2*d*k)+z))).mp aaY.2
-   unfold LJ at ahX ahY
+      (2*(a*(q₀+2*d*k)+z))).mp aaZ.2
+   unfold LJ at ahY ahZ
    intro p
    apply (ju
     (p:ℕ) z (b p) a d q₀ r₀ k (iE p p.property)).mpr
-   refine ⟨ahX p p.property,ahY p p.property,?_,?_⟩
+   refine ⟨ahY p p.property,ahZ p p.property,?_,?_⟩
    · rw[← ko p]
-     exact ag5 p p.property
+     exact ag6 p p.property
    · rw[← kA p]
-     exact afO p p.property
+     exact afP p p.property
  · rintro ⟨AN,Ol⟩
    have sW (p:ℕ) (hp:p∈S):=
     (ju
@@ -8028,7 +8029,7 @@ lemma B7
      (gW
        p z (b p) a d q₀ r₀).card:=by
  classical
- have ae4 :
+ have ae5 :
    gY S b z a d q₀ r₀=
     (Finset.range (∏ p∈S,p)).filter fun k:ℕ=>
       ∀ p :S,(k:ZMod (p:ℕ))∈
@@ -8038,15 +8039,15 @@ lemma B7
   rw [D8
    S b z a d q₀ r₀ k iE]
   simp only[ZB,ZI]
- rw[ae4]
- have ae5:= OM S iE
+ rw[ae5]
+ have ae6:= OM S iE
   (fun p:S=>gW
    (p:ℕ) z (b p) a d q₀ r₀)
- rw[Uv S (fun p:ℕ=>p)]at ae5
- rw [Uv S
+ rw[Uw S (fun p:ℕ=>p)]at ae6
+ rw [Uw S
   (fun p:ℕ=> (gW
-   p z (b p) a d q₀ r₀).card)]at ae5
- exact ae5
+   p z (b p) a d q₀ r₀).card)]at ae6
+ exact ae6
 end Erdos689
 end
 section
@@ -8073,7 +8074,7 @@ lemma JS
    (if p∣d then (p:ℝ) else 1)*
    ((p:ℝ) - 1)^2=
      (jF p z b a d:ℝ)*p:=by
- have aoO:(p:ℝ) - 1≠0:=by
+ have aoN:(p:ℝ) - 1≠0:=by
   have oZ:(1:ℝ)<p:=by exact_mod_cast hp.one_lt
   linarith
  by_cases ha:p∣a
@@ -8114,9 +8115,9 @@ lemma AO
  have AQ:0< ∏ p∈S,p:=
   ZL fun p hp=> (aR p hp).pos
  have OO:0<a:=Za ha AQ
- have agX:Squarefree (∏ p∈S,p):=
+ have agY:Squarefree (∏ p∈S,p):=
   Sieve.qH S aR
- have anX:Squarefree a:=XG ha agX
+ have anW:Squarefree a:=XG ha agY
  have qZ:a.primeFactors⊆S:=by
   rw[← YF aR]
   exact Xx ha (Yf AQ)
@@ -8133,11 +8134,11 @@ lemma AO
  calc
   (∏ p ∈S,if p∣a then (p:ℝ) else 1)=
      ∏ p∈S.filter (fun p=>p∣a),(p:ℝ):=by
-    rw[TJ]
+    rw[TK]
   _=∏ p∈a.primeFactors,(p:ℝ):=by rw[PX]
   _ =((∏ p∈a.primeFactors,p:ℕ):ℝ):=
     (Wt a.primeFactors (fun p:ℕ=>p)).symm
-  _=(a:ℝ):=by rw[VL anX]
+  _=(a:ℝ):=by rw[VL anW]
 lemma D9
   (S:Finset ℕ) (z a d:ℕ) (b:ℕ→ℕ)
   (aR:∀ p∈S,p.Prime)
@@ -8180,16 +8181,16 @@ lemma Dd
  have AQ:0< ∏ p∈S,p:=
   ZL fun p hp=> (aR p hp).pos
  have OO:0<a:=Za ha AQ
- have aaZ:0<d:=Za hd AQ
- have ag0:a.primeFactors⊆S:=by
+ have aa0:0<d:=Za hd AQ
+ have ag1:a.primeFactors⊆S:=by
   rw[← YF aR]
   exact Xx ha (Yf AQ)
- have ag1:d.primeFactors⊆S:=by
+ have ag2:d.primeFactors⊆S:=by
   rw[← YF aR]
   exact Xx hd (Yf AQ)
  have BL:= cI.disjoint_primeFactors
- have afP:d.primeFactors⊆S \ a.primeFactors:=
-  TA.mpr ⟨ag1,BL.symm⟩
+ have afQ:d.primeFactors⊆S \ a.primeFactors:=
+  TB.mpr ⟨ag2,BL.symm⟩
  have alu:
    (∏ p∈a.primeFactors,
      fq p z (b p) a d)=
@@ -8212,7 +8213,7 @@ lemma Dd
       ⟨Nat.prime_of_mem_primeFactors hp,pC⟩
    exact XX.mp BL nU hp
   simp[fq,hpa,hpd]
- have acM:
+ have acN:
    (S \ a.primeFactors) \ d.primeFactors=
      S \ (a.primeFactors∪d.primeFactors):=by
   ext p
@@ -8223,16 +8224,16 @@ lemma Dd
      fq p z (b p) a d)=
    ∏ p∈S \ (a.primeFactors∪d.primeFactors),
      j_ p z (b p):=by
-  rw[acM]
+  rw[acN]
   apply YM rfl
   intro p hp
   obtain ⟨hpS,ajH⟩:=Vc.mp hp
   have alw:p∉a.primeFactors:=by
    intro h
-   exact ajH (Ue _ h)
+   exact ajH (Uh _ h)
   have alx:p∉d.primeFactors:=by
    intro h
-   exact ajH (UN _ h)
+   exact ajH (UO _ h)
   have hpa:¬ p∣a:=by
    intro pC
    exact alw ((XF
@@ -8240,7 +8241,7 @@ lemma Dd
   have hpd:¬ p∣d:=by
    intro pC
    exact alx ((XF
-    (Yf aaZ)).mpr ⟨aR p hpS,pC⟩)
+    (Yf aa0)).mpr ⟨aR p hpS,pC⟩)
   simp[fq,hpa,hpd]
  unfold b9
  calc
@@ -8249,14 +8250,14 @@ lemma Dd
       fq p z (b p) a d)*
     ∏ p ∈a.primeFactors,
       fq p z (b p) a d:=
-       (TV ag0).symm
+       (TW ag1).symm
   _ = ((∏ p∈(S \ a.primeFactors) \ d.primeFactors,
       fq p z (b p) a d)*
      ∏ p∈d.primeFactors,
       fq p z (b p) a d)*
      ∏ p∈a.primeFactors,
       fq p z (b p) a d:=by
-    rw[TV afP]
+    rw[TW afQ]
   _ =_:=by
     rw[o3,alv,alu]
     split_ifs
@@ -8267,7 +8268,7 @@ lemma Fj
   (ha:a∣∏ p∈S,p)
   (hd:d∣∏ p∈S,p)
   (cI:ZD a d)
-  (ae5 :
+  (ae6 :
     (gY S b z a d q₀ r₀).card=
       ∏ p∈S,jF p z (b p) a d):
   b9 S z b a d=
@@ -8279,7 +8280,7 @@ lemma Fj
  have AQ:0< ∏ p∈S,p:=
   ZL fun p hp=> (aR p hp).pos
  have OO:0<a:=Za ha AQ
- have aaZ:0<d:=Za hd AQ
+ have aa0:0<d:=Za hd AQ
  have QW:0< (∏ p∈S,p).totient:=
   Y9.mpr AQ
  have bR:
@@ -8287,14 +8288,14 @@ lemma Fj
     ((((∏ p∈S,p).totient:ℕ):ℝ))^2:=by
   exact mul_pos
    (mul_pos (by exact_mod_cast OO)
-     (by exact_mod_cast aaZ))
-   (UK (by exact_mod_cast QW))
+     (by exact_mod_cast aa0))
+   (UL (by exact_mod_cast QW))
  apply (eq_div_iff (ne_of_gt bR)).mpr
- have aaG:=
+ have aaH:=
   D9
    S z a d b aR ha hd cI
  rw [Dd
-  S z a d b aR ha hd cI, ← ae5]at aaG
+  S z a d b aR ha hd cI, ← ae6]at aaH
  calc
   b9 S z b a d*
     ((a:ℝ)*(d:ℝ)*
@@ -8302,7 +8303,7 @@ lemma Fj
    b9 S z b a d*
     (a :ℝ)*(d:ℝ)*
      ((((∏ p∈S,p).totient:ℕ):ℝ))^2:=by ring
-  _=_:=aaG
+  _=_:=aaH
 end Erdos689
 end
 section
@@ -8316,13 +8317,13 @@ lemma GS
  have aly:(u:ZMod p)≠0:= fun h=>
   hu ((Zd u p).mp h)
  let e:ZMod p≃ZMod p:=
-  (V7 (u:ZMod p) aly).trans
-    (SU (v:ZMod p))
+  (V8 (u:ZMod p) aly).trans
+    (SX (v:ZMod p))
  have u9 :
    (YJ.filter fun k:ZMod p=>
     (u :ZMod p)*k+(v:ZMod p)≠0).card=
      (YJ.erase (0:ZMod p)).card:=by
-  apply TW e
+  apply TY e
   intro k
   simp[e]
  rw[Z4 (YY (0:ZMod p))]at u9
@@ -8338,18 +8339,18 @@ lemma Fk
      (mK p z b).card:=by
  classical
  let _:Fact p.Prime:=⟨hp⟩
- have ae1:(a:ZMod p)≠0:= fun h=>
+ have ae2:(a:ZMod p)≠0:= fun h=>
   ha ((Zd a p).mp h)
- have ae2:((2*d:ℕ):ZMod p)≠0:= fun h=>
+ have ae3:((2*d:ℕ):ZMod p)≠0:= fun h=>
   hd ((Zd (2*d) p).mp h)
- have ahZ:
+ have ah0:
    (a:ZMod p)*((2*d:ℕ):ZMod p)≠0:=
-  mul_ne_zero ae1 ae2
+  mul_ne_zero ae2 ae3
  let e :ZMod p≃ZMod p:=
-  (V7
-    ((a:ZMod p)*((2*d:ℕ):ZMod p)) ahZ).trans
-      (SU ((a*q₀:ℕ):ZMod p))
- apply TW e
+  (V8
+    ((a:ZMod p)*((2*d:ℕ):ZMod p)) ah0).trans
+      (SX ((a*q₀:ℕ):ZMod p))
+ apply TY e
  intro k
  rw[← YC k]
  rw [ju
@@ -8358,20 +8359,20 @@ lemma Fk
   p a d q₀ r₀ z b k.val ha hd pO]
  unfold mK
  simp only[hp, ↓reduceDIte]
- have adK:
+ have adL:
    e (k.val:ZMod p)=
        ((a*((2*d)*k.val+q₀):ℕ):ZMod p):=by
   dsimp[e]
   rw [show
-   (V7
-      ((a:ZMod p)*((2*d:ℕ):ZMod p)) ahZ)
+   (V8
+      ((a:ZMod p)*((2*d:ℕ):ZMod p)) ah0)
         (k.val:ZMod p)=
       ((a:ZMod p)*((2*d:ℕ):ZMod p))*
         (k.val:ZMod p) from
-      congrFun (Equiv.aiZ _ _) _]
+      congrFun (Equiv.mulLeft₀_apply _ _) _]
   push_cast
   ring
- rw[adK]
+ rw[adL]
 lemma Jr
   (p z b a d q₀ r₀:ℕ)
   (hp:p.Prime)
@@ -8399,15 +8400,15 @@ lemma Jr
    have sW:=
     (ju
       p z b a d q₀ r₀ k.val hp).mp Db
-   have adL:=
+   have adM:=
     (E0
       p a d q₀ r₀ z b k.val ha hz hb pO).mp sW
    exact ((pQ p b z).mpr
-    adL.2) eO
+    adM.2) eO
  · simp only[eO, ↓reduceIte]
-   have ag6:¬ b ≡ 2*z [MOD p]:=
+   have ag7:¬ b ≡ 2*z [MOD p]:=
     (pQ p b z).mp eO
-   have ae4 :
+   have ae5 :
      gW p z b a d q₀ r₀=
       YJ.filter fun k:ZMod p=>
        ((2*d:ℕ):ZMod p)*k+(q₀:ZMod p)≠0:=by
@@ -8419,8 +8420,8 @@ lemma Jr
      p a d q₀ r₀ z b k.val ha hz hb pO]
     simp only[ZB,YY,true_and]
     rw[sP p (2*d) q₀ k.val]
-    simp[ag6]
-   rw[ae4]
+    simp[ag7]
+   rw[ae5]
    exact GS p (2*d) q₀ hd
 lemma IU
   (p z b a d q₀ r₀:ℕ)
@@ -8450,12 +8451,12 @@ lemma IU
    have sW:=
     (ju
       p z b a d q₀ r₀ k.val hp).mp Db
-   have adL:=
+   have adM:=
     (D7
       p a d q₀ r₀ z b k.val hd hz hb pO).mp sW
-   exact adL.2 eO
+   exact adM.2 eO
  · simp only[eO, ↓reduceIte]
-   have ae4 :
+   have ae5 :
      gW p z b a d q₀ r₀=
       YJ.filter fun k:ZMod p=>
        (a:ZMod p)*k+(r₀:ZMod p)≠0:=by
@@ -8468,7 +8469,7 @@ lemma IU
     simp only[ZB,YY,true_and]
     rw[sP p a r₀ k.val]
     exact and_iff_left eO
-   rw[ae4]
+   rw[ae5]
    exact GS p a r₀ ha
 lemma F9
   (p z b a d q₀ r₀:ℕ)
@@ -8496,7 +8497,7 @@ lemma F9
    · simp only[jF,ha,hd, ↓reduceIte]
      exact IU
       p z b a d q₀ r₀ hp ha hd hz hb pO
-   · have S5:¬ p∣2*d:=by
+   · have S6:¬ p∣2*d:=by
       intro pC
       rcases (hp.dvd_mul).mp pC with oI | hd'
       · exact vh
@@ -8504,7 +8505,7 @@ lemma F9
       · exact hd hd'
      simp only[jF,ha,hd, ↓reduceIte]
      exact Fk
-      p z b a d q₀ r₀ hp ha S5 pO
+      p z b a d q₀ r₀ hp ha S6 pO
 lemma B8
   (S:Finset ℕ) (b:ℕ→ℕ)
   (z a d q₀ r₀:ℕ)
@@ -8551,12 +8552,12 @@ lemma tW
   (aR:∀ p∈S,p.Prime∧3<p)
   (ha:a∣∏ p∈S,p):
   ZD a 2:=by
- have aar :ZD 2 (∏ p∈S,p):=by
+ have aas:ZD 2 (∏ p∈S,p):=by
   apply WP
   intro p hp
   exact (Nat.coprime_primes YG (aR p hp).1).mpr
    (by have h:=(aR p hp).2; omega)
- exact (aar.coprime_dvd_right ha).symm
+ exact (aas.coprime_dvd_right ha).symm
 lemma Cv
   (S:Finset ℕ) (a d:ℕ)
   (aR:∀ p∈S,p.Prime∧3<p)
@@ -8683,7 +8684,7 @@ lemma w6
      (∏ p∈S,p).divisors),
     b9 S z b c.1 c.2)/
      ((((∏ p∈S,p).totient:ℕ):ℝ))=
-    d6 S b z:=by
+    d7 S b z:=by
  have PY:=B6
   S z b aR
    (fun p hp=>MH
@@ -8692,8 +8693,8 @@ lemma w6
      hb p hp ((Zd (b p) p).mp iO))
  rw [PY,
   v5 S (fun p hp=> (aR p hp).1)]
- unfold d6
- rw[← UG]
+ unfold d7
+ rw[← UH]
  apply YM rfl
  intro p hp
  rw[Ky]
@@ -8706,12 +8707,12 @@ namespace Erdos689
 def aF
   (S:Finset ℕ) (aD:ℕ):ℕ:=
  XZ aD (∏ p∈S,p)
-lemma d5
+lemma d6
   (S:Finset ℕ) (aD:ℕ):
   aD ∣aF S aD ∧
    (∏ p∈S,p)∣aF S aD:=by
  exact ⟨Wa aD (∏ p∈S,p),
-  SK aD (∏ p∈S,p)⟩
+  SM aD (∏ p∈S,p)⟩
 lemma lH
   (S:Finset ℕ) (aD:ℕ)
   (bR:0<aD)
@@ -8736,7 +8737,7 @@ lemma y5
    with n JN
  intro aD bR dM
  have IZ:XZ aD W∣aD *W:=by
-  apply TY
+  apply TZ
   · exact dvd_mul_right aD W
   · exact WD W aD
  have jO:XZ aD W≤aD *W:=
@@ -8775,10 +8776,10 @@ lemma oB
     (OP*(t % aF S aD)):=by
  let W:ℕ:=∏ p∈S,p
  let L:=aF S aD
- have aa0:W∣L:=
-  (d5 S aD).2
+ have aa1:W∣L:=
+  (d6 S aD).2
  have k7:(t % L) % W=t % W:=
-  YI t aa0
+  YI t aa1
  have ko:= o5
   S b OP t (t % W) rfl
  have kA:= o5
@@ -8797,43 +8798,43 @@ lemma Mh
   intro o_
   exact f8
    (rW hp aR o_)
- have ag7:ZD p W:=
+ have ag8:ZD p W:=
   (hp.coprime_iff_not_dvd).mpr QN
  constructor
  · intro cI o_
    have ai1:p∣aF S aD:=
     dvd_trans o_
-     (d5 S aD).1
+     (d6 S aD).1
    exact (hp.coprime_iff_not_dvd.mp cI) ai1
- · intro aeh
-   have ah0:ZD p aD:=
-    (hp.coprime_iff_not_dvd).mpr aeh
+ · intro aei
+   have ah1:ZD p aD:=
+    (hp.coprime_iff_not_dvd).mpr aei
    have jV:ZD p (aD *W):=
-    ZD.mul_right ah0 ag7
+    ZD.mul_right ah1 ag8
    apply jV.coprime_dvd_right
-   apply TY
+   apply TZ
    · exact dvd_mul_right aD W
    · exact WD W aD
 lemma Fn
   (S iG:Finset ℕ) (aD:ℕ)
   (bR:0<aD)
   (aR:∀ s∈S,s.Prime)
-  (aaC:∀ p∈iG,p.Prime)
+  (aaD:∀ p∈iG,p.Prime)
   (f8:∀ p∈iG,p∉S):
   (iG.filter fun p=>
     ¬ ZD p (aF S aD)).card≤
      aD.primeFactors.card:=by
  apply YV
  intro p hp
- obtain ⟨aa1,ah1⟩:=ZB.mp hp
- have agk:=aaC p aa1
+ obtain ⟨aa2,ah2⟩:=ZB.mp hp
+ have agl:=aaD p aa2
  have ai2:p∣aD:=by
   by_contra hnot
-  exact ah1
+  exact ah2
    ((Mh
-     S aD p aR agk (f8 p aa1)).mpr hnot)
+     S aD p aR agl (f8 p aa2)).mpr hnot)
  exact X5.mpr
-  ⟨agk,ai2,Yf bR⟩
+  ⟨agl,ai2,Yf bR⟩
 lemma JX
   (S:Finset ℕ) (b:ℕ→ℕ)
   (n a aD residue t:ℕ):
@@ -8872,7 +8873,7 @@ lemma DB
   dQ S b n J target a d τ ell α=
    ∑ dS ∈
      ZC (aF S aD),
-    ∑ d7 ∈
+    ∑ d8 ∈
       ZC (aF S aD),
      ∑ dV ∈
        ZC (aF S aD),
@@ -8886,7 +8887,7 @@ lemma DB
        ((f6 S b n a).filter
          (fun t=>
            t % aF S aD =
-            d7))
+            d8))
        (fun k=> ((ZA k:ℝ):ℂ))
          (a:ℤ) α*
       aO
@@ -8918,7 +8919,7 @@ lemma DB
  intro dS Ka
  rw[X7,Z1,Zk]
  apply ZG rfl
- intro d7 LY
+ intro d8 LY
  rw[← X7,Zk]
 end Erdos689
 end
@@ -8931,7 +8932,7 @@ lemma tZ
   α +(k:ℝ)∈GoldbachChain.qP P Q↔
    α∈GoldbachChain.qP P Q:=by
  unfold GoldbachChain.qP
- simp only[Zr,TZ,Zm]
+ simp only[Zr,Te,Zm]
  constructor
  · rintro ⟨q,hq,a,o7⟩
    have Om:(0:ℝ)<q:=by exact_mod_cast hq.1
@@ -8965,23 +8966,23 @@ lemma Kz
  classical
  ext α
  simp only[Aw,q5,
-  Set.mem_compl_iff,Zr,Vv,
-  Set.mem_sdiff,Te,not_exists,not_and]
+  Set.mem_compl_iff,Zr,Vw,
+  Set.mem_sdiff,Tf,not_exists,not_and]
  constructor
  · intro h
    let k:ℤ:= ⌈α⌉ - 1
    have amP:α≤(⌈α⌉ :ℝ):=Int.le_ceil α
-   have adM:(⌈α⌉ :ℝ)<α+1:=Ty α
+   have adN:(⌈α⌉ :ℝ)<α+1:=Tz α
    have wJ:0<α - (k:ℝ)∧α - (k:ℝ)≤1:=by
     dsimp[k]
     push_cast
     constructor<;>linarith
    have pJ:α - (k:ℝ)∈GoldbachChain.qP P Q:=
-    Vq (h k wJ)
+    Vr (h k wJ)
    have QC:=
     (tZ P Q (α - (k:ℝ)) k).mpr pJ
    simpa using QC
- · intro h k anY hnot
+ · intro h k anX hnot
    apply hnot
    have QC:=
     (tZ P Q (α - (k:ℝ)) k).mp
@@ -9024,7 +9025,7 @@ lemma wc
     ZO ((a:ℝ)/q)
      (1/((q:ℝ)*(Q+1))):=by
  have Om:(0:ℝ)<q:=by exact_mod_cast hq
- have acQ:(0:ℝ)<M:=by exact_mod_cast hM
+ have acR:(0:ℝ)<M:=by exact_mod_cast hM
  unfold dL bY
  rw [Zm,Zm,
   Z8,Z8]
@@ -9045,15 +9046,15 @@ lemma Cz
  classical
  rw[Cw]
  ext α
- simp only[WS,Zr,Vv]
+ simp only[WS,Zr,Vw]
  constructor
  · rintro ⟨oE,j,sw⟩
    let β:ℝ:=α+(j.val:ℝ)/M
    let k:ℤ:= ⌈β⌉ - 1
-   have acQ:(0:ℝ)<M:=by exact_mod_cast hM
-   have anZ:(0:ℝ)≤(j.val:ℝ)/M:=by positivity
+   have acR:(0:ℝ)<M:=by exact_mod_cast hM
+   have anY:(0:ℝ)≤(j.val:ℝ)/M:=by positivity
    have alz:(j.val:ℝ)/M<1:=by
-    apply (Ve acQ).mpr
+    apply (Ve acR).mpr
     exact_mod_cast j.isLt
    have alA:0<β:=by
     dsimp[β]
@@ -9062,33 +9063,33 @@ lemma Cz
     dsimp[β]
     linarith[oE.2]
    have amP:β≤(⌈β⌉ :ℝ):=Int.le_ceil β
-   have adM:(⌈β⌉ :ℝ)<β+1:=Ty β
+   have adN:(⌈β⌉ :ℝ)<β+1:=Tz β
    have amR:β - (k:ℝ)∈ZR (0:ℝ) 1:=by
     dsimp[k]
     push_cast
     constructor<;>linarith
-   have ahT:0≤k:=by
-    have an0:(0:ℤ)< ⌈β⌉ :=
+   have ahU:0≤k:=by
+    have anZ:(0:ℤ)< ⌈β⌉ :=
      (Int.ceil_pos).mpr alA
     dsimp[k]
     omega
    have amS:k≤1:=by
-    have aon: ⌈β⌉ ≤(2:ℤ):=
+    have aom: ⌈β⌉ ≤(2:ℤ):=
      (Int.ceil_le).mpr amQ.le
     dsimp[k]
     omega
-   have afQ:β - (k:ℝ)∈GoldbachChain.qP P Q:=
+   have afR:β - (k:ℝ)∈GoldbachChain.qP P Q:=
     (tZ P Q (β - (k:ℝ)) k).mp
       (by simpa[β] using sw)
    have La :β - (k:ℝ)∈
      (⋃ pq∈GoldbachChain.nJ P,
        ZO ((pq.2:ℝ)/pq.1)
         (1/((pq.1:ℝ)*(Q+1)))):=by
-    have abe:β - (k:ℝ)∈
+    have abf:β - (k:ℝ)∈
       GoldbachChain.qP P Q∩ZR (0:ℝ) 1:=
-     ⟨afQ,amR⟩
-    rw[GoldbachChain.Ro P Q hP]at abe
-    exact abe.1
+     ⟨afR,amR⟩
+    rw[GoldbachChain.Ro P Q hP]at abf
+    exact abf.1
    simp only[Zr]at La
    obtain ⟨pq,hpq,o7⟩:=La
    have hq:0<pq.1:=by
@@ -9100,7 +9101,7 @@ lemma Cz
      refine ⟨((pq,j.val),k),?_,rfl⟩
      exact ZH.mpr
       ⟨ZH.mpr ⟨hpq,ZI.mpr j.isLt⟩,
-       ZK.mpr ⟨ahT,amS⟩⟩
+       ZK.mpr ⟨ahU,amS⟩⟩
    · exact (wc
       M Q pq.1 pq.2 k j.val α hM hq).mpr (by simpa[β] using o7)
  · rintro ⟨oE,t,ht,o7⟩
@@ -9112,17 +9113,17 @@ lemma Cz
     obtain ⟨n9,_⟩:=ZB.mp hpq
     obtain ⟨hq,_⟩:=ZH.mp n9
     exact (ZK.mp hq).1
-   have an1:=(wc
+   have an0:=(wc
     M Q u.1.1.1 u.1.1.2 u.2 u.1.2 α hM hq).mp o7
-   have aei:
+   have aej:
      α +(u.1.2:ℝ)/M - (u.2:ℝ)∈
       GoldbachChain.qP P Q:=by
     apply GoldbachChain.Oc P Q
     simp only[Zr]
-    exact ⟨u.1.1,hpq,an1⟩
+    exact ⟨u.1.1,hpq,an0⟩
    have sw:=(tZ
     P Q (α+(u.1.2:ℝ)/M - (u.2:ℝ)) u.2).mpr
-     aei
+     aej
    refine ⟨oE,⟨u.1.2,alz⟩,?_⟩
    simpa using sw
 def cV
@@ -9174,20 +9175,20 @@ lemma zS
  obtain ⟨u,huA,huc⟩:=Ze.mp hc
  have akh:u∈group:=ZB.mpr ⟨huA,huc⟩
  let Mj:=group.image fun t=>t.1
- have abf:Mj.Nonempty:=
+ have abg:Mj.Nonempty:=
   ⟨u.1,Ze.mpr ⟨u,akh,rfl⟩⟩
- let q:=Mj.min' abf
- have agC:q∈Mj:=Finset.min'_mem Mj abf
- obtain ⟨t,aki,htq⟩:=Ze.mp agC
+ let q:=Mj.min' abg
+ have agD:q∈Mj:=Finset.min'_mem Mj abg
+ obtain ⟨t,aki,htq⟩:=Ze.mp agD
  obtain ⟨htA,htc⟩:=ZB.mp aki
  refine ⟨t,htA,htc,Wd ?_ ?_⟩
  · intro α oE
    simp only[cD,Zr]at oE
-   obtain ⟨v,agl,ai3⟩:= oE
-   obtain ⟨hvA,hvc⟩:=ZB.mp agl
+   obtain ⟨v,agn,ai3⟩:= oE
+   obtain ⟨hvA,hvc⟩:=ZB.mp agn
    have amT:v.1∈Mj:=
-    Ze.mpr ⟨v,agl,rfl⟩
-   have agP:t.1≤v.1:=by
+    Ze.mpr ⟨v,agn,rfl⟩
+   have agQ:t.1≤v.1:=by
     rw[htq]
     exact Finset.min'_le Mj v.1 amT
    have ajI:(0:ℝ)<t.1:=by
@@ -9201,31 +9202,31 @@ lemma zS
    apply (Yz ?_) ai3
    apply YO (by positivity)
    exact mul_le_mul_of_nonneg_right
-    (by exact_mod_cast agP) (by positivity)
+    (by exact_mod_cast agQ) (by positivity)
  · intro α oE
    simp only[cD,Zr]
    exact ⟨t,ZB.mpr ⟨htA,htc⟩,oE⟩
 lemma qM
   (M P Q:ℕ) (A:Finset fO)
   (hM:0<M)
-  (aa2:∀ t∈A,0<t.1∧t.1≤P)
+  (aa3:∀ t∈A,0<t.1∧t.1≤P)
   (hPQ:2*(M*P)^2<Q+1):
   Set.Pairwise (↑(cV M A):Set ℝ)
    (fun c c'=>Disjoint
      (cD M Q A c)
      (cD M Q A c')):=by
  classical
- intro c _hc c' aoV LO
+ intro c _hc c' aoU LO
  rw[Xb]
- intro α oE ag8
- simp only[cD,Zr]at oE ag8
+ intro α oE ag9
+ simp only[cD,Zr]at oE ag9
  obtain ⟨t,ht,oE⟩:= oE
- obtain ⟨u,hu,ag8⟩:=ag8
+ obtain ⟨u,hu,ag9⟩:=ag9
  obtain ⟨htA,ai4⟩:=ZB.mp ht
  obtain ⟨huA,ai5⟩:=ZB.mp hu
- obtain ⟨ajI,akj⟩:=aa2 t htA
- obtain ⟨amU,akk⟩:=aa2 u huA
- have abt:
+ obtain ⟨ajI,akj⟩:=aa3 t htA
+ obtain ⟨amU,akk⟩:=aa3 u huA
+ have abu:
    bY M t.1 t.2.1 t.2.2≠
        bY M u.1 u.2.1 u.2.2:=by
   intro m9
@@ -9233,11 +9234,11 @@ lemma qM
  exact Xb.mp
   (Gt
     M P Q t.1 u.1 t.2.1 u.2.1 t.2.2 u.2.2
-    hM ajI amU akj akk hPQ abt) oE ag8
+    hM ajI amU akj akk hPQ abu) oE ag9
 lemma JY
   (M P Q:ℕ) (A:Finset fO)
   (hM:0<M)
-  (aa2:∀ t∈A,0<t.1∧t.1≤P)
+  (aa3:∀ t∈A,0<t.1∧t.1≤P)
   (hPQ:2*(M*P)^2<Q+1)
   (f:ℝ→ℂ) (hf:Continuous f):
   (∫ α in ZR (0:ℝ) 1∩
@@ -9250,28 +9251,28 @@ lemma JY
  let RV:ℝ→ Set ℝ:= fun c=>
   ZR (0:ℝ) 1∩cD M Q A c
  have QY:=qM
-  M P Q A hM aa2 hPQ
+  M P Q A hM aa3 hPQ
  have amV:∀ c∈lJ,MeasurableSet (RV c):=by
   intro c _
   exact measurableSet_Ioc.inter
    (E3 M Q A c)
- have ah2:Set.Pairwise (↑lJ:Set ℝ)
+ have ah3:Set.Pairwise (↑lJ:Set ℝ)
    (fun c c'=>Disjoint (RV c) (RV c')):=by
   intro c hc c' hc' LO
-  exact Set.disjoint_of_subset TB
-   TB (QY hc hc' LO)
- have aiK:∀ c∈lJ,IntegrableOn f (RV c):=by
+  exact Set.disjoint_of_subset TD
+   TD (QY hc hc' LO)
+ have aiL:∀ c∈lJ,IntegrableOn f (RV c):=by
   intro c _
   exact (hf.integrableOn_Ioc).mono_set Zu
- have aeR :
+ have aeS :
    Set.Ioc (0:ℝ) 1∩
      (⋃ t∈A,dL M Q t.1 t.2.1 t.2.2)=
     ⋃ c∈lJ,RV c:=by
   rw[Nr]
   ext α
   simp[RV,lJ]
- rw[aeR]
- exact integral_biUnion_finset lJ amV ah2 aiK
+ rw[aeS]
+ exact integral_biUnion_finset lJ amV ah3 aiL
 lemma DE
   (M P Q:ℕ) (hM:0<M) (hP:0<P)
   (hPQ:2*(M*P)^2<Q+1)
@@ -9308,7 +9309,7 @@ lemma JZ
      positivity
     linarith
  · intro upper jO
-   obtain ⟨N,hN⟩:=GoldbachChain.aaA
+   obtain ⟨N,hN⟩:=GoldbachChain.aaB
     c hc t5 (upper/2) (by linarith)
    filter_upwards [eventually_ge_atTop N] with n hn
    have oP:=hN n hn
@@ -9351,43 +9352,43 @@ lemma Gb
     (by norm_num:(0:ℝ)<1/2)).tendsto_div_nhds_zero
  have Db:=
   qU.comp (YA (R:=ℝ))
- simpa[U7,Yv] using Db
+ simpa[U8,Yv] using Db
 lemma KB
   (n:ℕ) (hn:2≤n):
   dW n / (n:ℝ)^2≤
    (6 / ZE 2)*
      (ZE (n:ℝ)^4/
        (n:ℝ)^((1:ℝ)/2)):=by
- have adB:(0:ℝ)<ZE 2:=Wg (by norm_num)
+ have adC:(0:ℝ)<ZE 2:=Wg (by norm_num)
  have Qm:(0:ℝ)< (n:ℝ):=by
   exact_mod_cast (by omega:0<n)
  have amr :(1:ℝ)≤(n:ℝ):=by
   exact_mod_cast (by omega:1≤n)
  have JN:(0:ℝ)<ZE (n:ℝ):=
   Wg (by exact_mod_cast (by omega:1<n))
- have aaQ:ZE (2:ℝ)≤ZE (n:ℝ):=
+ have aaR:ZE (2:ℝ)≤ZE (n:ℝ):=
   YP (by norm_num) (by exact_mod_cast hn)
- have adC:=TQ n 2
- simp only[Real.logb,Nat.cast_ofNat]at adC
+ have adD:=TU n 2
+ simp only[Real.logb,Nat.cast_ofNat]at adD
  have ajU:(1:ℝ)≤ZE (n:ℝ)/ZE 2:=
-  (Tn adB).mpr (by simpa using aaQ)
+  (Tu adC).mpr (by simpa using aaR)
  have ajV:
    (Yo 2 n:ℝ)+1≤
     2*(ZE (n:ℝ)/ZE 2):=by
   linarith
  have ams:(YZ n:ℝ)≤(n:ℝ)^(1/2:ℝ):=by
-  rw[← T8]
-  exact UB
- have acn:0< (n:ℝ)^(1/2:ℝ):=by positivity
- have aeV:
+  rw[← T9]
+  exact UC
+ have aco:0< (n:ℝ)^(1/2:ℝ):=by positivity
+ have aeW:
    (n:ℝ)^(1/2:ℝ)*(n:ℝ)^(1/2:ℝ)=n:=by
   rw[← Real.rpow_add Qm]
   norm_num
  have Qn:
    (n :ℝ)^(1/2:ℝ)/(n:ℝ)=
     1/(n:ℝ)^(1/2:ℝ):=by
-  apply (Wj Qm.ne' acn.ne').mpr
-  simpa using aeV
+  apply (Wj Qm.ne' aco.ne').mpr
+  simpa using aeW
  unfold dW
  calc
   (3 * (n:ℝ)*(YZ n:ℝ)*
@@ -9412,14 +9413,14 @@ lemma oC
     (aE n:ℝ)^t5*
      (dW n/(n:ℝ)^2))
    atTop (nhds 0):=by
- have abu:=
+ have abw:=
   (Gb
     (12*t5+4)).const_mul (6/ZE 2)
  apply Zq
   (Zl fun n=>by
     unfold dW
     positivity)
-  _ (by simpa using abu)
+  _ (by simpa using abw)
  filter_upwards [eventually_ge_atTop 2] with n hn
  have Ri:=wA n t5
  have iE:=KB n hn
@@ -9453,7 +9454,7 @@ lemma Ly
    (GoldbachChain.nJ bD).card≤
       (ZM 1 bD×ˢ
         ZM (-(bD:ℤ)) (2*bD)).card:=
-     YV (Uw _ _)
+     YV (Uz _ _)
    _ =(ZM 1 bD).card*
       (ZM (-(bD:ℤ)) (2*bD)).card:=
      Wq _ _
@@ -9482,7 +9483,7 @@ lemma Ml
      (((GoldbachChain.nJ bD).product
        (ZC cw)).product
          (ZM (0:ℤ) 1)).card:=
-    Uz
+    U3
   _ =(GoldbachChain.nJ bD).card*cw*2:=by
     simp
   _ ≤ (4*bD^2)*cw*2:=by
@@ -9494,7 +9495,7 @@ lemma q6
   (cV cw
     (aY cw bD)).card≤
       8*cw*bD^2:=by
- exact Uz.trans
+ exact U3.trans
   (Ml
     cw bD dM)
 lemma xh
@@ -9507,7 +9508,7 @@ lemma xh
  let W:ℕ:=∏ p∈S,p
  have hW:0<W:=ZL fun p hp=> (aR p hp).pos
  have IZ:XZ aD W∣aD *W:=by
-  apply TY
+  apply TZ
   · exact dvd_mul_right aD W
   · exact WD W aD
  have ko:XZ aD W≤aD *W:=
@@ -9528,13 +9529,13 @@ lemma xT
       (aE n:ℝ)^Gv*
       ZV (-c*ZE (n:ℝ)^((1:ℝ)/10)))
    atTop (nhds 0):=by
- have abu:=
+ have abw:=
   (GZ
     c hc (Gv+5)).const_mul
      (8*(cw:ℝ)^4)
  apply Zq
   (Zl fun n=>by positivity)
-  _ (by simpa using abu)
+  _ (by simpa using abw)
  filter_upwards
   [(tendsto_atTop.1 g9 1)]
    with n dM
@@ -9569,7 +9570,7 @@ open scoped Topology
 namespace Erdos689
 lemma tP
   (S:Finset ℕ) (aD residue p:ℕ)
-  (ad6:∀ s∈S,s.Prime)
+  (ad7:∀ s∈S,s.Prime)
   (hp:p.Prime)
   (jI:p % aF S aD =residue)
   (qA:ZD residue
@@ -9583,7 +9584,7 @@ lemma tP
  have QN:p∣∏ s∈S,s:=
   Z6 (fun s:ℕ=>s) hpS
  have hpL:p∣L:=dvd_trans QN
-  (d5 S aD).2
+  (d6 S aD).2
  exact (hp.coprime_iff_not_dvd.mp alB) hpL
 lemma KD
   (S:Finset ℕ) (b:ℕ→ℕ)
@@ -9592,7 +9593,7 @@ lemma KD
   (ha:0<a)
   (qA:ZD residue
    (aF S aD))
-  (abw:e6 S b (2*(a*residue))=0):
+  (abx:e6 S b (2*(a*residue))=0):
   (f6 S b n a).filter
     (fun t=>t % aF S aD =residue)=
     ((ZJ 1 (n/(2*a)+1)).filter
@@ -9618,12 +9619,12 @@ lemma KD
  · intro ht
    obtain ⟨Oo,vq⟩:=ZB.mp ht
    obtain ⟨lN,Jk⟩:=ZB.mp Oo
-   obtain ⟨adN,akl⟩:=Zv.mp lN
+   obtain ⟨adO,akl⟩:=Zv.mp lN
    have pC:t≤n/(2*a):=by omega
-   have aaV:t *(2*a)≤n:=
+   have aaW:t *(2*a)≤n:=
     (Zt lO).mp pC
    have oP:2*(a*t)≤n:=by
-    convert aaV using 1
+    convert aaW using 1
     ring
    have htn:t≤n:=by nlinarith
    have f8:=tP
@@ -9634,11 +9635,11 @@ lemma KD
     have iQ:2*(a*t)=(2*a)*t:=by ring
     have jP:2*(a*residue)=(2*a)*residue:=by ring
     rw[iQ,Oy,Jk, ← jP]
-    exact abw
+    exact abx
    apply ZB.mpr
    refine ⟨?_,Jk⟩
    apply ZB.mpr
-   exact ⟨ZK.mpr ⟨adN,htn⟩,
+   exact ⟨ZK.mpr ⟨adO,htn⟩,
     vq,f8,oP,eO⟩
 lemma Ju
   (S:Finset ℕ) (b:ℕ→ℕ)
@@ -9647,7 +9648,7 @@ lemma Ju
   (hd:0<d)
   (qA:ZD residue
    (aF S aD))
-  (abw:e6 S b (2*(2*d*residue))=0):
+  (abx:e6 S b (2*(2*d*residue))=0):
   (e9 S b n d).filter
     (fun t=>t % aF S aD =residue)=
     ((ZJ 1 (n/(4*d)+1)).filter
@@ -9673,12 +9674,12 @@ lemma Ju
  · intro ht
    obtain ⟨Oo,vq⟩:=ZB.mp ht
    obtain ⟨lN,Jk⟩:=ZB.mp Oo
-   obtain ⟨adN,akl⟩:=Zv.mp lN
+   obtain ⟨adO,akl⟩:=Zv.mp lN
    have pC:t≤n/(4*d):=by omega
-   have aaV:t *(4*d)≤n:=
+   have aaW:t *(4*d)≤n:=
     (Zt lO).mp pC
    have oP:2*(2*d*t)≤n:=by
-    convert aaV using 1
+    convert aaW using 1
     ring
    have htn:t≤n:=by nlinarith
    have f8:=tP
@@ -9689,11 +9690,11 @@ lemma Ju
     have iQ:2*(2*d*t)=(4*d)*t:=by ring
     have jP:2*(2*d*residue)=(4*d)*residue:=by ring
     rw[iQ,Oy,Jk, ← jP]
-    exact abw
+    exact abx
    apply ZB.mpr
    refine ⟨?_,Jk⟩
    apply ZB.mpr
-   exact ⟨ZK.mpr ⟨adN,htn⟩,
+   exact ⟨ZK.mpr ⟨adO,htn⟩,
     vq,f8,oP,eO⟩
 lemma Fo
   (S:Finset ℕ) (b:ℕ→ℕ)
@@ -9711,20 +9712,20 @@ lemma Fo
   S b n J target τ ell eO]
  let W:=∏ p∈S,p
  let L:=aF S aD
- have aa0:W∣L:=
-  (d5 S aD).2
+ have aa1:W∣L:=
+  (d6 S aD).2
  ext t
  simp only[ZB]
  constructor
  · rintro ⟨⟨⟨ht,_⟩,vq⟩,Jk⟩
    exact ⟨⟨ht,Jk⟩,vq⟩
  · rintro ⟨⟨ht,Jk⟩,vq⟩
-   have aej:t % W=target:=by
+   have aek:t % W=target:=by
     calc
-     t % W=(t % L) % W:=(YI t aa0).symm
+     t % W=(t % L) % W:=(YI t aa1).symm
      _=residue % W:=by rw[Jk]
      _=target:=k7
-   exact ⟨⟨⟨ht,aej⟩,vq⟩,Jk⟩
+   exact ⟨⟨⟨ht,aek⟩,vq⟩,Jk⟩
 lemma Mr
   (S:Finset ℕ) (aD:ℕ) (aP:ℤ)
   (bR:0<aD)
@@ -9738,19 +9739,19 @@ lemma Mr
  have hL:0<L:=
   lH S aD bR aR
  have o_:aD ∣L:=
-  (d5 S aD).1
+  (d6 S aD).1
  have vk:aD *(L/ aD)=L:=
   Zb o_
- have ab4:= congrArg (fun k:ℕ=> (k:ℝ)) vk
- push_cast at ab4
- have ae6:(aD:ℝ)≠0:=by exact_mod_cast bR.ne'
- have acN:(L:ℝ)≠0:=by exact_mod_cast hL.ne'
+ have ab5:= congrArg (fun k:ℕ=> (k:ℝ)) vk
+ push_cast at ab5
+ have ae7:(aD:ℝ)≠0:=by exact_mod_cast bR.ne'
+ have acO:(L:ℝ)≠0:=by exact_mod_cast hL.ne'
  change
   (aP:ℝ)/ aD =
    ((aP*((L/ aD:ℕ):ℤ):ℤ):ℝ)/L
  norm_num only[Xh,Zw]
- apply (Wj ae6 acN).mpr
- rw[← ab4]
+ apply (Wj ae7 acO).mpr
+ rw[← ab5]
  ring
 lemma tw
   (S:Finset ℕ) (aD:ℕ)
@@ -9771,23 +9772,23 @@ lemma tw
  have hW:0<W:=ZL fun p hp=> (aR p hp).pos
  have hL:0<L:=lH
   S aD bR aR
- have aa0:W∣L:=
-  (d5 S aD).2
- have ai6:W*(L/W)=L:=Zb aa0
- have abx:= congrArg (fun k:ℕ=> (k:ℝ)) ai6
- push_cast at abx
+ have aa1:W∣L:=
+  (d6 S aD).2
+ have ai6:W*(L/W)=L:=Zb aa1
+ have aby:= congrArg (fun k:ℕ=> (k:ℝ)) ai6
+ push_cast at aby
  have alC:(W:ℝ)≠0:=by exact_mod_cast hW.ne'
- have acN:(L:ℝ)≠0:=by exact_mod_cast hL.ne'
+ have acO:(L:ℝ)≠0:=by exact_mod_cast hL.ne'
  have ko:=Mr
   S aD aP bR aR
  have kA:
    (dD:ℝ)/W=
     ((dD *((L/W:ℕ):ℤ):ℤ):ℝ)/L:=by
   norm_num only[Xh,Zw]
-  apply (Wj alC acN).mpr
-  rw[← abx]
+  apply (Wj alC acO).mpr
+  rw[← aby]
   ring
- have aeJ:
+ have aeK:
    (lift:ℝ)=((lift *(L:ℤ):ℤ):ℝ)/L:=by
   norm_num only[Xh,Zw]
   field_simp
@@ -9795,7 +9796,7 @@ lemma tw
   (aP : ℝ)/ aD - (dD:ℝ)/W+(lift:ℝ)=
    ((aP *((L/ aD:ℕ):ℤ) -
      dD *((L/W:ℕ):ℤ)+lift *(L:ℤ):ℤ):ℝ)/L
- rw[ko,kA,aeJ]
+ rw[ko,kA,aeK]
  norm_num only[Int.cast_add,Int.cast_sub,Xh,Zw]
  ring
 end Erdos689
@@ -9806,7 +9807,7 @@ open scoped Topology
 namespace Erdos689
 def gG
   (S:Finset ℕ) (b:ℕ→ℕ)
-  (n J target a d aD dS d7 dV:ℕ)
+  (n J target a d aD dS d8 dV:ℕ)
   (τ ell:ℝ) (α:ℝ):ℂ:=
  aO
    ((e7 S b n J target τ ell).filter
@@ -9817,7 +9818,7 @@ def gG
   aO
    ((f6 S b n a).filter
      (fun t=>t % aF S aD =
-       d7))
+       d8))
    (fun k=> ((ZA k:ℝ):ℂ))
    (a:ℤ) α*
   aO
@@ -9828,7 +9829,7 @@ def gG
    (-2*(d:ℤ)) α
 def j5
   (S:Finset ℕ)
-  (n a d aD dS d7 dV:ℕ)
+  (n a d aD dS d8 dV:ℕ)
   (τ ell:ℝ) (kG:ℤ) (β:ℝ):ℂ:=
  e5
    (dO τ n)
@@ -9838,34 +9839,34 @@ def j5
   e5
    1 (n/(2*a)+1)
    (aF S aD)
-   d7 (a:ℤ) kG β *
+   d8 (a:ℤ) kG β *
   e5
    1 (n/(4*d)+1)
    (aF S aD)
    dV (-2*(d:ℤ)) kG β
 lemma DG
   (S:Finset ℕ) (b:ℕ→ℕ)
-  (n J target a d aD dS d7 dV:ℕ)
+  (n J target a d aD dS d8 dV:ℕ)
   (τ ell:ℝ) (aP dD lift:ℤ) (β:ℝ)
   (aR:∀ p∈S,p.Prime)
   (bR:0<aD)
   (ha:0<a) (hd:0<d)
   (eO:target∈fo S b J)
   (xW:dS % (∏ p∈S,p)=target)
-  (mO:ZD d7
+  (mO:ZD d8
    (aF S aD))
   (lQ:ZD dV
    (aF S aD))
-  (Nt:e6 S b (2*(a*d7))=0)
+  (Nt:e6 S b (2*(a*d8))=0)
   (Mt:e6 S b (2*(2*d*dV))=0):
   gG S b n J target a d aD
-   dS d7 dV τ ell
+   dS d8 dV τ ell
     ((aP:ℝ)/ aD -
       (dD:ℝ)/(((∏ p∈S,p):ℕ):ℝ)+
       (lift:ℝ)+β)=
    nP
     (aF S aD)
-    dS d7 dV a d
+    dS d8 dV a d
     (dO τ n)
     (c7 τ ell n)
     1 (n/(2*a)+1)
@@ -9884,7 +9885,7 @@ lemma DG
    S b n J target aD dS τ ell
     eO xW,
   KD
-   S b n a aD d7 aR ha mO Nt,
+   S b n a aD d8 aR ha mO Nt,
   Ju
    S b n d aD dV aR hd lQ Mt,
   tw
@@ -9903,28 +9904,28 @@ lemma Lb (hOMAStop1 : _root_.vX)
        i6≤g6→ g6≤N→
        ∀ bC : ℕ, 0 < bC→
         (bC:ℝ)≤ZE N^B→
-        ∀ dS d7 dV : ℕ,
+        ∀ dS d8 dV : ℕ,
          dS<bC→
-         d7<bC→
+         d8<bC→
          dV<bC→
          ZQ dS bC=1→
-         ZQ d7 bC=1→
+         ZQ d8 bC=1→
          ZQ dV bC=1→
          ∀ a d : ℕ, ∀ aP:ℤ,∀ β:ℝ,
               ‖nP
-                 bC dS d7 dV a d
+                 bC dS d8 dV a d
                  eD d9 g3 gC
                  i6 g6 aP β -
                (e5
                   eD d9 bC dS 1 aP β *
                  e5
-                  g3 gC bC d7
+                  g3 gC bC d8
                    (a:ℤ) aP β *
                  e5
                   i6 g6 bC dV
                    (-2*(d:ℤ)) aP β)‖ ≤
                iW
-                 c C N bC dS d7 dV a d
+                 c C N bC dS d8 dV a d
                  eD d9 g3 gC
                  i6 g6 aP β+
                f4 N:=by
@@ -9932,45 +9933,45 @@ lemma Lb (hOMAStop1 : _root_.vX)
   (Cu (hOMAStop1:=hOMAStop1)) B hB
  refine ⟨c,C,hc,hC,N₀,?_⟩
  intro N hN eD d9 g3 gC i6 g6
-  KY rD aaT s8 aaq rE
-  bC f7 RJ dS d7 dV
+  KY rD aaU s8 aar rE
+  bC f7 RJ dS d8 dV
   Ka LY Np
   oG mO lQ a d aP β
  let zD:=nP
-  bC dS d7 dV a d
+  bC dS d8 dV a d
   eD d9 g3 gC
   i6 g6 aP β
  let von:=AG
-  bC dS d7 dV a d
+  bC dS d8 dV a d
   eD d9 g3 gC
   i6 g6 aP β
  let smooth:=
   e5
        eD d9 bC dS 1 aP β *
    e5
-       g3 gC bC d7 (a:ℤ) aP β *
+       g3 gC bC d8 (a:ℤ) aP β *
    e5
        i6 g6 bC dV
         (-2*(d:ℤ)) aP β
- have an2:=yI N hN
+ have an1:=yI N hN
   eD d9 g3 gC i6 g6
-  KY rD aaT s8
-  aaq rE bC f7 RJ
-  dS d7 dV
+  KY rD aaU s8
+  aar rE bC f7 RJ
+  dS d8 dV
   Ka LY Np
   oG mO lQ a d aP β
- have aoP :
+ have aoO :
    ‖von - smooth‖ ≤
        iW
-        c C N bC dS d7 dV a d
+        c C N bC dS d8 dV a d
         eD d9 g3 gC
         i6 g6 aP β:=by
-  exact an2
+  exact an1
  have akm:=K3
-  bC dS d7 dV a d N
+  bC dS d8 dV a d N
    eD d9 g3 gC i6 g6
        rD s8 rE aP β
- have an3:
+ have an2:
    ‖zD - von‖ ≤f4 N:=by
   rw[norm_sub_rev]
   exact akm
@@ -9986,22 +9987,22 @@ lemma DH (hOMAStop1 :_root_.vX)
   (aR:∀ p∈S,p.Prime):
   ∃ c C : ℝ, 0 < c ∧ 0<C∧
    ∀ᶠ n : ℕ in Xn,
-    ∀ (J target a d aD dS d7 dV:ℕ)
+    ∀ (J target a d aD dS d8 dV:ℕ)
      (τ ell:ℝ),
      0<aD→aD ≤aE n→
      0<a→0<d→
      target∈fo S b J→
      dS % (∏ p∈S,p)=target→
      dS<aF S aD→
-     d7<aF S aD→
+     d8<aF S aD→
      dV<aF S aD→
      ZD dS
       (aF S aD)→
-     ZD d7
+     ZD d8
       (aF S aD)→
      ZD dV
       (aF S aD)→
-     e6 S b (2*(a*d7))=0→
+     e6 S b (2*(a*d8))=0→
      e6 S b (2*(2*d*dV))=0→
      dO τ n≤ c7 τ ell n→
      c7 τ ell n≤n→
@@ -10013,15 +10014,15 @@ lemma DH (hOMAStop1 :_root_.vX)
        dD *((L/(∏ p∈S,p):ℕ):ℤ)+lift *(L:ℤ)
       ‖gG
                S b n J target a d aD
-               dS d7 dV τ ell
+               dS d8 dV τ ell
                 ((aP:ℝ)/ aD -
                   (dD:ℝ)/(((∏ p∈S,p):ℕ):ℝ)+
                   (lift:ℝ)+β) -
               j5
-               S n a d aD dS d7 dV
+               S n a d aD dS d8 dV
                 τ ell kG β‖ ≤
        iW
-              c C n L dS d7 dV a d
+              c C n L dS d8 dV a d
               (dO τ n)
               (c7 τ ell n)
               1 (n/(2*a)+1)
@@ -10036,7 +10037,7 @@ lemma DH (hOMAStop1 :_root_.vX)
   [eventually_ge_atTop N₀,
    y5
     S aR] with n hn OQ
- intro J target a d aD dS d7 dV
+ intro J target a d aD dS d8 dV
   τ ell bR dM ha hd eO k7
   Ka LY Np
   oG mO lQ Nt Mt
@@ -10051,10 +10052,10 @@ lemma DH (hOMAStop1 :_root_.vX)
   rw [show (13:ℝ)=((13:ℕ):ℝ) by norm_num,
    Yv]
   exact OQ aD bR dM
- have ag9:1≤n/(2*a)+1:=Sd 1 _
- have afR:1≤n/(4*d)+1:=Sd 1 _
+ have ag_:1≤n/(2*a)+1:=Se 1 _
+ have afS:1≤n/(4*d)+1:=Se 1 _
  have mD:=DG
-  S b n J target a d aD dS d7 dV
+  S b n J target a d aD dS d8 dV
    τ ell aP dD lift β aR bR ha hd
    eO k7 mO lQ
        Nt Mt
@@ -10063,19 +10064,19 @@ lemma DH (hOMAStop1 :_root_.vX)
   (c7 τ ell n)
   1 (n/(2*a)+1)
   1 (n/(4*d)+1)
-  KY rD ag9 s8
-    afR rE L hL RJ
-  dS d7 dV
+  KY rD ag_ s8
+    afS rE L hL RJ
+  dS d8 dV
     Ka LY Np
     oG mO lQ a d kG β
  change
   ‖gG S b n J target a d aD
-   dS d7 dV τ ell
+   dS d8 dV τ ell
        ((aP:ℝ)/ aD -
          (dD:ℝ)/(((∏ p∈S,p):ℕ):ℝ)+
          (lift:ℝ)+β) -
    j5
-       S n a d aD dS d7 dV
+       S n a d aD dS d8 dV
         τ ell kG β‖ ≤_
  rw[mD]
  exact LZ
@@ -10113,29 +10114,29 @@ lemma CH
  obtain ⟨jV,BK⟩:=ZB.mp hv
  obtain ⟨iQ,o3⟩:=ZH.mp jV
  obtain ⟨dK,nO⟩:=ZH.mp o3
- have afS:=JK
+ have afT:=JK
   a n v.1 ha iQ
- have ae7:=
+ have ae8:=
   (rF
     τ ell n v.2.2 k_.le j3.le).mp nO
  have ane:5*(a*v.1)≤n:=by
   have qU:(5:ℝ)*(a*v.1:ℕ)≤n:=by
-   nlinarith[afS.2]
+   nlinarith[afT.2]
   exact_mod_cast qU
  have anf:10*v.2.2≤n:=by
   have qU:(10:ℝ)*v.2.2≤n:=by
    have ajZ:=
     mul_le_mul_of_nonneg_right jG.le
        (show (0:ℝ)≤n by positivity)
-   nlinarith[ae7.2]
+   nlinarith[ae8.2]
   exact_mod_cast qU
- have ah3:2*(a*v.1)≤n:=by omega
- have afT:4*d*v.2.1≤n:=by
+ have ah4:2*(a*v.1)≤n:=by omega
+ have afU:4*d*v.2.1≤n:=by
   nlinarith[BK]
- have aek:0<v.1:=by
+ have ael:0<v.1:=by
   have h:=(Zv.mp iQ).1
   omega
- have acV:0<v.2.1:=
+ have acW:0<v.2.1:=
   (Zv.mp dK).1
  unfold dN
  apply ZB.mpr
@@ -10143,17 +10144,17 @@ lemma CH
   ZH.mpr ⟨?_,nO⟩⟩,BK⟩
  · unfold cW
    apply Zv.mpr
-   refine ⟨aek,?_⟩
+   refine ⟨ael,?_⟩
    have pC:v.1≤n/(2*a):=by
     apply (Zt (by omega)).mpr
-    nlinarith[ah3]
+    nlinarith[ah4]
    omega
  · unfold cP
    apply Zv.mpr
-   refine ⟨acV,?_⟩
+   refine ⟨acW,?_⟩
    have pC:v.2.1≤n/(4*d):=by
     apply (Zt (by omega)).mpr
-    nlinarith[afT]
+    nlinarith[afU]
    omega
 lemma Bp
   (a d:ℕ) (τ ell:ℝ)
@@ -10201,25 +10202,25 @@ lemma Fp
   1 (n/(4*d)+1)
   a d
 def jh
-  (bC dS d7 dV a d:ℕ)
+  (bC dS d8 dV a d:ℕ)
   (kG:ℤ):ℂ:=
  GoldbachChain.e
    ((dS:ℝ)*kG/bC)*
   GoldbachChain.e
-   (((a:ℝ)*d7)*kG/bC)*
+   (((a:ℝ)*d8)*kG/bC)*
   GoldbachChain.e
    ((((-2*(d:ℤ):ℤ):ℝ)*dV)*
      kG/bC)
 lemma Fv
   (S:Finset ℕ)
-  (n a d aD dS d7 dV:ℕ)
+  (n a d aD dS d8 dV:ℕ)
   (τ ell:ℝ) (kG:ℤ) (β:ℝ):
   j5
-    S n a d aD dS d7 dV
+    S n a d aD dS d8 dV
     τ ell kG β=
    jh
      (aF S aD)
-     dS d7 dV a d kG*
+     dS d8 dV a d kG*
     (1 /((aF S aD).totient:ℂ))^3*
       b6 a d n τ ell β:=by
  unfold j5
@@ -10229,7 +10230,7 @@ lemma Fv
   c_
   cW
   cP
- simp only[U5,one_mul,Zw]
+ simp only[U6,one_mul,Zw]
  ring
 lemma Jv
   (cw bD aD:ℕ)
@@ -10238,7 +10239,7 @@ lemma Jv
     aP dD)).toReal=
      2/((aD:ℝ)*(bD +1)):=by
  unfold dL
- rw[U3,ENNReal.toReal_ofReal (by positivity)]
+ rw[U4,ENNReal.toReal_ofReal (by positivity)]
  ring
 lemma CJ
   (cw bD aD:ℕ)
@@ -10259,7 +10260,7 @@ lemma CJ
        aP dD)).toReal:=by
     apply ENNReal.toReal_mono _ ai7
     unfold dL
-    rw[U3]
+    rw[U4]
     exact ENNReal.ofReal_ne_top
   _ =_:=Jv
     cw bD aD aP dD
@@ -10285,11 +10286,11 @@ lemma oO
  have DJ:
    (0:ℝ)< (bZ lower n:ℝ)+1:=by
   positivity
- have ag_:
+ have aha:
    (n :ℝ)/((bZ lower n:ℝ)+1)≤
        (aE n:ℝ)/κ:=by
   exact_mod_cast Ku
- have aaH:=
+ have aaI:=
   CJ
    cw (bZ lower n)
    aD aP dD
@@ -10299,13 +10300,13 @@ lemma oO
        aP dD∩ZR (0:ℝ) 1)).toReal*n≤
     (2 /((aD:ℝ)*
        (bZ lower n+1)))*n:=by
-       exact mul_le_mul_of_nonneg_right aaH (by positivity)
+       exact mul_le_mul_of_nonneg_right aaI (by positivity)
   _ = (2 /(aD:ℝ))*
         ((n:ℝ)/(bZ lower n+1)):=by
     field_simp[ne_of_gt Dh,ne_of_gt DJ]
   _ ≤ (2 /(aD:ℝ))*
         ((aE n:ℝ)/κ):=by
-    exact mul_le_mul_of_nonneg_left ag_ (by positivity)
+    exact mul_le_mul_of_nonneg_left aha (by positivity)
   _ = 2 *(aE n:ℝ)/
         (κ*aD):=by ring
 end Erdos689
@@ -10325,10 +10326,10 @@ lemma Lz
    (fun _=>1) b7 β‖ ≤
      B9 (upper - lower)
       ((b7:ℝ)*β):=by
- have aha:=GoldbachChain.MinSum.aay
+ have ahb:=GoldbachChain.MinSum.aaz
   ((b7:ℝ)*β) lower upper
  unfold aO B9
- simpa only[one_mul,mul_one,X7,mul_comm,Sh] using aha
+ simpa only[one_mul,mul_one,X7,mul_comm,Sj] using ahb
 lemma M7
   (δ β:ℝ) (hδ:0<δ)
   (jZ:δ≤β) (jO:β≤1 - δ):
@@ -10348,13 +10349,13 @@ lemma OT
   ‖aO
    (c_ τ ell n)
    (fun _=>1) 1 β‖ ≤1/(2*δ):=by
- have ah4:=M7
+ have ah5:=M7
   δ β hδ hβ.1 hβ.2
- have Sm:β - (round β:ℝ)≠0:=by
+ have Sz:β - (round β:ℝ)≠0:=by
   intro iO
-  rw[iO,abs_zero]at ah4
+  rw[iO,abs_zero]at ah5
   linarith
- have aha:=Lz
+ have ahb:=Lz
   (dO τ n)
   (c7 τ ell n) 1 β
  change
@@ -10362,11 +10363,11 @@ lemma OT
    (ZJ (dO τ n)
      (c7 τ ell n))
    (fun _=>1) 1 β‖ ≤_
- rw [B9,U5,one_mul,
-  if_neg Sm]at aha
+ rw [B9,U6,one_mul,
+  if_neg Sz]at ahb
  calc
   _ ≤1/(2* |β - (round β:ℝ)|):=
-   aha.trans (min_le_right _ _)
+   ahb.trans (min_le_right _ _)
   _ ≤1/(2*δ):=by
    gcongr
 lemma Lc
@@ -10421,13 +10422,13 @@ lemma Lc
   dsimp[je]
   rw[zE _ _ _ C8]
   simp
- have Sj:
+ have Sl:
    (∫ β in (0:ℝ)..1, ‖jN β‖ ^2)=
      ((cP d n).card:ℝ):=by
   dsimp[jN]
   rw[zE _ _ _ Qr]
   simp
- rw[O7,Sj]at OI
+ rw[O7,Sl]at OI
  exact OI
 lemma Gw
   (a d n:ℕ) (τ ell δ:ℝ)
@@ -10480,8 +10481,8 @@ lemma qN
   (lower :ℕ→ℕ) (a d n aD:ℕ) (τ ell:ℝ)
   (ha:0<a) (hd:0<d)
   (hn:0<n) (bR:0<aD)
-  (acW:0<aE n)
-  (ae8:aE n≤n)
+  (acX:0<aE n)
+  (ae9:aE n≤n)
   (kM:lower n≤n):
   ‖∫ β in Zy
     (cO lower n aD)
@@ -10494,8 +10495,8 @@ lemma qN
  have Dh:(0:ℝ)<aD:=by
   exact_mod_cast bR
  have DJ:(0:ℝ)<aE n:=by
-  exact_mod_cast acW
- have acX:
+  exact_mod_cast acX
+ have acY:
    (0:ℝ)< (bZ lower n:ℝ)+1:=by
   positivity
  have hδ:0<δ:=by
@@ -10503,13 +10504,13 @@ lemma qN
   positivity
  have OU:=Gw
   a d n τ ell δ ha hd hδ
- have ahb:=Fw
-  lower n kM ae8
- have ae9 :
+ have ahc:=Fw
+  lower n kM ae9
+ have ae_ :
    (aE n:ℝ)*
          ((bZ lower n:ℝ)+1)≤
     2*(n:ℝ):=by
-  exact_mod_cast ahb
+  exact_mod_cast ahc
  change
   ‖∫ β in Zy δ (1 - δ),
    b6 a d n τ ell β‖ /
@@ -10524,20 +10525,20 @@ lemma qN
    field_simp
   _ ≤ (aD:ℝ)/(aE n:ℝ):=by
    apply (div_le_div_iff₀ (by positivity) DJ).mpr
-   nlinarith[mul_le_mul_of_nonneg_left ae9
+   nlinarith[mul_le_mul_of_nonneg_left ae_
     (le_of_lt Dh)]
 lemma oN:
   ∀ᶠ n:ℕ in atTop,aE n≤n:=by
  have Bn:
    ∀ᶠ n:ℕ in atTop,(1:ℝ)*n≤((fun m:ℕ=>m) n:ℝ):=
   Eventually.of_forall (fun _=>by simp)
- have acO:=
+ have acP:=
   mC
    (fun n:ℕ=>n) 1 (by norm_num) Bn 1 (by norm_num)
- filter_upwards [acO] with n hn
+ filter_upwards [acP] with n hn
  have Ri:aE n≤
    aE n^3:=
-  SZ (by norm_num) _
+  Sa (by norm_num) _
  exact Ri.trans (by simpa using hn)
 lemma qI
   (lower :ℕ→ℕ)
@@ -10559,22 +10560,22 @@ lemma qI
    oN,
    kM] with n hn n9 Ku jO
  intro aD bR Mv
- have ad2:(0:ℝ)<c8 n:=by
+ have ad3:(0:ℝ)<c8 n:=by
   exact_mod_cast n9
  have dM:0<aE n:=by
   unfold aE
   positivity
- have aaU:=qN
+ have aaV:=qN
   lower a d n aD τ ell ha hd hn bR
   dM Ku jO
- have ahc:(aD:ℝ)≤
+ have ahd:(aD:ℝ)≤
    (c8 n:ℝ)^6:=by
   exact_mod_cast Mv
  calc
-  _≤(aD:ℝ)/(aE n:ℝ):=aaU
+  _≤(aD:ℝ)/(aE n:ℝ):=aaV
   _ ≤ (c8 n:ℝ)^6/
        (aE n:ℝ):=by
-   exact div_le_div_of_nonneg_right ahc (by positivity)
+   exact div_le_div_of_nonneg_right ahd (by positivity)
   _ =1/(c8 n:ℝ)^6:=by
    unfold aE
    push_cast
@@ -10626,10 +10627,10 @@ lemma Er
     Fy * ‖aW
      b8 aD‖ :=by
   intro aD bR
-  have an4:1≤aD ∧
+  have an3:1≤aD ∧
     aD ≤ c8 n^6:=
    ZK.mp bR
-  have OU:=Mv aD (by omega) an4.2
+  have OU:=Mv aD (by omega) an3.2
   dsimp[term,Fy]
   rw[YN,Yk]
   calc
@@ -10733,11 +10734,11 @@ lemma q7
  have hG:0<G:=Nat.gcd_pos_of_pos_right aV bR
  have s7:aD ∣L:=
   Wa aD aV
- have ah5:G∣aV:=Xz aV aD
+ have ah6:G∣aV:=Xz aV aD
  have ai8:aD *(L/ aD)=L:=
   Zb s7
  have ai9:G*(aV/G)=aV:=
-  Zb ah5
+  Zb ah6
  have jV:G*L=aD *aV:=by
   simpa[G,L,WG] using
    (Nat.gcd_mul_lcm aD aV)
@@ -10751,10 +10752,10 @@ lemma q7
    _=aD *aV:=jV
    _=aD *(G*(aV/G)):=by rw[ai9]
    _=(aD *G)*(aV/G):=by ring
- have aby:L/ aD =aV/G:=
-  UO (YW bR hG) nW
+ have abz:L/ aD =aV/G:=
+  UQ (YW bR hG) nW
  change ZD (L/ aD) aD
- rw[aby]
+ rw[abz]
  exact Vd Ac bR.ne'
 lemma po
   (aV aD p:ℕ)
@@ -10764,25 +10765,25 @@ lemma po
   (qy:p^2∣aD):
   p∣XZ aD aV/ aV:=by
  let L:=XZ aD aV
- have aaj:aV∣L:=
-  SK aD aV
- have aak:p^2∣L:=dvd_trans qy
+ have aak:aV∣L:=
+  SM aD aV
+ have aal:p^2∣L:=dvd_trans qy
   (Wa aD aV)
- have ahd:aV/p∣L:=
-  dvd_trans (VQ oz) aaj
+ have ahe:aV/p∣L:=
+  dvd_trans (VQ oz) aak
  have cI:ZD (aV/p) p:=by
   have h:=Vd
    Ac hp.ne_zero
-  simpa[SP oz] using h
- have ael:ZD (p^2) (aV/p):=
+  simpa[SU oz] using h
+ have aem:ZD (p^2) (aV/p):=
   (cI.pow_right 2).symm
  have jV:p^2*(aV/p)∣L:=
-  ael.mul_dvd_of_dvd_of_dvd aak ahd
+  aem.mul_dvd_of_dvd_of_dvd aal ahe
  have OV:p*(aV/p)=aV:=
   Zb oz
  have PI:p^2*(aV/p)=p*aV:=by
   rw[pow_two,X7,OV]
- apply (Yw aaj).mpr
+ apply (Yw aak).mpr
  simpa[PI,XN] using jV
 lemma Ea
   (aV aD p aP:ℕ)
@@ -10802,44 +10803,44 @@ lemma Ea
  let L:=XZ aD aV
  have Nu:p∣aD:=
   dvd_trans (by simp:p∣p^2) qy
- have afU:¬ p∣aP:=by
+ have afV:¬ p∣aP:=by
   have cI:= fG.coprime_dvd_right Nu
   exact hp.coprime_iff_not_dvd.mp cI.symm
- have aem:ZD (L/ aD) aD:=
+ have aen:ZD (L/ aD) aD:=
   q7
    aV aD Ac bR
  have ako:¬ p∣L/ aD:=by
-  have cI:=aem.coprime_dvd_right Nu
+  have cI:=aen.coprime_dvd_right Nu
   exact hp.coprime_iff_not_dvd.mp cI.symm
- have aen:p∣L/ aV:=
+ have aeo:p∣L/ aV:=
   po
    aV aD p hp Ac oz qy
  have ai_:p∣L:=dvd_trans Nu
   (Wa aD aV)
- have acp:(p:ℤ)∣((L/ aV:ℕ):ℤ):=
-  Xm.mpr aen
- have afV:(p:ℤ)∣(L:ℤ):=
+ have acq:(p:ℤ)∣((L/ aV:ℕ):ℤ):=
+  Xm.mpr aeo
+ have afW:(p:ℤ)∣(L:ℤ):=
   Xm.mpr ai_
  have pJ:(p:ℤ)∣dD *((L/ aV:ℕ):ℤ):=
-  dvd_mul_of_dvd_right acp dD
- have aeJ:(p:ℤ)∣lift *(L:ℤ):=
-  dvd_mul_of_dvd_right afV lift
+  dvd_mul_of_dvd_right acq dD
+ have aeK:(p:ℤ)∣lift *(L:ℤ):=
+  dvd_mul_of_dvd_right afW lift
  intro lW
  have ko : (p:ℤ)∣
    (aP:ℤ)*((L/ aD:ℕ):ℤ):=by
-  have ah6 :
+  have ah7 :
     (aP : ℤ)*((L/ aD:ℕ):ℤ)=
         ((aP :ℤ)*((L/ aD:ℕ):ℤ) -
            dD *((L/ aV:ℕ):ℤ)+
            lift *(L:ℤ))+
           dD *((L/ aV:ℕ):ℤ) - lift *(L:ℤ):=by
    ring
-  rw[ah6]
-  exact dvd_sub (dvd_add lW pJ) aeJ
+  rw[ah7]
+  exact dvd_sub (dvd_add lW pJ) aeK
  have Db:p∣aP*(L/ aD):=by
   exact_mod_cast ko
  rcases hp.dvd_mul.mp Db with ko | kA
- · exact afU ko
+ · exact afV ko
  · exact ako kA
 end Erdos689
 end
@@ -10897,7 +10898,7 @@ lemma J4
    ((iw S aD).filter
      (kd
        S b target a d aD)).card≤_
-  exact Uh _ _
+  exact Uj _ _
  rw[Eb]at PX
  exact PX.trans
   (xh
@@ -11049,12 +11050,12 @@ lemma I8 (hOMAStop1 :_root_.vX)
   _ ≤ ∑ bF ∈ Rz,error bF:=by
      apply ZP
      intro bF k5
-     have acq :
+     have acr :
         bF ∈ (iw S aD).filter
            (kd
              S b target a d aD):=by
       simpa[Rz,cE] using k5
-     have nU:=(ZB.mp acq)
+     have nU:=(ZB.mp acr)
      have Ql:=ZH.mp nU.1
      have LQ:=ZH.mp Ql.2
      have nO:bF.1<L:=ZI.mp Ql.1
@@ -11155,7 +11156,7 @@ lemma DM
    push_cast
    ring
   rw [Io, ← GoldbachChain.LH,
-   GoldbachChain.MinorArc.aaL,mul_one,
+   GoldbachChain.MinorArc.aaM,mul_one,
    ← GoldbachChain.LH]
  calc
   (∑ dD ∈ ZC aV,
@@ -11221,19 +11222,19 @@ lemma qv
                  aP)/ aD):=by
  classical
  let W:=∏ p∈S,p
- let aal:= cE
+ let aam:= cE
   S b target a d aD
  have hW:0<W:=ZL fun p hp=> (aR p hp).pos
  change
   (∑ dD ∈ Finset.range W,
-    ∑ bF ∈ aal,
+    ∑ bF ∈ aam,
      c5 bF *
       dH
            bF.1 bF.2.1 bF.2.2 a d
            ((aP:ℝ)/ aD -
              (dD:ℝ)/W+(M8:ℝ)))=
     (W : ℂ) *
-     ∑ bF ∈ aal.filter
+     ∑ bF ∈ aam.filter
          (fun bF=>
            (a *bF.2.1+bF.1) % W=
              (2*d*bF.2.2) % W),
@@ -11278,8 +11279,8 @@ lemma Oa
   (fun pair _=>pair.1+kq*pair.2)
  · intro pair LI
    obtain ⟨hu,hj⟩:=ZH.mp LI
-   have aov:=ZI.mp hu
-   have ah7:=ZI.mp hj
+   have aou:=ZI.mp hu
+   have ah8:=ZI.mp hj
    apply ZI.mpr
    calc
     pair.1+kq*pair.2<kq+kq*pair.2:=by omega
@@ -11295,7 +11296,7 @@ lemma Oa
     simpa[XK,Zo akq,
      Zo akr] using pD
    have kA:x.2=y.2:=by
-    apply UO IE
+    apply UQ IE
     apply Nat.add_left_cancel (n:=x.1)
     simpa[ko] using nW
    exact XQ ko kA
@@ -11346,8 +11347,8 @@ lemma Nv
     (((b7:ℝ)*(u+kq*j))/(kq*p))=
    GoldbachChain.e (((b7:ℝ)*u)/(kq*p))*
     GoldbachChain.e (((b7:ℝ)*j)/p):=by
- have aow:(kq:ℝ)≠0:=by exact_mod_cast IE.ne'
- have aox:(p:ℝ)≠0:=by exact_mod_cast hp.ne'
+ have aov:(kq:ℝ)≠0:=by exact_mod_cast IE.ne'
+ have aow:(p:ℝ)≠0:=by exact_mod_cast hp.ne'
  rw[GoldbachChain.LH]
  congr 1
  field_simp
@@ -11367,17 +11368,17 @@ lemma qo
      GoldbachChain.e (((b7:ℝ)*t)/bC))=0:=by
  classical
  let kq:=bC/p
- have abz:p∣bC:=
+ have abA:p∣bC:=
   dvd_trans (by simp:p∣p^2) qy
  have vk:kq*p=bC:=by
   simpa[kq,XN] using
-   (Zb abz)
+   (Zb abA)
  have IE:0<kq:=by
   apply Xl
-  · exact YS f7 abz
+  · exact YS f7 abA
   · exact hp.pos
  have aks:p∣kq:=by
-  apply (Yw abz).mpr
+  apply (Yw abA).mpr
   simpa[pow_two] using qy
  have Km:
    (∑ j∈ZC p,
@@ -11391,7 +11392,7 @@ lemma qo
  apply Y1
  intro u hu
  have akt:u<kq:=ZI.mp hu
- have acY (j:ℕ):
+ have acZ (j:ℕ):
    (u+kq*j) % aV=u % aV:=
   G7
    aV kq u j aR
@@ -11414,9 +11415,9 @@ lemma qo
            GoldbachChain.e
             (((b7:ℝ)*u)/(kq*p)))*
            GoldbachChain.e (((b7:ℝ)*j)/p):=by
-    have ah7:=ZI.mp hj
-    rw[if_pos (by simpa[acY j,qA j] using n9)]
-    rw [PY u akt j ah7,
+    have ah8:=ZI.mp hj
+    rw[if_pos (by simpa[acZ j,qA j] using n9)]
+    rw [PY u akt j ah8,
        Nv
         kq p u j b7 IE hp.pos]
     ring
@@ -11439,7 +11440,7 @@ lemma qo
  · apply Y1
    intro j hj
    rw[if_neg]
-   simpa[acY j,qA j] using n9
+   simpa[acZ j,qA j] using n9
 lemma wD
   (S:Finset ℕ)
   (aD p aP target:ℕ)
@@ -11476,22 +11477,22 @@ lemma wD
  have hp:p.Prime:=aR p oz
  have hL:0<L:=lH
   S aD bR aR
- have ae_:Squarefree W:=
+ have afa:Squarefree W:=
   Sieve.qH S aR
  have QN:p∣W:=
   Z6 (fun s:ℕ=>s) oz
  have s7:aD ∣L:=
-  (d5 S aD).1
- have aa0:W∣L:=
-  (d5 S aD).2
- have aak:p^2∣L:=dvd_trans qy s7
+  (d6 S aD).1
+ have aa1:W∣L:=
+  (d6 S aD).2
+ have aal:p^2∣L:=dvd_trans qy s7
  have hpL:p∣L:=
-  dvd_trans (by simp:p∣p^2) aak
+  dvd_trans (by simp:p∣p^2) aal
  have alF:p∣L/W:=
   po
-   W aD p hp ae_ QN qy
+   W aD p hp afa QN qy
  have jV:W*p∣L:=
-  (Yw aa0).mp alF
+  (Yw aa1).mp alF
  have aku:W∣L/p:=by
   apply (Yw hpL).mpr
   simpa[XN] using jV
@@ -11499,13 +11500,13 @@ lemma wD
    (aP:ℤ)*((L/ aD:ℕ):ℤ) -
     dD *((L/W:ℕ):ℤ)+lift *(L:ℤ):=
   Ea
-   W aD p aP dD lift hp ae_
+   W aD p aP dD lift hp afa
     bR QN qy fG
  exact qo
   W L p target
    ((aP:ℤ)*((L/ aD:ℕ):ℤ) -
      dD *((L/W:ℕ):ℤ)+lift *(L:ℤ))
-   c5 hp hL aak aku hnot PY
+   c5 hp hL aal aku hnot PY
 lemma Cc
   (S:Finset ℕ)
   (aD p aP target:ℕ)
@@ -11553,7 +11554,7 @@ lemma I9
    (fun k=> ((ZA k:ℝ):ℂ))
    1 α=0:=by
  classical
- have S6 :
+ have S7 :
    ((e7 S b n J target τ ell).filter
      (fun t=>t % aF S aD =
        residue))= ∅ :=by
@@ -11563,9 +11564,9 @@ lemma I9
    (Jt
      S b n J target aD residue t τ ell).mp ht
   have k7:=YI t
-   (d5 S aD).2
+   (d6 S aD).2
   exact Nw (by simpa[jI,eO] using k7)
- simp[S6,aO]
+ simp[S7,aO]
 lemma KG
   (S:Finset ℕ) (b:ℕ→ℕ)
   (n a aD residue:ℕ) (α:ℝ)
@@ -11577,23 +11578,23 @@ lemma KG
    (fun k=> ((ZA k:ℝ):ℂ))
    (a:ℤ) α=0:=by
  classical
- have S6 :
+ have S7 :
    ((f6 S b n a).filter
      (fun t=>t % aF S aD =
        residue))= ∅ :=by
   apply Yn.mp
   rintro ⟨t,ht⟩
-  obtain ⟨_,_,_,_,ahe,jI⟩:=
+  obtain ⟨_,_,_,_,ahf,jI⟩:=
    (JX
      S b n a aD residue t).mp ht
-  have ahf:= oB
+  have ahg:= oB
    S b aD (2*a) t
-  have afa:
+  have afb:
     e6 S b (2*(a*t))=
      e6 S b (2*(a*residue)):=by
-   simpa[VJ,jI] using ahf
-  exact Nw (afa▸ahe)
- simp[S6,aO]
+   simpa[VJ,jI] using ahg
+  exact Nw (afb▸ahf)
+ simp[S7,aO]
 lemma Jw
   (S:Finset ℕ) (b:ℕ→ℕ)
   (n d aD residue:ℕ) (α:ℝ)
@@ -11605,32 +11606,32 @@ lemma Jw
    (fun k=> ((ZA k:ℝ):ℂ))
    (-2*(d:ℤ)) α=0:=by
  classical
- have S6 :
+ have S7 :
    ((e9 S b n d).filter
      (fun t=>t % aF S aD =
        residue))= ∅ :=by
   apply Yn.mp
   rintro ⟨t,ht⟩
-  obtain ⟨_,_,_,_,ahe,jI⟩:=
+  obtain ⟨_,_,_,_,ahf,jI⟩:=
    (I7
      S b n d aD residue t).mp ht
-  have ahf:= oB
+  have ahg:= oB
    S b aD (2*(2*d)) t
-  have afa:
+  have afb:
     e6 S b (2*(2*d*t))=
      e6 S b (2*(2*d*residue)):=by
-   simpa[VJ,jI] using ahf
-  exact Nw (afa▸ahe)
- simp[S6,aO]
+   simpa[VJ,jI] using ahg
+  exact Nw (afb▸ahf)
+ simp[S7,aO]
 lemma nC
   (S iG:Finset ℕ) (aD residue n:ℕ)
   (b7:ℤ) (α:ℝ)
   (bR:0<aD)
   (aR:∀ p∈S,p.Prime)
   (wJ:iG⊆ZS 0 n)
-  (aaC:∀ p∈iG,p.Prime)
+  (aaD:∀ p∈iG,p.Prime)
   (f8:∀ p∈iG,p∉S)
-  (acr :¬ ZD residue
+  (acs:¬ ZD residue
    (aF S aD)):
   ‖aO
    (iG.filter fun t=>
@@ -11641,19 +11642,19 @@ lemma nC
  classical
  let L:=aF S aD
  let cell:=iG.filter fun t=>t % L=residue
- have aaN:
+ have aaO:
    cell⊆iG.filter fun p=> ¬ ZD p L:=by
   intro p hp
-  obtain ⟨aa1,ah8⟩:=ZB.mp hp
+  obtain ⟨aa2,ah9⟩:=ZB.mp hp
   apply ZB.mpr
-  refine ⟨aa1,?_⟩
+  refine ⟨aa2,?_⟩
   intro qA
   have pD:=(Zn p L).mpr qA
-  exact acr (by simpa[L,ah8] using pD)
+  exact acs (by simpa[L,ah9] using pD)
  have u9:cell.card≤aD.primeFactors.card:=
-  (Finset.card_le_card aaN).trans
+  (Finset.card_le_card aaO).trans
     (Fn
-      S iG aD bR aR aaC f8)
+      S iG aD bR aR aaD f8)
  have JN:0≤ZE (n:ℝ):=Zz n
  change ‖aO cell
   (fun k=> ((ZA k:ℝ):ℂ))
@@ -11686,12 +11687,12 @@ lemma nC
 lemma J5
   (aD:ℕ) (bR:0<aD):
   aD.primeFactors.card≤aD:=by
- have aaN:aD.primeFactors⊆ZM 1 aD:=by
+ have aaO:aD.primeFactors⊆ZM 1 aD:=by
   intro p hp
   obtain ⟨iE,IZ,_⟩:=X5.mp hp
   exact ZK.mpr
    ⟨iE.pos,YS bR IZ⟩
- simpa using YV aaN
+ simpa using YV aaO
 lemma Fz
   (S:Finset ℕ) (b:ℕ→ℕ)
   (n J target:ℕ) (τ ell:ℝ)
@@ -11773,71 +11774,71 @@ lemma Mw
  by_cases iO:jc*left *right=0
  · rw[iO,norm_zero]
    positivity
- have ah9:=(mul_ne_zero_iff.mp iO)
- have ko:=(mul_ne_zero_iff.mp ah9.1)
+ have ah_:=(mul_ne_zero_iff.mp iO)
+ have ko:=(mul_ne_zero_iff.mp ah_.1)
  have ajb:jc≠0:=ko.1
  have akv:left≠0:=ko.2
- have ajc:right≠0:=ah9.2
+ have ajc:right≠0:=ah_.2
  have k7:bF.1 % (∏ p∈S,p)=target:=by
   by_contra LO
   exact ajb
     (I9
       S b n J target aD bF.1 τ ell α LO)
- have ah_:e6 S b (2*(a*bF.2.1))=0:=by
+ have aia:e6 S b (2*(a*bF.2.1))=0:=by
   by_contra LO
   exact akv
     (KG
       S b n a aD bF.2.1 α LO)
- have ahg:
+ have ahh:
     e6 S b (2*(2*d*bF.2.2))=0:=by
   by_contra LO
   exact ajc
     (Jw
       S b n d aD bF.2.2 α LO)
- have acq :
+ have acr :
     bF ∈ (iw S aD).filter
      (fun t=>
        ¬ kd S b target a d aD t):=by
    simpa[jt] using k5
- have hnot:=(ZB.mp acq).2
- have acr :
+ have hnot:=(ZB.mp acr).2
+ have acs:
     ¬ (ZD bF.1 L∧
      ZD bF.2.1 L∧ZD bF.2.2 L):=by
-  intro afb
+  intro afc
   apply hnot
-  exact ⟨k7,afb.1,afb.2.1,afb.2.2,
-    ah_,ahg⟩
- obtain ⟨abA,afW,aeo⟩:=
+  exact ⟨k7,afc.1,afc.2.1,afc.2.2,
+    aia,ahh⟩
+ obtain ⟨abB,afX,aep⟩:=
    Fz
     S b n J target τ ell jO
- obtain ⟨ab5,ahh,afc,
-   abB, afX,aep⟩:=
+ obtain ⟨ab6,ahi,afd,
+   abC, afY,aer⟩:=
     FH
      S b n a d
- have ab6: ‖jc‖ ≤(n:ℝ)*ZE n:=
+ have ab7: ‖jc‖ ≤(n:ℝ)*ZE n:=
    jX
     ((e7 S b n J target τ ell).filter
       (fun t=>t % L=bF.1)) n
-      (fun t ht=>abA (Yr t ht)) 1 α
- have acZ : ‖left‖ ≤(n:ℝ)*ZE n:=
+      (fun t ht=>abB (Yr t ht)) 1 α
+ have ac0 : ‖left‖ ≤(n:ℝ)*ZE n:=
    jX
     ((f6 S b n a).filter
       (fun t=>t % L=bF.2.1)) n
-      (fun t ht=>ab5 (Yr t ht))
+      (fun t ht=>ab6 (Yr t ht))
         (a:ℤ) α
- have ab7 : ‖right‖ ≤(n:ℝ)*ZE n:=
+ have ab8 : ‖right‖ ≤(n:ℝ)*ZE n:=
    jX
     ((e9 S b n d).filter
       (fun t=>t % L=bF.2.2)) n
-      (fun t ht=>abB (Yr t ht))
+      (fun t ht=>abC (Yr t ht))
         (-2*(d:ℤ)) α
- rcases not_and_or.mp acr with oG | o3
+ rcases not_and_or.mp acs with oG | o3
  · have KI :
      ‖jc‖ ≤(aD.primeFactors.card:ℝ)*ZE n:=
     nC
      S (e7 S b n J target τ ell)
       aD bF.1 n 1 α bR aR
-      abA afW aeo oG
+      abB afX aep oG
    rw[YN,YN]
    calc
     ‖jc‖ * ‖left‖ * ‖right‖ ≤
@@ -11851,7 +11852,7 @@ lemma Mw
       nC
        S (f6 S b n a)
         aD bF.2.1 n (a:ℤ) α bR aR
-        ab5 ahh afc mO
+        ab6 ahi afd mO
      rw[YN,YN]
      calc
       ‖jc‖ * ‖left‖ * ‖right‖ ≤
@@ -11865,8 +11866,8 @@ lemma Mw
       nC
        S (e9 S b n d)
         aD bF.2.2 n (-2*(d:ℤ)) α
-        bR aR abB afX
-        aep lQ
+        bR aR abC afY
+        aer lQ
      rw[YN,YN]
      calc
       ‖jc‖ * ‖left‖ * ‖right‖ ≤
@@ -11905,7 +11906,7 @@ lemma M9
     ((iw S aD).filter
       (fun t=> ¬ kd
         S b target a d aD t)).card≤_
-   exact Uh _ _
+   exact Uj _ _
   simpa[Eb] using PX
  change
   ‖∑ bF∈O9,gG
@@ -11971,11 +11972,11 @@ lemma CQ
   (Zl fun n=>by positivity) _ n9
  filter_upwards [eventually_ge_atTop (1:ℕ)] with n hn
  have ajd:1≤YZ n:=Nat.sqrt_pos.mpr (by omega)
- have aoQ:(1:ℝ)≤(YZ n:ℝ):=by exact_mod_cast ajd
- have aoy:(1:ℝ)≤(Yo 2 n:ℝ)+1:=by
+ have aoP:(1:ℝ)≤(YZ n:ℝ):=by exact_mod_cast ajd
+ have aox:(1:ℝ)≤(Yo 2 n:ℝ)+1:=by
   nlinarith[Yc (α:=ℝ) (Yo 2 n)]
  have JN:0≤ZE (n:ℝ):=Zz n
- have an5:
+ have an4:
    (n :ℝ)*ZE (n:ℝ)^3≤
     dW n:=by
   unfold dW
@@ -11988,7 +11989,7 @@ lemma CQ
      ((Yo 2 n:ℝ)+1)*ZE (n:ℝ)^3:=by
     gcongr
  exact mul_le_mul_of_nonneg_left
-  (div_le_div_of_nonneg_right an5 (Yb (n:ℝ)))
+  (div_le_div_of_nonneg_right an4 (Yb (n:ℝ)))
     (by positivity)
 lemma vO
   (S:Finset ℕ) (κ:ℝ) (tj:0<κ):
@@ -12308,7 +12309,7 @@ def J6 : Prop :=
    0 < τ → 0 < ell→τ+ell<1/10→
      ∀ᶠ n : ℕ in atTop,
       ∀ residue∈fo S b J,
-           c * d6 S b residue *
+           c * d7 S b residue *
              ell*(n:ℝ)^2≤
             gN S b n J residue
              (aE n)
@@ -12326,9 +12327,9 @@ lemma Cd:
     [sw S b J τ ell aR k_ j3 jG,
      oR
          S b J τ ell (fun s hs=> (aR s hs).1) k_]
-     with n gT abC
+     with n gT abD
    intro residue jI
-   rw[← abC residue]
+   rw[← abD residue]
    exact gT residue jI
  · rintro ⟨c,hc,sw⟩
    refine ⟨c,hc,?_⟩
@@ -12337,9 +12338,9 @@ lemma Cd:
     [sw S b J τ ell aR k_ j3 jG,
      oR
          S b J τ ell (fun s hs=> (aR s hs).1) k_]
-     with n gT abC
+     with n gT abD
    intro residue jI
-   rw[abC residue]
+   rw[abD residue]
    exact gT residue jI
 end Erdos689
 end
@@ -12438,7 +12439,7 @@ lemma KM
   (jG:τ+ell< (1:ℝ)/10):
   ∀ᶠ n : ℕ in atTop,
     ∀ target ∈fo S b J,
-     d6 S b target *
+     d7 S b target *
        ell*(n:ℝ)^2/160≤
       fF
         S b n target τ ell/
@@ -12449,7 +12450,7 @@ lemma KM
   ZL fun p hp=> (aR p hp).1.pos
  have gT (a:ℕ) (ha:a∈W.divisors):0<a:=
   Za (Zi.mp ha).1 hW
- have ahi :
+ have ahj :
    ∀ᶠ n : ℕ in atTop,
     ∀ a ∈ W.divisors,∀ d∈W.divisors,
      ell * (n:ℝ)^2/160≤
@@ -12465,7 +12466,7 @@ lemma KM
   intro d hd
   exact KJ
    a d τ ell (gT a ha) (gT d hd) k_ j3 jG
- filter_upwards [ahi] with n hn
+ filter_upwards [ahj] with n hn
  intro target eO
  have PY (a d:ℕ):
    0 ≤b9
@@ -12510,25 +12511,25 @@ lemma KM
    S b J target
    (fun p hp=> ⟨(aR p hp).1,(aR p hp).2.1⟩)
    hb eO
- have afd :
+ have afe :
    (∑ a ∈W.divisors,∑ d∈W.divisors,
        b9 S target b a d)/
         (W.totient:ℝ)=
-       d6 S b target:=by
+       d7 S b target:=by
   simpa[W,Yp] using Ol
  change
-  d6 S b target *
+  d7 S b target *
    ell *(n:ℝ)^2/160≤
        fF
         S b n target τ ell/(W.totient:ℝ)
  calc
   _=(ell *(n:ℝ)^2/160)*
-        d6 S b target:=by ring
+        d7 S b target:=by ring
   _ = (ell * (n:ℝ)^2/160)*
         ((∑ a∈W.divisors,∑ d∈W.divisors,
           b9
            S target b a d)/(W.totient:ℝ)):=by
-        rw[afd]
+        rw[afe]
   _ = ((ell *(n:ℝ)^2/160)*
         (∑ a ∈W.divisors,∑ d∈W.divisors,
           b9
@@ -12549,7 +12550,7 @@ lemma Gz
   (jG:τ+ell< (1:ℝ)/10):
   ∀ᶠ n : ℕ in atTop,
     ∀ target∈fo S b J,
-     d6 S b target *
+     d7 S b target *
        ell*(n:ℝ)^2/320≤
       jB
        S b n target τ ell:=by
@@ -12557,31 +12558,31 @@ lemma Gz
   [KM
    S b J τ ell aR k_ j3 jG,
    G8 S]
-  with n aje aoo
+  with n aje aon
  intro target eO
- have Ol:0<d6 S b target:=
+ have Ol:0<d7 S b target:=
   wN S b target
    (fun p hp=> (aR p hp).2.1)
- have aaU:=aje target eO
+ have aaV:=aje target eO
  have RO :
    0 ≤ fF
         S b n target τ ell/
        (((∏ p∈S,p).totient:ℕ):ℝ):=by
   exact (by positivity:
-   0 ≤d6 S b target *
-    ell*(n:ℝ)^2/160).trans aaU
+   0 ≤d7 S b target *
+    ell*(n:ℝ)^2/160).trans aaV
  unfold jB
  calc
-  d6 S b target *
+  d7 S b target *
        ell*(n:ℝ)^2/320=
    (1 / 2:ℝ)*
-       (d6 S b target *
+       (d7 S b target *
          ell*(n:ℝ)^2/160):=by ring
   _ ≤ (1 / 2:ℝ)*
         (fF
           S b n target τ ell/
           (((∏ p∈S,p).totient:ℕ):ℝ)):=
-   mul_le_mul_of_nonneg_left aaU (by norm_num)
+   mul_le_mul_of_nonneg_left aaV (by norm_num)
   _ ≤ (2 * m5 S n)*
         (fF
           S b n target τ ell/
@@ -12605,7 +12606,7 @@ def pZ : Prop :=
             S b n target τ ell| /(n:ℝ)^2)
       atTop (nhds 0)
 lemma tA
-  (aia:pZ):
+  (aib:pZ):
   m4:=by
  apply Cd.mpr
  refine ⟨(1/640:ℝ),by norm_num,?_⟩
@@ -12620,14 +12621,14 @@ lemma tA
           τ ell -
          jB
           S b n target τ ell| /(n:ℝ)^2<
-         d6 S b target *ell/640:=by
+         d7 S b target *ell/640:=by
   apply (XL
    (fo S b J)).mpr
   intro target eO
   apply (tendsto_order.1
-   (aia S b J τ ell aR k_ j3 jG
+   (aib S b J τ ell aR k_ j3 jG
        target eO)).2
-  have Ol:0<d6 S b target:=
+  have Ol:0<d7 S b target:=
    wN S b target
        (fun p hp=> (aR p hp).2.1)
   positivity
@@ -12635,11 +12636,11 @@ lemma tA
   [Gz
    S b J τ ell aR k_ j3 jG,
    Kp,eventually_gt_atTop (0:ℕ)]
-  with n aaU akx hn
+  with n aaV akx hn
  intro target eO
  have Rg:(0:ℝ)<n:=by exact_mod_cast hn
- have al0:=aaU target eO
- have afe:=akx target eO
+ have al0:=aaV target eO
+ have afg:=akx target eO
  have akS :
    |gN S b n J target
         (aE n)
@@ -12648,9 +12649,9 @@ lemma tA
         τ ell -
        jB
         S b n target τ ell| <
-       (d6 S b target *ell/640)*
+       (d7 S b target *ell/640)*
          (n:ℝ)^2:=
-  (div_lt_iff₀ (UK Rg)).mp afe
+  (div_lt_iff₀ (UL Rg)).mp afg
  have ajJ:=neg_abs_le
   (gN S b n J target
     (aE n)
@@ -12681,11 +12682,11 @@ lemma qz
   (qO _ _ _) α,
   (qO _ _ _) α]
 lemma Ny
-  (d8:ℝ) (wL:d8<1):
-  ZR (0:ℝ) 1∩ZO (0:ℝ) d8=
-   ZR (0:ℝ) d8:=by
+  (d5:ℝ) (wL:d5<1):
+  ZR (0:ℝ) 1∩ZO (0:ℝ) d5=
+   ZR (0:ℝ) d5:=by
  ext x
- simp only[WS,Te,Zm,
+ simp only[WS,Tf,Zm,
   Z8,sub_zero]
  constructor
  · rintro ⟨⟨hx,_⟩,o7⟩
@@ -12694,12 +12695,12 @@ lemma Ny
    refine ⟨⟨hx,le_of_lt (jO.trans_lt wL)⟩,?_⟩
    simpa[abs_of_pos hx] using jO
 lemma NY
-  (d8:ℝ) (wL:d8<1):
-  ZR (0:ℝ) 1∩ZO (1:ℝ) d8=
-   Zy (1 - d8) 1:=by
+  (d5:ℝ) (wL:d5<1):
+  ZR (0:ℝ) 1∩ZO (1:ℝ) d5=
+   Zy (1 - d5) 1:=by
  ext x
- simp only[WS,Te,Zm,
-  Z8,TZ]
+ simp only[WS,Tf,Zm,
+  Z8,Te]
  constructor
  · rintro ⟨⟨_,hx⟩,o7⟩
    rw[abs_of_nonpos (sub_nonpos.mpr hx)]at o7
@@ -12712,29 +12713,29 @@ lemma NY
 lemma Ed
   (f:ℝ→ℂ) (hf:Continuous f)
   (Rj:WK f 1)
-  (d8:ℝ) (iO:0≤d8) (m_:d8<1):
+  (d5:ℝ) (iO:0≤d5) (m_:d5<1):
   (∫ α in ZR (0:ℝ) 1∩
-    ZO (0:ℝ) d8,f α)+
+    ZO (0:ℝ) d5,f α)+
   (∫ α in ZR (0:ℝ) 1∩
-    ZO (1:ℝ) d8,f α)=
-    ∫ α in Zy (-d8) d8,f α:=by
- rw [Ny d8 m_,
-  NY d8 m_,
+    ZO (1:ℝ) d5,f α)=
+    ∫ α in Zy (-d5) d5,f α:=by
+ rw [Ny d5 m_,
+  NY d5 m_,
   integral_Icc_eq_integral_Ioc,
   integral_Icc_eq_integral_Ioc]
  rw [← intervalIntegral.integral_of_le iO,
-  ← intervalIntegral.integral_of_le (by linarith:1 - d8≤1),
-  ← intervalIntegral.integral_of_le (by linarith: -d8≤d8)]
+  ← intervalIntegral.integral_of_le (by linarith:1 - d5≤1),
+  ← intervalIntegral.integral_of_le (by linarith: -d5≤d5)]
  have QC :
-   (∫ α in (1 - d8)..1,f α)=
-       ∫ α in (-d8)..0,f α:=by
+   (∫ α in (1 - d5)..1,f α)=
+       ∫ α in (-d5)..0,f α:=by
   calc
-   (∫ α in (1 - d8)..1,f α)=
-        ∫ α in (-d8+1)..(0+1),f α:=by
+   (∫ α in (1 - d5)..1,f α)=
+        ∫ α in (-d5+1)..(0+1),f α:=by
          congr 1<;>ring
-   _ = ∫ α in (-d8)..0,f (α+1):=
+   _ = ∫ α in (-d5)..0,f (α+1):=
        (intervalIntegral.integral_comp_add_right f 1).symm
-   _ = ∫ α in (-d8)..0,f α:=by
+   _ = ∫ α in (-d5)..0,f α:=by
        apply intervalIntegral.integral_congr
        intro α _
        exact Rj α
@@ -12742,19 +12743,19 @@ lemma Ed
  exact intervalIntegral.integral_add_adjacent_intervals
   (hf.intervalIntegrable _ _) (hf.intervalIntegrable _ _)
 lemma Bq
-  (a d n:ℕ) (τ ell d8:ℝ)
-  (iO:0≤d8) (m_:d8<1):
+  (a d n:ℕ) (τ ell d5:ℝ)
+  (iO:0≤d5) (m_:d5<1):
   (∫ α in ZR (0:ℝ) 1∩
-    ZO (0:ℝ) d8,
+    ZO (0:ℝ) d5,
     b6 a d n τ ell α)+
   (∫ α in ZR (0:ℝ) 1∩
-    ZO (1:ℝ) d8,
+    ZO (1:ℝ) d5,
     b6 a d n τ ell α)=
-  ∫ α in Zy (-d8) d8,
+  ∫ α in Zy (-d5) d5,
     b6 a d n τ ell α:=by
  apply Ed _
   ?_ (qz a d n τ ell)
-  d8 iO m_
+  d5 iO m_
  unfold b6
   aO GoldbachChain.e
  fun_prop
@@ -12878,9 +12879,9 @@ lemma pU
    cw bD aR dM,?_⟩
  simp[bY]
 lemma Et
-  (center d8:ℝ) (dK:center<0):
-  ZR (0:ℝ) 1∩ZO center d8⊆
-   ZO (0:ℝ) d8:=by
+  (center d5:ℝ) (dK:center<0):
+  ZR (0:ℝ) 1∩ZO center d5⊆
+   ZO (0:ℝ) d5:=by
  intro α oE
  obtain ⟨⟨gT,_⟩,o7⟩:= oE
  rw[Zm,Z8]at o7⊢
@@ -12888,9 +12889,9 @@ lemma Et
  rw[sub_zero,abs_of_pos gT]
  linarith
 lemma Ew
-  (center d8:ℝ) (dK:1<center):
-  ZR (0:ℝ) 1∩ZO center d8⊆
-   ZO (1:ℝ) d8:=by
+  (center d5:ℝ) (dK:1<center):
+  ZR (0:ℝ) 1∩ZO center d5⊆
+   ZO (1:ℝ) d5:=by
  intro α oE
  obtain ⟨⟨_,jO⟩,o7⟩:= oE
  rw[Zm,Z8]at o7⊢
@@ -12917,7 +12918,7 @@ lemma Gh
    k8
  apply Set.eq_empty_iff_forall_notMem.mpr
  intro α oE
- obtain ⟨agn,Kd⟩:= oE
+ obtain ⟨agp,Kd⟩:= oE
  have Pq:=Kd
  simp only[cD,Zr]at Pq
  obtain ⟨bT,Oo,o7⟩:=Pq
@@ -12933,130 +12934,130 @@ lemma Gh
   nlinarith
  unfold dL at o7
  rw[m9]at o7
- rcases Oq with Rh | afg
- · have ahj:=Et
-    center _ Rh ⟨agn,o7⟩
+ rcases Oq with Rh | afh
+ · have ahk:=Et
+    center _ Rh ⟨agp,o7⟩
    have iO:α∈cD
        cw aZ nJ 0:=by
     rw [oT
      cw bD aZ aR dM]
-    exact (Yz wL) ahj
+    exact (Yz wL) ahk
    exact Xb.mp
     (QY dK
        (o8
          cw bD aR dM)
        (ne_of_lt Rh)) Kd iO
- · have ahj:=Ew
-    center _ afg ⟨agn,o7⟩
+ · have ahk:=Ew
+    center _ afh ⟨agp,o7⟩
    have m_:α∈cD
        cw aZ nJ 1:=by
     rw [pH
      cw bD aZ aR dM]
-    exact (Yz wL) ahj
+    exact (Yz wL) ahk
    exact Xb.mp
     (QY dK
        (pU
          cw bD aR dM)
-       (ne_of_gt afg)) Kd m_
+       (ne_of_gt afh)) Kd m_
 lemma nT
-  (center d8:ℝ):
-  ZO center d8=
-   Zy (center - d8) (center+d8):=by
+  (center d5:ℝ):
+  ZO center d5=
+   Zy (center - d5) (center+d5):=by
  ext α
- simp only[Zm,Z8,TZ,abs_le]
+ simp only[Zm,Z8,Te,abs_le]
  constructor
  · intro h
    constructor<;>linarith[h.1,h.2]
  · intro h
    constructor<;>linarith[h.1,h.2]
 lemma u7
-  (f:ℝ→ℂ) (center d8:ℝ)
-  (wL:0≤d8):
-  (∫ α in ZO center d8,f (α - center))=
-    ∫ β in ZO (0:ℝ) d8,f β:=by
+  (f:ℝ→ℂ) (center d5:ℝ)
+  (wL:0≤d5):
+  (∫ α in ZO center d5,f (α - center))=
+    ∫ β in ZO (0:ℝ) d5,f β:=by
  rw [nT,
   nT,
   zero_sub,zero_add,integral_Icc_eq_integral_Ioc,
   integral_Icc_eq_integral_Ioc,
-  ← intervalIntegral.integral_of_le (by linarith:center - d8≤ center+d8),
-  ← intervalIntegral.integral_of_le (by linarith: -d8≤d8)]
+  ← intervalIntegral.integral_of_le (by linarith:center - d5≤ center+d5),
+  ← intervalIntegral.integral_of_le (by linarith: -d5≤d5)]
  calc
-  (∫ α in (center - d8)..(center+d8),f (α - center))=
-    ∫ α in (-d8+ center)..(d8+ center),f (α - center):=by
+  (∫ α in (center - d5)..(center+d5),f (α - center))=
+    ∫ α in (-d5+ center)..(d5+ center),f (α - center):=by
      congr 1<;>ring
-  _ = ∫ β in (-d8)..radius,f ((β+ center) - center):=
+  _ = ∫ β in (-d5)..d5,f ((β+ center) - center):=
     (intervalIntegral.integral_comp_add_right
       (fun α=>f (α - center)) center).symm
   _=_:=by simp
 lemma zV
   (f:ℝ→ℂ) (hf:Continuous f)
   (Rj:WK f 1)
-  (d8:ℝ) (wL:0≤d8)
-  (Kw:2*d8≤1):
-  (∫ α in Zy (-d8) d8,f α)=
+  (d5:ℝ) (wL:0≤d5)
+  (Kw:2*d5≤1):
+  (∫ α in Zy (-d5) d5,f α)=
     (∫ α in (0:ℝ)..1,f α) -
-      ∫ α in Zy d8 (1 - d8),f α:=by
+      ∫ α in Zy d5 (1 - d5),f α:=by
  rw [integral_Icc_eq_integral_Ioc,
   integral_Icc_eq_integral_Ioc,
   ← intervalIntegral.integral_of_le
-    (by linarith: -d8≤d8),
+    (by linarith: -d5≤d5),
   ← intervalIntegral.integral_of_le
-    (by linarith:d8≤1 - d8)]
- have afY :
-   (∫ α in (-d8)..0,f α)=
-     ∫ α in (1 - d8)..1,f α:=by
+    (by linarith:d5≤1 - d5)]
+ have afZ :
+   (∫ α in (-d5)..0,f α)=
+     ∫ α in (1 - d5)..1,f α:=by
   calc
-   (∫ α in (-d8)..0,f α)=
-     ∫ α in (-d8)..0,f (α+1):=by
+   (∫ α in (-d5)..0,f α)=
+     ∫ α in (-d5)..0,f (α+1):=by
       apply intervalIntegral.integral_congr
       intro α _
       exact (Rj α).symm
-   _ = ∫ α in (-d8+1)..(0+1),f α:=
+   _ = ∫ α in (-d5+1)..(0+1),f α:=
      intervalIntegral.integral_comp_add_right f 1
    _=_:=by congr 1<;>ring
- have ahk :
-   (∫ α in (-d8)..radius,f α)=
-     (∫ α in (-d8)..0,f α)+
-       ∫ α in (0:ℝ)..radius,f α:=
+ have ahl :
+   (∫ α in (-d5)..d5,f α)=
+     (∫ α in (-d5)..0,f α)+
+       ∫ α in (0:ℝ)..d5,f α:=
   (intervalIntegral.integral_add_adjacent_intervals
     (hf.intervalIntegrable _ _) (hf.intervalIntegrable _ _)).symm
  have ko :
-   (∫ α in (0:ℝ)..(1 - d8),f α)=
-     (∫ α in (0:ℝ)..radius,f α)+
-       ∫ α in d8..(1 - d8),f α:=
+   (∫ α in (0:ℝ)..(1 - d5),f α)=
+     (∫ α in (0:ℝ)..d5,f α)+
+       ∫ α in d5..(1 - d5),f α:=
   (intervalIntegral.integral_add_adjacent_intervals
     (hf.intervalIntegrable _ _) (hf.intervalIntegrable _ _)).symm
  have MW :
    (∫ α in (0:ℝ)..1,f α)=
-     ((∫ α in (0:ℝ)..radius,f α)+
-       ∫ α in d8..(1 - d8),f α)+
-        ∫ α in (1 - d8)..1,f α:=by
+     ((∫ α in (0:ℝ)..d5,f α)+
+       ∫ α in d5..(1 - d5),f α)+
+        ∫ α in (1 - d5)..1,f α:=by
   rw[← ko]
   exact (intervalIntegral.integral_add_adjacent_intervals
    (hf.intervalIntegrable _ _) (hf.intervalIntegrable _ _)).symm
- rw[ahk,afY,MW]
+ rw[ahl,afZ,MW]
  ring
 lemma kV
-  (a d n:ℕ) (τ ell d8:ℝ)
-  (wL:0≤d8) (Kw:2*d8≤1):
-  (∫ β in Zy (-d8) d8,
+  (a d n:ℕ) (τ ell d5:ℝ)
+  (wL:0≤d5) (Kw:2*d5≤1):
+  (∫ β in Zy (-d5) d5,
     b6 a d n τ ell β)=
      ((dN
        (cW a n)
        (cP d n)
        (c_ τ ell n)
        a (2*d)).card:ℂ) -
-     ∫ β in Zy d8 (1 - d8),
+     ∫ β in Zy d5 (1 - d5),
        b6 a d n τ ell β:=by
- have aas:
+ have aat:
    Continuous (b6 a d n τ ell):=by
   unfold b6
    aO GoldbachChain.e
   fun_prop
  rw [zV
-  _ aas
+  _ aat
   (qz a d n τ ell)
-  d8 wL Kw,
+  d5 wL Kw,
   Fp]
 end Erdos689
 end
@@ -13097,36 +13098,36 @@ lemma zW
  constructor
  · intro k5
    unfold cE at k5
-   obtain ⟨ahi,sW⟩:=ZB.mp k5
-   unfold iw at ahi
-   obtain ⟨DN,o3⟩:=ZH.mp ahi
+   obtain ⟨ahj,sW⟩:=ZB.mp k5
+   unfold iw at ahj
+   obtain ⟨DN,o3⟩:=ZH.mp ahj
    obtain ⟨Nb,Ld⟩:=ZH.mp o3
    unfold kd at sW
    obtain ⟨Ja,oG,mO,
-    lQ,abD,aa3⟩:=sW
+    lQ,abE,aa4⟩:=sW
    apply ZH.mpr
    refine ⟨?_,ZH.mpr ⟨?_,?_⟩⟩
    · exact ZB.mpr
       ⟨DN,Ja,oG⟩
    · exact ZB.mpr
-      ⟨Nb,mO,abD⟩
+      ⟨Nb,mO,abE⟩
    · exact ZB.mpr
-      ⟨Ld,lQ,aa3⟩
+      ⟨Ld,lQ,aa4⟩
  · intro k5
    obtain ⟨nO,o3⟩:=ZH.mp k5
    obtain ⟨iQ,jP⟩:=ZH.mp o3
    obtain ⟨DN,Ja,oG⟩:=
     ZB.mp nO
-   obtain ⟨Nb,mO,abD⟩:=
+   obtain ⟨Nb,mO,abE⟩:=
     ZB.mp iQ
-   obtain ⟨Ld,lQ,aa3⟩:=
+   obtain ⟨Ld,lQ,aa4⟩:=
     ZB.mp jP
    apply ZB.mpr
    refine ⟨ZH.mpr
     ⟨DN,ZH.mpr
      ⟨Nb,Ld⟩⟩,?_⟩
    exact ⟨Ja,oG,mO,
-    lQ,abD,aa3⟩
+    lQ,abE,aa4⟩
 lemma qJ
   (S:Finset ℕ) (b:ℕ→ℕ)
   (target a d aD:ℕ) (kG:ℤ):
@@ -13309,11 +13310,11 @@ lemma xZ
   ZL fun p hp=> (aR p hp).1.pos
  have RP:0<a:=Za ha hW
  have RQ:0<d:=Za hd hW
- have an6:0< (∏ p∈S,p).totient:=Y9.mpr hW
+ have an5:0< (∏ p∈S,p).totient:=Y9.mpr hW
  have alG:(a:ℝ)≠0:=by exact_mod_cast RP.ne'
  have alH:(d:ℝ)≠0:=by exact_mod_cast RQ.ne'
- have an7:((((∏ p∈S,p).totient:ℕ):ℝ))≠0:=by
-  exact_mod_cast an6.ne'
+ have an6:((((∏ p∈S,p).totient:ℕ):ℝ))≠0:=by
+  exact_mod_cast an5.ne'
  rw [AR
   S target a d q₀ r₀ b
   (fun p hp=> (aR p hp).1)
@@ -13375,10 +13376,10 @@ lemma l6
    exact (aR p hp).coprime_iff_not_dvd.mp Ol.symm
 lemma GU
   (W a d:ℕ) (cI:ZD a (2*d)):
-  (a : ZMod W)*(Tf a (2*d):ZMod W)+
+  (a : ZMod W)*(Tj a (2*d):ZMod W)+
    ((2*d:ℕ):ZMod W)*
-     (Tj a (2*d):ZMod W)=1:=by
- have BU:=SM a (2*d)
+     (Tk a (2*d):ZMod W)=1:=by
+ have BU:=SN a (2*d)
  have oZ:= congrArg (fun x:ℤ=> (x:ZMod W)) BU
  simpa[cI] using oZ.symm
 lemma FI
@@ -13394,19 +13395,19 @@ lemma FI
      right=(a:ZMod W)*k+(r₀:ZMod W):=by
  let A:ZMod W:=a
  let B:ZMod W:=(2*d:ℕ)
- let U:ZMod W:=Tf a (2*d)
- let V:ZMod W:=Tj a (2*d)
+ let U:ZMod W:=Tj a (2*d)
+ let V:ZMod W:=Tk a (2*d)
  have Mx:A*U+B*V=1:=
   GU W a d cI
- have ad7:
+ have ad8:
    B*(r₀:ZMod W)=A*(q₀:ZMod W)+(target:ZMod W):=by
   simpa[A,B] using
    congrArg (fun value:ℕ=> (value:ZMod W)) pO
- have aib:
+ have aic:
    A *(left - (q₀:ZMod W))=
     B*(right - (r₀:ZMod W)):=by
-  dsimp[A,B]at s4 ad7⊢
-  linear_combination s4+ad7
+  dsimp[A,B]at s4 ad8⊢
+  linear_combination s4+ad8
  let k:ZMod W:=
   U*(right - (r₀:ZMod W))+V*(left - (q₀:ZMod W))
  have iQ :B*k=left - (q₀:ZMod W):=by
@@ -13417,7 +13418,7 @@ lemma FI
     U *(B*(right - (r₀:ZMod W)))+
      B*V*(left - (q₀:ZMod W)):=by ring
    _ = U*(A*(left - (q₀:ZMod W)))+
-    B*V*(left - (q₀:ZMod W)):=by rw[← aib]
+    B*V*(left - (q₀:ZMod W)):=by rw[← aic]
    _=(A*U+B*V)*(left - (q₀:ZMod W)):=by ring
    _=_:=by rw[Mx,one_mul]
  have jP :A*k=right - (r₀:ZMod W):=by
@@ -13428,7 +13429,7 @@ lemma FI
     A *U*(right - (r₀:ZMod W))+
      V*(A*(left - (q₀:ZMod W))):=by ring
    _ = A*U*(right - (r₀:ZMod W))+
-    V*(B*(right - (r₀:ZMod W))):=by rw[aib]
+    V*(B*(right - (r₀:ZMod W))):=by rw[aic]
    _=(A*U+B*V)*(right - (r₀:ZMod W)):=by ring
    _=_:=by rw[Mx,one_mul]
  refine ⟨k,⟨?_,?_⟩,?_⟩
@@ -13481,14 +13482,14 @@ lemma n3
  have hW:0<W:=ZL fun p hp=> (aR p hp).pos
  have Qg:= oA
   a d target q₀ r₀ k pO
- have ad8 :
+ have ad9 :
    e6 S b
      (2*(a*(((2*d)*k+q₀) % W)))=
     e6 S b (2*a*(q₀+2*d*k)):=by
   apply lC
   simp[W,Yj,XK,add_comm,
-   mul_comm,Sh,X7]
- have ac0 :
+   mul_comm,Sj,X7]
+ have ac1 :
    e6 S b
      (2*(2*d*((a*k+r₀) % W)))=
     e6 S b
@@ -13505,25 +13506,25 @@ lemma n3
  have s4 :
    (a *(((2*d)*k+q₀) % W)+target) % W=
      (2*d*((a*k+r₀) % W)) % W:=by
-  have adO:
+  have adP:
     Yx W (((2*d)*k+q₀) % W)
      (q₀+2*d*k):=by
    simp[Yx,add_comm]
-  have ac1:
+  have ac2:
     Yx W ((a*k+r₀) % W) (r₀+a*k):=by
    simp[Yx,add_comm]
   change Yx W
    (a*(((2*d)*k+q₀) % W)+target)
    (2*d*((a*k+r₀) % W))
-  exact ((adO.mul_left a).add_right target).trans
-   (Qg▸(ac1.mul_left (2*d)).symm)
+  exact ((adP.mul_left a).add_right target).trans
+   (Qg▸(ac2.mul_left (2*d)).symm)
  constructor
  · intro nU
    unfold gY at nU
-   obtain ⟨ad9,mO,lQ⟩:=
+   obtain ⟨ad_,mO,lQ⟩:=
     ZB.mp nU
-   unfold oQ at ad9
-   obtain ⟨O8,ad_⟩:=ZB.mp ad9
+   unfold oQ at ad_
+   obtain ⟨O8,aea⟩:=ZB.mp ad_
    have hk:k<W:=ZI.mp O8
    refine ⟨hk,?_⟩
    rw[jK]
@@ -13538,15 +13539,15 @@ lemma n3
    · apply (Zn _ W).mpr
      exact (l6
       S a r₀ k aR).mp lQ
-   · rw[ad8]
-     exact ad_.1
-   · rw[ac0]
-     exact ad_.2
+   · rw[ad9]
+     exact aea.1
+   · rw[ac1]
+     exact aea.2
  · rintro ⟨hk,k5⟩
    rw[jK]at k5
    dsimp[mL]at k5
    obtain ⟨_,_,_,_,_,mO,lQ,
-    aer,adP,_⟩:=k5
+    aes,adQ,_⟩:=k5
    unfold gY
    apply ZB.mpr
    refine ⟨?_,?_,?_⟩
@@ -13554,10 +13555,10 @@ lemma n3
      apply ZB.mpr
      refine ⟨ZI.mpr hk,?_⟩
      constructor
-     · rw[← ad8]
-       exact aer
-     · rw[← ac0]
-       exact adP
+     · rw[← ad9]
+       exact aes
+     · rw[← ac1]
+       exact adQ
    · apply (l6
       S (2*d) q₀ k aR).mpr
      exact (Zn _ W).mp mO
@@ -13581,7 +13582,7 @@ lemma Br
  have hW:0<W:=ZL fun p hp=> (aR p hp).pos
  let _:NeZero W:=⟨Yf hW⟩
  symm
- apply Vm
+ apply Vq
   (fun k _=>mL
     S target a d q₀ r₀ k)
  · intro k hk
@@ -13603,12 +13604,12 @@ lemma Br
     ((2*d)*l+q₀) % W at Ot
    change (a*k+r₀) % W=
     (a*l+r₀) % W at Nz
-   have abE:
+   have abF:
      (((2*d)*k+q₀:ℕ):ZMod W)=
          (((2*d)*l+q₀:ℕ):ZMod W):=
     (Yy
       ((2*d)*k+q₀) ((2*d)*l+q₀) W).mpr Ot
-   have aa4:
+   have aa5:
      ((a*k+r₀:ℕ):ZMod W)=
          ((a*l+r₀:ℕ):ZMod W):=
     (Yy
@@ -13620,7 +13621,7 @@ lemma Br
       (((2*d)*k:ℕ):ZMod W)=
           (((2*d)*l:ℕ):ZMod W):=by
      apply add_right_cancel (b:=(q₀:ZMod W))
-     simpa only[Xt] using abE
+     simpa only[Xt] using abF
     simpa only[WI] using PS
    have hA :
      (a :ZMod W)*(k:ZMod W)=
@@ -13629,10 +13630,10 @@ lemma Br
       ((a*k:ℕ):ZMod W)=
           ((a*l:ℕ):ZMod W):=by
      apply add_right_cancel (b:=(r₀:ZMod W))
-     simpa only[Xt] using aa4
+     simpa only[Xt] using aa5
     simpa only[WI] using PS
-   let U:ZMod W:=Tf a (2*d)
-   let V:ZMod W:=Tj a (2*d)
+   let U:ZMod W:=Tj a (2*d)
+   let V:ZMod W:=Tk a (2*d)
    have Mx:
      (a:ZMod W)*U+((2*d:ℕ):ZMod W)*V=1:=
     GU W a d cI
@@ -13649,9 +13650,9 @@ lemma Br
      _ =((a:ZMod W)*U+
       ((2*d:ℕ):ZMod W)*V)*(l:ZMod W):=by ring
      _=(l:ZMod W):=by rw[Mx,one_mul]
-   have aaM:= congrArg ZMod.val QE
+   have aaN:= congrArg ZMod.val QE
    simpa[Xo RW,
-    Xo aky] using aaM
+    Xo aky] using aaN
  · intro bF k5
    have sW:=
     (jK
@@ -13660,7 +13661,7 @@ lemma Br
     Ja,_,_,_,_,_,s4⟩:=sW
    have nO:bF.1=target:=by
     simpa[Zo DN] using Ja
-   have ac2 :
+   have ac3 :
      (a : ZMod W)*(bF.2.1:ZMod W)+
           (target:ZMod W)=
          ((2*d:ℕ):ZMod W)*(bF.2.2:ZMod W):=by
@@ -13673,27 +13674,27 @@ lemma Br
     FI
      W target a d q₀ r₀ cI pO
          (bF.2.1:ZMod W) (bF.2.2:ZMod W)
-          ac2
+          ac3
    have RW:k.val<W:=ZMod.val_lt k
-   have abE:
+   have abF:
      (bF.2.1:ZMod W)=
          (((2*d)*k.val+q₀:ℕ):ZMod W):=by
     simpa only[Xt,WI,
      YC] using hk.1
-   have aa4:
+   have aa5:
      (bF.2.2:ZMod W)=
          ((a*k.val+r₀:ℕ):ZMod W):=by
     simpa only[Xt,WI,
      YC] using hk.2
    have Ot:=
     (Yy
-      bF.2.1 ((2*d)*k.val+q₀) W).mp abE
+      bF.2.1 ((2*d)*k.val+q₀) W).mp abF
    have Nz:=
     (Yy
-      bF.2.2 (a*k.val+r₀) W).mp aa4
+      bF.2.2 (a*k.val+r₀) W).mp aa5
    rw[Zo Nb]at Ot
    rw[Zo Ld]at Nz
-   have adK:
+   have adL:
      mL
          S target a d q₀ r₀ k.val=bF:=by
     apply XQ
@@ -13701,17 +13702,17 @@ lemma Br
     · apply XQ
       · exact Ot.symm
       · exact Nz.symm
-   have ahl :
+   have ahm :
      mL
          S target a d q₀ r₀ k.val∈
           eW
            S b target a d:=by
-    rw[adK]
+    rw[adL]
     exact k5
-   refine ⟨k.val,?_,adK⟩
+   refine ⟨k.val,?_,adL⟩
    exact (n3
     S b target a d q₀ r₀ k.val aR
-     jM uY pO).mpr ⟨RW,ahl⟩
+     jM uY pO).mpr ⟨RW,ahm⟩
 lemma vQ
   (S:Finset ℕ) (b:ℕ→ℕ)
   (target a d:ℕ)
@@ -13782,19 +13783,19 @@ def kH
  3 *lU C κ cw*
   (1+lU C κ cw)^2
 lemma tL
-  (c C κ:ℝ) (hC:0≤C) (an8:0<κ)
+  (c C κ:ℝ) (hC:0≤C) (an7:0<κ)
   (n cw bD:ℕ)
   (b7:ℤ) (β:ℝ)
   (dM:1≤bD)
   (lW: |(b7:ℝ)| ≤2*(cw:ℝ))
-  (ac3:(n:ℝ)* |β| ≤(bD:ℝ)/κ):
+  (ac4:(n:ℝ)* |β| ≤(bD:ℝ)/κ):
   2 * e4 c C n b7 β≤
    lU C κ cw*
     (n:ℝ)*bD *
     ZV (-c*ZE (n:ℝ)^((1:ℝ)/10)):=by
  have DJ:(1:ℝ)≤(bD:ℝ):=by
   exact_mod_cast dM
- have ahL :
+ have ahM :
    (n :ℝ)* |(b7:ℝ)*β| ≤
     (2*(cw:ℝ))*((bD:ℝ)/κ):=by
   rw[abs_mul]
@@ -13802,7 +13803,7 @@ lemma tL
    (n : ℝ)*(|(b7:ℝ)| * |β|)=
     |(b7:ℝ)| *((n:ℝ)* |β|):=by ring
    _ ≤(2*(cw:ℝ))*((bD:ℝ)/κ):=by
-    exact mul_le_mul lW ac3 (by positivity) (by positivity)
+    exact mul_le_mul lW ac4 (by positivity) (by positivity)
  have Ao :
    1 + 2*ZW*(n:ℝ)* |(b7:ℝ)*β| ≤
     (bD:ℝ)*
@@ -13831,10 +13832,10 @@ lemma tL
 lemma My
   (c C κ:ℝ) (hc:0<c) (hC:0≤C) (tj:0<κ)
   (n cw bD bC
-    dS d7 dV a d:ℕ)
+    dS d8 dV a d:ℕ)
   (eD d9 g3 gC i6 g6:ℕ)
   (aP:ℤ) (β:ℝ)
-  (ac4:0<cw)
+  (ac5:0<cw)
   (dM:1≤bD)
   (f7:0<bC)
   (ha:a≤ cw)
@@ -13842,9 +13843,9 @@ lemma My
   (rD:d9≤n)
   (s8:gC≤n)
   (rE:g6≤n)
-  (ac3:(n:ℝ)* |β| ≤(bD:ℝ)/κ):
+  (ac4:(n:ℝ)* |β| ≤(bD:ℝ)/κ):
   iW
-    c C n bC dS d7 dV a d
+    c C n bC dS d8 dV a d
     eD d9 g3 gC i6 g6
     aP β≤
     kH C κ cw*
@@ -13856,7 +13857,7 @@ lemma My
  have hA:0≤A:=by
   dsimp[A,lU]
   positivity
- have aoz:0≤decay:=(Xf _).le
+ have aoy:0≤decay:=(Xf _).le
  have anh:decay≤1:=by
   apply Real.exp_le_one_iff.mpr
   have JN:0≤ZE (n:ℝ):=Zz n
@@ -13867,17 +13868,17 @@ lemma My
   dsimp[E]
   positivity
  have hW:(1:ℝ)≤(cw:ℝ):=by
-  exact_mod_cast ac4
- have ahm: |((1:ℤ):ℝ)| ≤
+  exact_mod_cast ac5
+ have ahn: |((1:ℤ):ℝ)| ≤
    2*(cw:ℝ):=by
   norm_num
   linarith
- have aic: |((a:ℤ):ℝ)| ≤
+ have aie: |((a:ℤ):ℝ)| ≤
    2*(cw:ℝ):=by
   norm_num
   have ha':(a:ℝ)≤ cw:=by exact_mod_cast ha
   nlinarith
- have ahn: |((-2*(d:ℤ):ℤ):ℝ)| ≤
+ have aho: |((-2*(d:ℤ):ℤ):ℝ)| ≤
    2*(cw:ℝ):=by
   push_cast
   have hd':(d:ℝ)≤ cw:=by exact_mod_cast hd
@@ -13886,19 +13887,19 @@ lemma My
   nlinarith
  have nO:=tL
   c C κ hC tj n cw bD 1 β
-   dM ahm ac3
+   dM ahn ac4
  have iQ:=tL
   c C κ hC tj n cw bD (a:ℤ) β
-   dM aic ac3
+   dM aie ac4
  have jP:=tL
   c C κ hC tj n cw bD (-2*(d:ℤ)) β
-   dM ahn ac3
- have aeU:=NV
-  c C hC n bC dS d7 dV a d
+   dM aho ac4
+ have aeV:=NV
+  c C hC n bC dS d8 dV a d
    f7 eD d9 g3 gC
    i6 g6 rD s8 rE
    aP β E hE nO iQ jP
- have aoR:E≤A*(n:ℝ)*(bD:ℝ):=by
+ have aoQ:E≤A*(n:ℝ)*(bD:ℝ):=by
   dsimp[E]
   calc
    A *(n:ℝ)*(bD:ℝ)*decay≤
@@ -13906,13 +13907,13 @@ lemma My
    _=_:=by ring
  have DJ:(1:ℝ)≤(bD:ℝ):=by
   exact_mod_cast dM
- have an9:(n:ℝ)≤(n:ℝ)*bD:=by
+ have an8:(n:ℝ)≤(n:ℝ)*bD:=by
   nlinarith[Yc (α:=ℝ) n]
  have vW:
    (n:ℝ)+E≤(1+A)*(n:ℝ)*bD:=by
   nlinarith
  calc
-  _≤3*E*((n:ℝ)+E)^2:=aeU
+  _≤3*E*((n:ℝ)+E)^2:=aeV
   _ ≤3*E*((1+A)*(n:ℝ)*bD)^2:=by
    gcongr
   _ = kH C κ cw*
@@ -13951,9 +13952,9 @@ lemma Lg
     bT.1 bT.2.1 bT.2.2) o7
  have hq:(1:ℝ)≤(bT.1:ℝ):=by
   exact_mod_cast gT
- have an_:κ≤κ*(bT.1:ℝ):=by nlinarith
+ have an9:κ≤κ*(bT.1:ℝ):=by nlinarith
  exact ko.trans
-  (Ww (by positivity) tj an_)
+  (Ww (by positivity) tj an9)
 lemma Gk
   (S:Finset ℕ) (aR:∀ p∈S,p.Prime)
   (lower :ℕ→ℕ) (κ:ℝ) (tj:0<κ)
@@ -13965,7 +13966,7 @@ lemma Gk
     ∀ d ∈ (∏ p ∈ S, p).divisors,
      ∀ bT ∈ aY (∏ p ∈S,p)
        (aE n),
-      ∀ dS d7 dV
+      ∀ dS d8 dV
        eD d9 g3 gC
        i6 g6:ℕ,
        d9≤n→ gC≤n→ g6≤n→
@@ -13975,7 +13976,7 @@ lemma Gk
                  bT.1 bT.2.1 bT.2.2,
                 iW
                  c C n (aF S bT.1)
-                 dS d7 dV a d
+                 dS d8 dV a d
                  eD d9 g3 gC
                  i6 g6 aP
                  (α - bY (∏ p∈S,p)
@@ -13992,22 +13993,22 @@ lemma Gk
    lower κ tj jZ (∏ p∈S,p),
    g9.eventually
     (eventually_ge_atTop (1:ℕ))] with n hn hP
- intro a ha d hd bT iJ dS d7 dV
+ intro a ha d hd bT iJ dS d8 dV
   eD d9 g3 gC i6 g6
   nO iQ jP aP α oE
  have amY:=(Zi.mp ha).1
  have amZ:=(Zi.mp hd).1
  have haW:a≤∏ p∈S,p:=YS hW amY
  have hdW:d≤∏ p∈S,p:=YS hW amZ
- have aho:=(dG
+ have ahp:=(dG
   (∏ p∈S,p) (aE n) bT iJ).1
  have hL:=lH
-  S bT.1 aho aR
+  S bT.1 ahp aR
  exact My
   c C κ hc hC tj n (∏ p∈S,p)
    (aE n)
    (aF S bT.1)
-   dS d7 dV a d
+   dS d8 dV a d
    eD d9 g3 gC
    i6 g6 aP
    (α - bY (∏ p∈S,p)
@@ -14015,7 +14016,7 @@ lemma Gk
    hW hP hL haW hdW nO iQ jP
    (hn bT iJ α oE)
 lemma AY
-  (S:Finset ℕ) (κ:ℝ) (an8:0<κ)
+  (S:Finset ℕ) (κ:ℝ) (an7:0<κ)
   (c C:ℝ) (hc:0<c) (_hC:0≤C):
   Tendsto
    (fun n : ℕ=>
@@ -14102,7 +14103,7 @@ lemma G9
  intro a ha
  apply ZG rfl
  intro d hd
- exact Tk
+ exact Tm
    (cV (∏ p∈S,p)
      (aY (∏ p∈S,p) P))
    (fun center :ℝ=>
@@ -14391,7 +14392,7 @@ lemma NA (hOMAStop1:_root_.vX)
           S b n J target a d τ ell
           (bU
             (∏ p∈S,p) (aE n) Q center) α)).re| :=by
-       rw[Vr]
+       rw[Vt]
   _ ≤ ‖(∫ α in ZR (0:ℝ) 1∩
         cD (∏ p∈S,p) Q
          (aY (∏ p∈S,p)
@@ -14425,7 +14426,7 @@ lemma oa
      n/(4*d)+1≤n):=by
  have hW:0< ∏ p∈S,p:=
   ZL fun p hp=> (aR p hp).pos
- have aoA:(0:ℝ)<n:=by exact_mod_cast hn
+ have aoz:(0:ℝ)<n:=by exact_mod_cast hn
  constructor
  · unfold dO c7
    apply X6
@@ -14434,22 +14435,22 @@ lemma oa
  constructor
  · unfold c7
    have r8:0≤(τ+ell)*(n:ℝ):=by positivity
-   have adM:(τ+ell)*(n:ℝ)<n:=by nlinarith
+   have adN:(τ+ell)*(n:ℝ)<n:=by nlinarith
    have Nq:ZU ((τ+ell)*(n:ℝ))<n:=
-    (U8 r8).mpr adM
+    (U9 r8).mpr adN
    omega
  constructor
  · intro a ha
    have RP:=Za
     (Zi.mp ha).1 hW
    have bR:1<2*a:=by omega
-   have GQ:=Se hn bR
+   have GQ:=Sh hn bR
    omega
  · intro d hd
    have RQ:=Za
     (Zi.mp hd).1 hW
    have bR:1<4*d:=by omega
-   have GQ:=Se hn bR
+   have GQ:=Sh hn bR
    omega
 lemma Jb (hOMAStop1:_root_.vX)
   (S:Finset ℕ) (b:ℕ→ℕ)
@@ -14523,13 +14524,13 @@ lemma zK
    oO
     lower κ tj jZ (∏ p∈S,p),
    eventually_gt_atTop (0:ℕ)]
-   with n hsw aaH hn
+   with n hsw aaI hn
  intro a ha d hd target τ ell jO iQ jP center
  let W:ℕ:=∏ p∈S,p
  let P:ℕ:=aE n
  let Q:ℕ:=bZ lower n
  let bT:=bU W P Q center
- let aal:= cE
+ let aam:= cE
   S b target a d bT.1
  let B:=kH C κ W
  let decay:=ZV (-c*ZE (n:ℝ)^((1:ℝ)/10))
@@ -14537,15 +14538,15 @@ lemma zK
  let bound:ℝ:=
   M *(B*(n:ℝ)^3*(P:ℝ)^3*decay+
    f4 n)
- have ac5:= f5
+ have ac6:= f5
   W P Q center
- have iJ:=ac5.1
+ have iJ:=ac6.1
  have Dk:=dG
   W P bT iJ
  have u9:=J4
   S b target a d bT.1 P Dk.1 Dk.2 aR
- have Rd:(aal.card:ℝ)≤M:=by
-  dsimp[aal,M,W]
+ have Rd:(aam.card:ℝ)≤M:=by
+  dsimp[aam,M,W]
   exact_mod_cast u9
  have hB:0≤B:=by
   dsimp[B,kH,
@@ -14560,7 +14561,7 @@ lemma zK
        f4 n:=by
   dsimp[decay]
   positivity
- rw[ac5.2.2]
+ rw[ac6.2.2]
  let nF:=ZR (0:ℝ) 1∩
   dL W Q bT.1 bT.2.1 bT.2.2
  let error :ℝ→ℝ:=jf
@@ -14570,7 +14571,7 @@ lemma zK
   dsimp[error]
   unfold jf
   change
-   (∑ bF ∈aal,
+   (∑ bF ∈aam,
      (iW
         c C n (aF S bT.1)
         bF.1 bF.2.1 bF.2.2 a d
@@ -14583,7 +14584,7 @@ lemma zK
           bT.1 bT.2.1 bT.2.2)+
         f4 n))≤bound
   calc
-   _ ≤ ∑ akw∈aal,
+   _ ≤ ∑ akw∈aam,
         (B *(n:ℝ)^3*(P:ℝ)^3*decay+
           f4 n):=by
     apply ZP
@@ -14597,7 +14598,7 @@ lemma zK
         jO iQ jP
         (f9 S bT)
         α oE.2) (le_refl _)
-   _ = (aal.card:ℝ)*
+   _ = (aam.card:ℝ)*
         (B *(n:ℝ)^3*(P:ℝ)^3*decay+
           f4 n):=by
     simp[mul_add]
@@ -14606,33 +14607,33 @@ lemma zK
           f4 n):=
     mul_le_mul_of_nonneg_right Rd EU
    _=bound:=rfl
- have aas:=vP
+ have aat:=vP
   S b c C n target a d τ ell bT
- have aat:MeasurableSet nF:=
+ have aau:MeasurableSet nF:=
   measurableSet_Ioc.inter Ym.measurableSet
- have adQ:volume nF< ⊤:=
+ have adR:volume nF< ⊤:=
   (measure_mono Zu).trans_lt measure_Ioc_lt_top
  have O6:IntegrableOn error nF volume:=
-  aas.integrableOn_Ioc.mono_set Zu
+  aat.integrableOn_Ioc.mono_set Zu
  have PV :(∫ α in nF,error α)≤
    (volume nF).toReal*bound:=by
   calc
    (∫ α in nF,error α)≤ ∫ _α in nF,bound:=by
        apply setIntegral_mono_on O6
-        (integrableOn_const adQ.ne) aat
+        (integrableOn_const adR.ne) aau
        exact LZ
    _ =_:=by
        rw[setIntegral_const,smul_eq_mul]
        rfl
- have aoB:(1:ℝ)≤(bT.1:ℝ):=by
+ have aoA:(1:ℝ)≤(bT.1:ℝ):=by
   exact_mod_cast Dk.1
  have bR:κ≤κ*(bT.1:ℝ):=by nlinarith
- have agp:=aaH bT.1 Dk.1
+ have agq:=aaI bT.1 Dk.1
   bT.2.1 bT.2.2
- rw[Set.inter_comm]at agp
+ rw[Set.inter_comm]at agq
  have Ku:(volume nF).toReal*n≤
    2*(P:ℝ)/κ:=
-  agp.trans
+  agq.trans
    (Ww (by positivity) tj bR)
  have Rg:(n:ℝ)≠0:=by exact_mod_cast hn.ne'
  have ajg:
@@ -14699,7 +14700,7 @@ lemma tO
  let bound:ℝ:=(((W*P:ℕ):ℝ))^3*
   (qd S κ c C n+
     m8 κ n)
- have aaD :
+ have aaE :
    i8
         S b c C n target P
         (bZ lower n) τ ell/
@@ -14724,7 +14725,7 @@ lemma tO
        (n:ℝ)^2≤
        ∑ a ∈W.divisors,
         ∑ d∈W.divisors,
-           ∑ PZ∈lJ.attach,bound:=aaD
+           ∑ PZ∈lJ.attach,bound:=aaE
   _ =l_ S κ c C n:=by
    unfold l_
    dsimp[W,P,lJ,bound]
@@ -14823,7 +14824,7 @@ lemma jY
   YK bT.2.1 bT.1=1:=by
  classical
  obtain ⟨u,hu,rfl⟩:=Ze.mp iJ
- obtain ⟨LI,aeJ⟩:=ZH.mp hu
+ obtain ⟨LI,aeK⟩:=ZH.mp hu
  obtain ⟨k6,pJ⟩:=ZH.mp LI
  have La:=(ZB.mp k6).2
  simpa[WQ,mul_comm] using La
@@ -14834,26 +14835,26 @@ lemma rT
   ∃ reduced:ℕ,∃ lift:ℤ,
    reduced<aD ∧ZD reduced aD ∧
     aP=(reduced:ℤ)+lift *(aD:ℤ):=by
- have agq:(0:ℤ)<aD:=by exact_mod_cast bR
+ have agr :(0:ℤ)<aD:=by exact_mod_cast bR
  have r8:0≤aP % (aD:ℤ):=
-  V8 aP agq.ne'
- have ac6:aP % (aD:ℤ)<aD:=
-  VS aP agq
+  V9 aP agr.ne'
+ have ac7:aP % (aD:ℤ)<aD:=
+  VS aP agr
  let reduced:=(aP % (aD:ℤ)).toNat
  have oZ:(reduced:ℤ)=aP % (aD:ℤ):=by
   exact VA r8
  have La:reduced<aD:=by
-  have aie:(reduced:ℤ)<aD:=by
+  have aif:(reduced:ℤ)<aD:=by
    rwa[oZ]
-  exact_mod_cast aie
+  exact_mod_cast aif
  have cI:ZD reduced aD:=by
   change ZQ reduced aD =1
-  have aeL:YK (aP % (aD:ℤ))
+  have aeM:YK (aP % (aD:ℤ))
     (aD:ℤ)=1:=by
    rw[Int.gcd_emod]
    exact fG
-  rw[← oZ,WZ]at aeL
-  exact aeL
+  rw[← oZ,WZ]at aeM
+  exact aeM
  refine ⟨reduced,aP/(aD:ℤ),
   La,cI,?_⟩
  rw[oZ]
@@ -14879,34 +14880,34 @@ lemma FJ
    (Vi aD W)
    (Sieve.qH S aR)
  constructor
- · intro cI p hp aa5
+ · intro cI p hp aa6
    have iE:=aR p hp
    have QN:p∣W:=
     Z6 (fun s:ℕ=>s) hp
-   have aby:¬ p∣aD /G:=by
+   have abz:¬ p∣aD /G:=by
     have Mv:= cI.coprime_dvd_right QN
     exact iE.coprime_iff_not_dvd.mp Mv.symm
-   have aes:ZD p (aD /G):=
-    iE.coprime_iff_not_dvd.mpr aby
-   have aeu:ZD (p^2) (aD /G):=
-    aes.pow_left 2
+   have aeu:ZD p (aD /G):=
+    iE.coprime_iff_not_dvd.mpr abz
+   have aev:ZD (p^2) (aD /G):=
+    aeu.pow_left 2
    have akA:p^2∣G:=by
-    apply aeu.dvd_of_dvd_mul_right
-    simpa[vk] using aa5
+    apply aev.dvd_of_dvd_mul_right
+    simpa[vk] using aa6
    apply (VK.mp Ac) p iE
    simpa[pow_two] using akA
  · intro hno
    by_contra hnot
-   obtain ⟨p,hp,aa6,QN⟩:=
+   obtain ⟨p,hp,aa7,QN⟩:=
     VN.mp hnot
-   change p∣aD /G at aa6
+   change p∣aD /G at aa7
    have oz:p∈S:=
     rW hp aR QN
    have Nu:p∣aD:=
-    dvd_trans aa6 (VQ o_)
-   have hpG:p∣G:=TN Nu QN
+    dvd_trans aa7 (VQ o_)
+   have hpG:p∣G:=TP Nu QN
    apply hno p oz
-   have jV:=mul_dvd_mul hpG aa6
+   have jV:=mul_dvd_mul hpG aa7
    simpa[pow_two,vk] using jV
 lemma x8
   (S:Finset ℕ) (b:ℕ→ℕ)
@@ -14924,15 +14925,15 @@ lemma x8
     (∏ s∈S,s) bD bT iJ).1
  have cI:=jY
   (∏ s∈S,s) bD bT iJ
- obtain ⟨reduced,lift,ac6,La,A3⟩:=
+ obtain ⟨reduced,lift,ac7,La,A3⟩:=
   rT
    bT.1 bT.2.1 bR cI
  let L:=aF S bT.1
  have o_:bT.1∣L:=
-  (d5 S bT.1).1
+  (d6 S bT.1).1
  have vk:bT.1*(L/bT.1)=L:=
   Zb o_
- have ahp:
+ have ahq:
    (bT.1:ℤ)*((L/bT.1:ℕ):ℤ)=(L:ℤ):=by
   exact_mod_cast vk
  have lW :
@@ -14941,7 +14942,7 @@ lemma x8
      S bT.1 reduced bT.2.2 lift:=by
   unfold f9
    gO
-  rw[A3, ← ahp]
+  rw[A3, ← ahq]
   ring
  unfold cQ
  rw[lW]
@@ -14961,44 +14962,44 @@ lemma J7
   (fG:aP<aD)
   (Lh:oK<aD)
   (Km:eo<aV)
-  (afZ:o9<aV)
+  (af0:o9<aV)
   (nW :
     jo
       aV aD aP eo=
      jo
       aV aD oK o9):
   aP= oK∧eo= o9:=by
- have abF:aD ∣aD *aV:=
+ have abG:aD ∣aD *aV:=
   dvd_mul_right aD aV
- have adR:aV∣aD *aV:=by
+ have adS:aV∣aD *aV:=by
   exact WD aV aD
- have aev:
+ have aew:
    (aP*aV) % aD =
      (oK*aV) % aD:=by
   have h:= congrArg (fun k:ℕ=>k % aD) nW
   simpa[jo,
-   YI _ abF,
+   YI _ abG,
    XK,Yj] using h
- have aew:
+ have aex:
    (eo*aD) % aV=
      (o9*aD) % aV:=by
   have h:= congrArg (fun k:ℕ=>k % aV) nW
   simpa[jo,
-   YI _ adR,
+   YI _ adS,
    XK,Yj] using h
- have afh:aP= oK:=by
-  have afi:aP*aV ≡
-   oK*aV [MOD aD]:=aev
+ have afi:aP= oK:=by
+  have afj:aP*aV ≡
+   oK*aV [MOD aD]:=aew
   exact (Wv
-   cI.gcd_eq_one afi).eq_of_lt_of_lt
+   cI.gcd_eq_one afj).eq_of_lt_of_lt
     fG Lh
- have afj:eo= o9:=by
-  have afi:eo*aD ≡
-   o9*aD [MOD aV]:=aew
+ have afk:eo= o9:=by
+  have afj:eo*aD ≡
+   o9*aD [MOD aV]:=aex
   exact (Wv
-   cI.symm.gcd_eq_one afi).eq_of_lt_of_lt
-    Km afZ
- exact ⟨afh,afj⟩
+   cI.symm.gcd_eq_one afj).eq_of_lt_of_lt
+    Km af0
+ exact ⟨afi,afk⟩
 lemma Lj
   (aV aD:ℕ) (aP eo:ℤ)
   (aR:0<aV) (bR:0<aD)
@@ -15015,21 +15016,21 @@ lemma Lj
  let G:=ZQ aD aV
  let r :=aD /G
  let s:=aV/G
- have ac7:0<G:=U4 aV bR
+ have ac8:0<G:=U5 aV bR
  have am0:0< r :=
   Xl (YS bR
-   (Xz aD aV)) ac7
+   (Xz aD aV)) ac8
  have am1:0<s:=
   Xl (YS aR
-   (Vi aD aV)) ac7
- have ac8:G*r=aD:=
+   (Vi aD aV)) ac8
+ have ac9:G*r=aD:=
   Zb (Xz aD aV)
  have OV:G*s=aV:=
   Zb (Vi aD aV)
- let x:=Tf r aV
- let y:=Tj r aV
+ let x:=Tj r aV
+ let y:=Tk r aV
  have Mx:(r :ℤ)*x+(aV:ℤ)*y=1:=by
-  have BU:=SM r aV
+  have BU:=SN r aV
   rw[cI.gcd_eq_one]at BU
   simpa[x,y] using BU.symm
  let nV:ℤ:=aP*(s:ℤ)*y
@@ -15047,34 +15048,34 @@ lemma Lj
    _=_:=by dsimp[nV]; ring
  have v8:YK aP (r :ℤ)=1:=by
   have MW:YK aP ((G*r :ℕ):ℤ)=1:=by
-   rw[ac8]
+   rw[ac9]
    exact fG
   exact Int.gcd_eq_one_of_gcd_mul_right_eq_one_right MW
- have af0:YK nV (r :ℤ)=1:=by
+ have af2:YK nV (r :ℤ)=1:=by
   let K:=YK nV (r :ℤ)
   have akB:(K:ℤ)∣nV:=
-   SN nV (r :ℤ)
-  have afk:(K:ℤ)∣(r :ℤ):=
-   SH nV (r :ℤ)
-  have af2:(K:ℤ)∣aP:=by
+   SO nV (r :ℤ)
+  have afl:(K:ℤ)∣(r :ℤ):=
+   SI nV (r :ℤ)
+  have af3:(K:ℤ)∣aP:=by
    rw[Bn]
    exact dvd_add (dvd_mul_of_dvd_right akB (G:ℤ))
-    (XV afk (aP*x))
+    (XV afl (aP*x))
   have am2:(K:ℤ)∣(1:ℤ):=by
    simpa[v8] using
-    (Int.dvd_coe_gcd af2 afk)
+    (Int.dvd_coe_gcd af3 afl)
   have ajh:K∣1:=by
    exact_mod_cast am2
   exact Nat.dvd_one.mp ajh
- refine ⟨nV,Je,af0,?_⟩
+ refine ⟨nV,Je,af2,?_⟩
  have aji:(aD:ℝ)=(G:ℝ)*(r :ℝ):=by
-  exact_mod_cast ac8.symm
+  exact_mod_cast ac9.symm
  have Mz:(aV:ℝ)=(G:ℝ)*(s:ℝ):=by
   exact_mod_cast OV.symm
- have ab8:
+ have ab9:
    (r :ℝ)*(x:ℝ)+(aV:ℝ)*(y:ℝ)=1:=by
   exact_mod_cast Mx
- rw[Mz]at ab8
+ rw[Mz]at ab9
  change bY aV aD aP eo=
   bY aV r nV Je
  unfold bY
@@ -15082,7 +15083,7 @@ lemma Lj
  push_cast
  rw[aji,Mz]
  field_simp
- linear_combination -(aP:ℝ)*(s:ℝ)*ab8
+ linear_combination -(aP:ℝ)*(s:ℝ)*ab9
 lemma tB
   (aV aD:ℕ) (aP eo:ℤ)
   (aR:0<aV) (bR:0<aD)
@@ -15097,7 +15098,7 @@ lemma tB
  let j9:=(eo % (aV:ℤ)).toNat
  let pN:=eo/(aV:ℤ)
  have r8:0≤eo % (aV:ℤ):=
-  V8 eo Lk.ne'
+  V9 eo Lk.ne'
  have MA:(j9:ℤ)=
    eo % (aV:ℤ):=
   VA r8
@@ -15157,22 +15158,22 @@ lemma tQ
   (eo:ℝ)/ aV at s5
  change (aP:ℝ)/ aD -
   (eo:ℝ)/ aV≤1 at vG
- have ads:
+ have adt:
   0≤(aP:ℝ)/ aD:=by linarith
- have af3:
+ have af4:
   (aP:ℝ)/ aD <2:=by linarith
- have aoC:((aP:ℝ)/ aD)*
+ have aoB:((aP:ℝ)/ aD)*
    (aD:ℝ)=aP:=
   div_mul_cancel₀ (aP:ℝ) Dh.ne'
  have RU:(0:ℝ)≤aP:=by
   nlinarith
- have abG:
+ have abH:
    (aP:ℝ)<2*(aD:ℝ):=by
   nlinarith
- have agr :(0:ℤ)≤aP:=by
+ have ags:(0:ℤ)≤aP:=by
   exact_mod_cast RU
  have akD:aP<2*(aD:ℤ):=by
-  exact_mod_cast abG
+  exact_mod_cast abH
  have k6:(aD,aP)∈
    GoldbachChain.nJ bD:=by
   unfold GoldbachChain.nJ
@@ -15214,12 +15215,12 @@ lemma Dl
  have fG:=jY
   aV bD bT iJ
  let y8:=bT.1/ZQ bT.1 aV
- have S7:0<y8:=by
+ have S8:0<y8:=by
   apply Xl
   · exact YS bR
      (Xz bT.1 aV)
-  · exact U4 aV bR
- have adS:y8≤bD:=
+  · exact U5 aV bR
+ have adT:y8≤bD:=
   le_trans (XT bT.1
    (ZQ bT.1 aV)) dM
  obtain ⟨aP,eo,Lh,Py⟩:=
@@ -15230,22 +15231,22 @@ lemma Dl
    PN,Ee,O2⟩:=
   tB
    aV y8 aP eo
-   aR S7 Lh
- have S8 :
+   aR S8 Lh
+ have S9 :
    bY aV y8
     lG (j9:ℤ)=
     bY aV
      bT.1 bT.2.1 bT.2.2:=by
   exact (Py.trans O2).symm
  refine ⟨(y8,lG,
-  (j9:ℤ)),?_,rfl,cI,S8⟩
+  (j9:ℤ)),?_,rfl,cI,S9⟩
  apply tQ
   aV bD y8 lG
-  j9 aR S7 adS
+  j9 aR S8 adT
   PN Ee
- · rw[S8]
+ · rw[S9]
    exact s5
- · rw[S8]
+ · rw[S9]
    exact vG
 end Erdos689
 end
@@ -15267,9 +15268,9 @@ lemma CR
  have Mz:(0:ℝ)<aV:=by exact_mod_cast aR
  have Dh:(0:ℝ)<aD:=by
   exact_mod_cast bR
- have aiC:(0:ℝ)<kP:=by
+ have aiD:(0:ℝ)<kP:=by
   exact_mod_cast Kh
- have aex:
+ have aey:
    (aP:ℝ)*aV*kP -
     (oK:ℝ)*aV*aD =
    ((eo - o9:ℤ):ℝ)*
@@ -15283,8 +15284,8 @@ lemma CR
     oK*(aV:ℤ)*(aD:ℤ)=
    (eo - o9)*
      (aD:ℤ)*(kP:ℤ):=by
-  exact_mod_cast aex
- have ac9:
+  exact_mod_cast aey
+ have ac_:
    (aD:ℤ)∣
     aP*(aV:ℤ)*(kP:ℤ):=by
   refine ⟨oK*(aV:ℤ)+
@@ -15294,15 +15295,15 @@ lemma CR
    YK (aD:ℤ) aP=1:=by
   rw[Int.gcd_comm]
   exact fG
- have ac_:
+ have ada:
    (aD:ℤ)∣
     (aV:ℤ)*(kP:ℤ):=by
   apply Int.dvd_of_dvd_mul_left_of_gcd_one
    (a:=(aD:ℤ))
    (b:=(aV:ℤ)*(kP:ℤ))
    (c:=aP) ?_ LL
-  simpa[mul_comm,Sh,X7] using ac9
- exact Xm.mp (by simpa using ac_)
+  simpa[mul_comm,Sj,X7] using ac_
+ exact Xm.mp (by simpa using ada)
 lemma nI
   (aV aD kP:ℕ)
   (aP eo oK o9:ℤ)
@@ -15330,7 +15331,7 @@ lemma zX
   (fG:YK aP aD =1)
   (Lh:YK oK kP=1)
   (cI:ZD aD aV)
-  (abH:ZD kP aV)
+  (abI:ZD kP aV)
   (dK : bY aV
    aD aP eo=
     bY aV
@@ -15344,7 +15345,7 @@ lemma zX
  · exact nI
     aV kP aD
     oK o9 aP eo
-    aR Kh bR Lh abH
+    aR Kh bR Lh abI
     dK.symm
 lemma Ez
   (S:Finset ℕ) (b:ℕ→ℕ)
@@ -15378,17 +15379,17 @@ lemma Ez
     (Dl
       W bD bT hW iJ cI s5 vG)
  · have hnot:¬ ∀ p∈S,¬ p^2∣bT.1:=by
-    intro ahq
+    intro ahr
     exact cI
      ((FJ
-       S bT.1 aR).mpr ahq)
+       S bT.1 aR).mpr ahr)
    push Not at hnot
-   obtain ⟨p,hp,aa5⟩:=hnot
-   refine Or.inl ⟨p,hp,aa5,?_⟩
+   obtain ⟨p,hp,aa6⟩:=hnot
+   refine Or.inl ⟨p,hp,aa6,?_⟩
    intro α
    exact x8
     S b n target a d bD p τ ell α bT
-    aR iJ hp aa5
+    aR iJ hp aa6
 end Erdos689
 end
 section
@@ -15473,31 +15474,31 @@ lemma Nd
    (ZF outside:ℂ):=by
  let b7:=2*d*aP
  have f7:0<2* outside:=by omega
- have ada:outside∣2* outside:=by
+ have adb:outside∣2* outside:=by
   exact WD outside 2
- have ab1:ZD aP outside:=
-  fG.coprime_dvd_right ada
- have ab2:ZD b7 outside:=by
+ have ab2:ZD aP outside:=
+  fG.coprime_dvd_right adb
+ have ab3:ZD b7 outside:=by
   dsimp[b7]
-  exact sL.symm.mul_left ab1
- have aey:2∣b7:=by
+  exact sL.symm.mul_left ab2
+ have aez:2∣b7:=by
   dsimp[b7]
   exact XV (dvd_mul_right 2 d) aP
  rw [ME
   (2* outside) b7 f7]
- have aoa :
+ have an_ :
    i7 (2* outside) (b7:ℤ)=
     GoldbachChain.MajorArcMainTerm.O3
      (2* outside) b7:=by
   rfl
- rw [aoa,
+ rw [an_,
   GoldbachChain.MajorArcMainTerm.Ov
    (2* outside) b7 f7,
-  GoldbachChain.MajorArcMainTerm.aiJ
+  GoldbachChain.MajorArcMainTerm.aiK
    b7 2 outside vh,
-  GoldbachChain.MajorArcMainTerm.agI
+  GoldbachChain.MajorArcMainTerm.agJ
    2 b7 YG,
-  if_pos aey]
+  if_pos aez]
  norm_num
  have Ao :
    (GoldbachChain.MajorArcMainTerm.KX
@@ -15511,28 +15512,28 @@ lemma Nd
   exact kB
    outside (b7:ℤ) f8
     (l9
-        b7 outside ab2)
+        b7 outside ab3)
  exact_mod_cast Ao
 lemma ML
   (outside a d aP:ℕ)
   (f8:0<outside)
   (vh:ZD 2 outside)
-  (aa7:ZD a 2)
+  (aa8:ZD a 2)
   (sL:ZD outside (2*a*d))
   (fG:ZD aP (2* outside)):
   dY
     (2* outside) a d aP=
    (ZF outside:ℂ)^3:=by
  have f7:0<2* outside:=by omega
- have aif:ZD a outside:=by
+ have aii:ZD a outside:=by
   apply sL.symm.coprime_dvd_left
   refine ⟨2*d,?_⟩
   ring
  have bR:ZD a (2* outside):=
-  (Zj).mpr ⟨aa7,aif⟩
+  (Zj).mpr ⟨aa8,aii⟩
  have iQ:ZD (a*aP) (2* outside):=
   bR.mul_left fG
- have S5:ZD outside (2*d):=by
+ have S6:ZD outside (2*d):=by
   apply sL.coprime_dvd_right
   refine ⟨a,?_⟩
   ring
@@ -15546,7 +15547,7 @@ lemma ML
      (l9
        (a*aP) (2* outside) iQ),
   Nd
-   outside d aP f8 vh S5 fG,
+   outside d aP f8 vh S6 fG,
   Y5.2 vh,
   XE YG]
  push_cast
@@ -15555,7 +15556,7 @@ lemma KQ
   (outside a d:ℕ)
   (f8:0<outside)
   (vh:ZD 2 outside)
-  (aa7:ZD a 2)
+  (aa8:ZD a 2)
   (sL:ZD outside (2*a*d)):
   (∑ aP∈(ZC (2* outside)).filter
      (fun aP=>ZQ aP (2* outside)=1),
@@ -15574,7 +15575,7 @@ lemma KQ
       apply ZG rfl
       intro aP fG
       exact ML
-       outside a d aP f8 vh aa7 sL
+       outside a d aP f8 vh aa8 sL
         (ZB.mp fG).2
   _=(Nat.totient (2* outside):ℂ)*
     (ZF outside:ℂ)^3:=by
@@ -15582,12 +15583,12 @@ lemma KQ
      wO]
   _= (ZT outside:ℂ)*
     (ZF outside:ℂ)^3:=by
-    rw[UJ vh.odd_of_left]
+    rw[UK vh.odd_of_left]
 lemma ED
   (outside a d:ℕ)
   (f8:0<outside)
   (vh:ZD 2 outside)
-  (aa7:ZD a 2)
+  (aa8:ZD a 2)
   (sL:ZD outside (2*a*d)):
   (∑ aP ∈(ZC (2* outside)).filter
      (fun aP=>ZQ aP (2* outside)=1),
@@ -15597,9 +15598,9 @@ lemma ED
      (ZF outside:ℂ)/
        (ZT outside:ℂ)^2:=by
  rw [KQ
-  outside a d f8 vh aa7 sL,
+  outside a d f8 vh aa8 sL,
   DZ outside,
-  UJ vh.odd_of_left]
+  UK vh.odd_of_left]
  have QW:(ZT outside:ℂ)≠0:=by
   exact_mod_cast (Y9.mpr f8).ne'
  field_simp
@@ -15615,15 +15616,15 @@ lemma Ph
    (value:ℝ)=((value % outside:ℕ):ℝ)+
     (outside:ℝ)*((value/outside:ℕ):ℝ):=by
   exact_mod_cast (WB value outside).symm
- have aaE :
+ have aaF :
    (((b7:ℝ)*value)/outside)=
      (((b7:ℝ)*((value % outside:ℕ):ℝ))/outside)+
        ((b7*((value/outside:ℕ):ℤ):ℤ):ℝ):=by
   rw[GQ]
   simp only[Xh,Zw]
   field_simp
- rw [aaE, ← GoldbachChain.LH,
-  GoldbachChain.MinorArc.aaL,mul_one]
+ rw [aaF, ← GoldbachChain.LH,
+  GoldbachChain.MinorArc.aaM,mul_one]
 lemma FK
   (aV outside Dm:ℕ)
   (b7:ℤ)
@@ -15642,58 +15643,58 @@ lemma FK
  unfold i7
  apply Wi (fun value _=>value % outside)
  · intro value Pa
-   obtain ⟨_,_,ahr⟩:=ZB.mp Pa
+   obtain ⟨_,_,ahs⟩:=ZB.mp Pa
    apply ZB.mpr
    refine ⟨ZI.mpr (Yh value f8),?_⟩
-   have adb:ZD value outside:=
-    (Zj.mp ahr).2
+   have ade:ZD value outside:=
+    (Zj.mp ahs).2
    have pD:ZD (value % outside) outside:=
-    (Zn value outside).mpr adb
+    (Zn value outside).mpr ade
    exact pD
  · intro x hx y hy nW
-   obtain ⟨akE,aii,_⟩:=ZB.mp hx
-   obtain ⟨akF,aij,_⟩:=ZB.mp hy
-   have ahs:Yx aV x y:=by
+   obtain ⟨akE,aij,_⟩:=ZB.mp hx
+   obtain ⟨akF,aik,_⟩:=ZB.mp hy
+   have aht:Yx aV x y:=by
     change x % aV=y % aV
-    exact aii.trans aij.symm
-   have aht:Yx outside x y:=by
+    exact aij.trans aik.symm
+   have ahu:Yx outside x y:=by
     exact nW
    have jV:=
     (Nat.modEq_and_modEq_iff_modEq_mul cI).mp
-      ⟨ahs,aht⟩
+      ⟨aht,ahu⟩
    have alK:=ZI.mp akE
    have alL:=ZI.mp akF
    change x % (aV* outside)=y % (aV* outside) at jV
    simpa[Zo alK,Zo alL] using jV
- · intro residue ade
-   obtain ⟨Ry,afl⟩:=
-    ZB.mp ade
+ · intro residue adf
+   obtain ⟨Ry,afm⟩:=
+    ZB.mp adf
    let lift:=Nat.chineseRemainder cI Dm residue
-   have aik:(lift:ℕ)<aV* outside:=
+   have ail:(lift:ℕ)<aV* outside:=
     Nat.chineseRemainder_lt_mul cI Dm residue
      aR.ne' f8.ne'
-   have abI:(lift:ℕ) % aV=Dm:=by
+   have abJ:(lift:ℕ) % aV=Dm:=by
     have h:=lift.property.1
     change (lift:ℕ) % aV=Dm % aV at h
     simpa[Zo jI] using h
-   have afm:residue<outside:=
+   have afn:residue<outside:=
     ZI.mp Ry
-   have abJ:(lift:ℕ) % outside=residue:=by
+   have abK:(lift:ℕ) % outside=residue:=by
     have h:=lift.property.2
     change (lift:ℕ) % outside=residue % outside at h
-    simpa[Zo afm] using h
-   have acs:ZD (lift:ℕ) aV:=by
+    simpa[Zo afn] using h
+   have acu:ZD (lift:ℕ) aV:=by
     apply (Zn (lift:ℕ) aV).mp
-    simpa[abI] using qA
-   have acu:ZD (lift:ℕ) outside:=by
+    simpa[abJ] using qA
+   have acv:ZD (lift:ℕ) outside:=by
     apply (Zn (lift:ℕ) outside).mp
-    rw[abJ]
-    exact afl
+    rw[abK]
+    exact afm
    refine ⟨lift,ZB.mpr
-    ⟨ZI.mpr aik,abI,
+    ⟨ZI.mpr ail,abJ,
      (Zj).mpr
-         ⟨acs,acu⟩⟩,?_⟩
-   exact abJ
+         ⟨acu,acv⟩⟩,?_⟩
+   exact abK
  · intro value Pa
    exact Ph
     outside value b7 f8
@@ -15759,11 +15760,11 @@ lemma rV
  let W:=∏ p∈S,p
  let L:=aF S aD
  have hW:0<W:=ZL fun p hp=> (aR p hp).pos
- have acv:W∣L:=
-  (d5 S aD).2
+ have acw:W∣L:=
+  (d6 S aD).2
  obtain ⟨nO,iQ,jP,eO,
   oG,mO,lQ,
-  af4, afn,s4⟩:=
+  af5, afo,s4⟩:=
    (n5
      S b target a d aD bF).mp k5
  apply (jK
@@ -15772,25 +15773,25 @@ lemma rV
   ?_,?_,?_,?_,?_,?_,?_⟩
  · simpa using eO
  · exact (Zn bF.1 W).mpr
-    (oG.coprime_dvd_right acv)
+    (oG.coprime_dvd_right acw)
  · exact (Zn bF.2.1 W).mpr
-    (mO.coprime_dvd_right acv)
+    (mO.coprime_dvd_right acw)
  · exact (Zn bF.2.2 W).mpr
-    (lQ.coprime_dvd_right acv)
+    (lQ.coprime_dvd_right acw)
  · rw[lC
    S b (2*(a*(bF.2.1 % W)))
     (2*(a*bF.2.1)) (by simp[W,Yj])]
-   exact af4
+   exact af5
  · rw[lC
    S b (2*(2*d*(bF.2.2 % W)))
     (2*(2*d*bF.2.2)) (by simp[W,Yj])]
-   exact afn
+   exact afo
  · simpa[XK,Yj] using s4
 lemma FL
   (S:Finset ℕ) (b:ℕ→ℕ)
   (target a d outside:ℕ)
   (g4:ℕ×ℕ×ℕ)
-  (ad6:∀ p∈S,p.Prime)
+  (ad7:∀ p∈S,p.Prime)
   (cI:ZD (∏ p∈S,p) outside)
   (k5:g4∈
    eW S b target a d):
@@ -15813,9 +15814,9 @@ lemma FL
   unfold aF
   rw[cI.symm.lcm_eq_mul]
   exact XN outside W
- obtain ⟨QF,aau,S9,
-  ajj,ab9,adf,ab_,
-  afo, aez,afq⟩:=
+ obtain ⟨QF,aav,U_,
+  ajj,ab_,adg,acd,
+  afq, aeA,afr⟩:=
    (jK
      S b target a d g4).mp k5
  ext bF
@@ -15823,12 +15824,12 @@ lemma FL
  constructor
  · intro nU
    obtain ⟨MW,k7⟩:=ZB.mp nU
-   obtain ⟨ab6,acZ,ab7,_,
+   obtain ⟨ab7,ac0,ab8,_,
      oG, mO,lQ,_⟩:=
       (n5
          S b target a d outside (jc,left,right)).mp MW
    have xW:jc % W=g4.1:=
-    congrArg Sa k7
+    congrArg Sb k7
    have NZ:left % W=g4.2.1:=
     congrArg (fun bF:ℕ×ℕ×ℕ=>bF.2.1) k7
    have Nh:right % W=g4.2.2:=
@@ -15836,34 +15837,34 @@ lemma FL
    apply ZH.mpr
    refine ⟨?_,ZH.mpr ⟨?_,?_⟩⟩
    · apply ZB.mpr
-     exact ⟨ZI.mpr (by simpa[f7] using ab6),
+     exact ⟨ZI.mpr (by simpa[f7] using ab7),
       xW,by simpa[f7] using oG⟩
    · apply ZB.mpr
-     exact ⟨ZI.mpr (by simpa[f7] using acZ),
+     exact ⟨ZI.mpr (by simpa[f7] using ac0),
       NZ,by simpa[f7] using mO⟩
    · apply ZB.mpr
-     exact ⟨ZI.mpr (by simpa[f7] using ab7),
+     exact ⟨ZI.mpr (by simpa[f7] using ab8),
       Nh,by simpa[f7] using lQ⟩
  · intro nU
-   obtain ⟨ahu,o3⟩:=ZH.mp nU
-   obtain ⟨ail,ahv⟩:=ZH.mp o3
+   obtain ⟨ahv,o3⟩:=ZH.mp nU
+   obtain ⟨aio,ahw⟩:=ZH.mp o3
    obtain ⟨DN,xW,oG⟩:=
-    ZB.mp ahu
-   obtain ⟨Nb,NZ,mO⟩:=
-    ZB.mp ail
-   obtain ⟨Ld,Nh,lQ⟩:=
     ZB.mp ahv
+   obtain ⟨Nb,NZ,mO⟩:=
+    ZB.mp aio
+   obtain ⟨Ld,Nh,lQ⟩:=
+    ZB.mp ahw
    have ajl:Yx W jc g4.1:=by
     change jc % W=g4.1 % W
     rw[Zo (show g4.1<W from QF)]
     exact xW
-   have ags:Yx W left g4.2.1:=by
+   have agt:Yx W left g4.2.1:=by
     change left % W=g4.2.1 % W
-    rw[Zo (show g4.2.1<W from aau)]
+    rw[Zo (show g4.2.1<W from aav)]
     exact NZ
-   have afr :Yx W right g4.2.2:=by
+   have afs:Yx W right g4.2.2:=by
     change right % W=g4.2.2 % W
-    rw[Zo (show g4.2.2<W from S9)]
+    rw[Zo (show g4.2.2<W from U_)]
     exact Nh
    apply ZB.mpr
    refine ⟨?_,XQ xW
@@ -15877,25 +15878,25 @@ lemma FL
     by simpa[f7] using mO,
     by simpa[f7] using lQ,
     ?_,?_,?_⟩
-   · have aio:g4.1=target:=by
+   · have aip:g4.1=target:=by
       simpa[Zo QF] using ajj
-     exact xW.trans aio
+     exact xW.trans aip
    · rw [lC
       S b (2*(a*left))
          (2 *(a*g4.2.1))
-           ((ags.mul_left a).mul_left 2)]
-     exact afo
+           ((agt.mul_left a).mul_left 2)]
+     exact afq
    · rw [lC
       S b (2*(2*d*right))
          (2 *(2*d*g4.2.2))
-           ((afr.mul_left (2*d)).mul_left 2)]
-     exact aez
-   · have abQ :
+           ((afs.mul_left (2*d)).mul_left 2)]
+     exact aeA
+   · have abR :
          Nat.ModEq W
           (a *g4.2.1+g4.1)
-            (2*d*g4.2.2):=afq
-     exact ((ags.mul_left a).add ajl).trans
-      (abQ.trans (afr.mul_left (2*d)).symm)
+            (2*d*g4.2.2):=afr
+     exact ((agt.mul_left a).add ajl).trans
+      (abR.trans (afs.mul_left (2*d)).symm)
 lemma Lm
   (S:Finset ℕ) (b:ℕ→ℕ)
   (target a d outside aP:ℕ)
@@ -15917,8 +15918,8 @@ lemma Lm
     dY outside a d aP:=by
  let W:=∏ p∈S,p
  have hW:0<W:=ZL fun p hp=> (aR p hp).pos
- obtain ⟨QF,aau,S9,
-  _, ab9,adf,ab_,_⟩:=
+ obtain ⟨QF,aav,U_,
+  _, ab_,adg,acd,_⟩:=
    (jK
       S b target a d g4).mp k5
  let j8:=jS
@@ -15974,14 +15975,14 @@ lemma Lm
  rw[vk]
  have nO:=rJ
   W outside g4.1 (aP:ℤ)
-   hW f8 cI QF ab9
+   hW f8 cI QF ab_
  simp only[Zw]at nO
  have iQ:=rJ
   W outside g4.2.1 ((a*aP:ℕ):ℤ)
-   hW f8 cI aau adf
+   hW f8 cI aav adg
  have jP:=rJ
   W outside g4.2.2 (-(2*d*aP:ℕ):ℤ)
-   hW f8 cI S9 ab_
+   hW f8 cI U_ acd
  change
   (∑ jc∈j8,F jc)*
     (∑ left∈QD,G left)*
@@ -16022,14 +16023,14 @@ lemma J8
   S b target a d outside
  let aV:=eW
   S b target a d
- let adg:(ℕ×ℕ×ℕ)→(ℕ×ℕ×ℕ):=
+ let adh:(ℕ×ℕ×ℕ)→(ℕ×ℕ×ℕ):=
   fun bF=>
    (bF.1 % W,bF.2.1 % W,bF.2.2 % W)
  let phase:(ℕ×ℕ×ℕ)→ℂ:= fun bF=>
   dH
    bF.1 bF.2.1 bF.2.2 a d
     ((aP:ℝ)/outside)
- have adK:∀ bF∈full,adg bF∈aV:=by
+ have adL:∀ bF∈full,adh bF∈aV:=by
   intro bF k5
   exact rV
    S b target a d outside bF aR k5
@@ -16040,9 +16041,9 @@ lemma J8
  calc
   (∑ bF ∈ full,phase bF)=
      ∑ g4 ∈aV,
-      ∑ bF∈full with adg bF=g4,
+      ∑ bF∈full with adh bF=g4,
        phase bF:=
-    (Finset.sum_fiberwise_of_maps_to adK phase).symm
+    (Finset.sum_fiberwise_of_maps_to adL phase).symm
   _ = ∑ akG∈aV,
      dY
       outside a d aP:=by
@@ -16077,7 +16078,7 @@ lemma Eh
   qv
    S b target a d outside (aP:ℤ) 0
    (fun _=> (1:ℂ)) aR
- have adh (bF:ℕ×ℕ×ℕ):
+ have adi (bF:ℕ×ℕ×ℕ):
    GoldbachChain.e
     (((g7
       bF.1 bF.2.1 bF.2.2 a d:ℝ)*
@@ -16091,7 +16092,7 @@ lemma Eh
   ring
  simp only[Zw,X0,add_zero,
   one_mul]at k7
- simp only[Zw]at adh
+ simp only[Zw]at adi
  rw[show
   (cE
     S b target a d outside).filter
@@ -16100,7 +16101,7 @@ lemma Eh
         (2*d*bF.2.2) % (∏ p∈S,p))=
     g8
       S b target a d outside by rfl]at k7
- simp_rw[adh]at k7
+ simp_rw[adi]at k7
  rw [J8
   S b target a d outside aP
    aR f8 cI]at k7
@@ -16163,7 +16164,7 @@ lemma uq
   unfold aF
   rw[cI.symm.lcm_eq_mul]
   exact XN outside W
- have aoS:(ZT W:ℂ)≠0:=by
+ have aoR:(ZT W:ℂ)≠0:=by
   exact_mod_cast (Y9.mpr hW).ne'
  have al3:(ZT outside:ℂ)≠0:=by
   exact_mod_cast (Y9.mpr f8).ne'
@@ -16246,15 +16247,15 @@ lemma A4
  have am4:ZD (∏ p∈S,p) 2:=
   tW
    S (∏ p∈S,p) aR (dvd_refl _)
- have aip:ZD (∏ p∈S,p) (2* outside):=
+ have aiq:ZD (∏ p∈S,p) (2* outside):=
   (Zj).mpr ⟨am4,cI⟩
- have aa7:ZD a 2:=
+ have aa8:ZD a 2:=
   tW S a aR ha
  rw [uq
   S b target a d (2* outside) (fun p hp=> (aR p hp).1)
-   (by omega) aip,
+   (by omega) aiq,
   ED
-   outside a d f8 vh aa7 Ni]
+   outside a d f8 vh aa8 Ni]
  congr 1
  have qU:=
   oD
@@ -16277,9 +16278,9 @@ lemma Ln
  let W:=∏ p∈S,p
  let L:=aF S aD
  have bR:aD ∣L:=
-  (d5 S aD).1
+  (d6 S aD).1
  have hW:W∣L:=
-  (d5 S aD).2
+  (d6 S aD).2
  have oI:2∣L:=
   dvd_trans (dvd_trans (by norm_num:2∣4) w8) bR
  have cI:ZD W 2:=
@@ -16297,16 +16298,16 @@ lemma KR
  let W:=∏ p∈S,p
  let L:=aF S aD
  have bR:aD ∣L:=
-  (d5 S aD).1
+  (d6 S aD).1
  have hW:W∣L:=
-  (d5 S aD).2
- have afs:4∣L:=dvd_trans w8 bR
+  (d6 S aD).2
+ have afu:4∣L:=dvd_trans w8 bR
  have oI:ZD 2 W:=
   (r3 S aR).symm
- have afu:ZD 4 W:=by
+ have afv:ZD 4 W:=by
   simpa using oI.pow_left 2
  have jV:4*W∣L:=
-  afu.mul_dvd_of_dvd_of_dvd afs hW
+  afv.mul_dvd_of_dvd_of_dvd afu hW
  exact (Yw hW).mpr
   (by simpa[XN] using jV)
 lemma KS
@@ -16342,34 +16343,34 @@ lemma JE
  let W:=∏ p∈S,p
  let L:=aF S aD
  have s7:aD ∣L:=
-  (d5 S aD).1
- have aam:2∣aD:=
+  (d6 S aD).1
+ have aan:2∣aD:=
   dvd_trans (by norm_num:2∣4) w8
- have am5:2∣L:=dvd_trans aam s7
- have adi:2∣L/W:=
+ have am5:2∣L:=dvd_trans aan s7
+ have adk:2∣L/W:=
   dvd_trans (by norm_num:2∣4)
    (KR
      S aD aR w8)
- have aeA:ZD aP 2:=
-  fG.coprime_dvd_right aam
- have aeB:¬ 2∣aP:=
-  (YG.coprime_iff_not_dvd).mp aeA.symm
+ have aeB:ZD aP 2:=
+  fG.coprime_dvd_right aan
+ have aeC:¬ 2∣aP:=
+  (YG.coprime_iff_not_dvd).mp aeB.symm
  have ajn:¬ 2∣L/ aD:=
   KS
    S aD aR bR w8
- have af5:¬ 2∣aP*(L/ aD):=by
+ have af6:¬ 2∣aP*(L/ aD):=by
   intro jV
   rcases (YG.dvd_mul).mp jV with ko | kA
-  · exact aeB ko
+  · exact aeC ko
   · exact ajn kA
- have adk:(2:ℤ)∣((L/W:ℕ):ℤ):=by
-  exact_mod_cast adi
- have af6:(2:ℤ)∣(L:ℤ):=by
+ have adl:(2:ℤ)∣((L/W:ℕ):ℤ):=by
+  exact_mod_cast adk
+ have af7:(2:ℤ)∣(L:ℤ):=by
   exact_mod_cast am5
  have pJ:(2:ℤ)∣dD *((L/W:ℕ):ℤ):=
-  dvd_mul_of_dvd_right adk dD
+  dvd_mul_of_dvd_right adl dD
  have Rj:(2:ℤ)∣lift *(L:ℤ):=
-  dvd_mul_of_dvd_right af6 lift
+  dvd_mul_of_dvd_right af7 lift
  intro lW
  have BU :
    gO
@@ -16377,13 +16378,13 @@ lemma JE
        lift *(L:ℤ)+dD *((L/W:ℕ):ℤ)=
         (aP:ℤ)*((L/ aD:ℕ):ℤ):=by
   simp[gO,L,W]
- have af7:
+ have af8:
    (2:ℤ)∣(aP:ℤ)*((L/ aD:ℕ):ℤ):=by
   rw[← BU]
   exact dvd_add (dvd_sub lW Rj) pJ
- have af8:2∣aP*(L/ aD):=by
-  exact_mod_cast af7
- exact af5 af8
+ have af9:2∣aP*(L/ aD):=by
+  exact_mod_cast af8
+ exact af6 af9
 lemma zO
   (S:Finset ℕ)
   (aD aP target:ℕ)
@@ -16405,11 +16406,11 @@ lemma zO
   lH
    S aD bR (fun p hp=> (aR p hp).1)
  have s7:aD ∣L:=
-  (d5 S aD).1
- have afs:2^2∣L:=by
+  (d6 S aD).1
+ have afu:2^2∣L:=by
   have h:=dvd_trans w8 s7
   simpa using h
- have aeC:W∣L/2:=
+ have aeD:W∣L/2:=
   Ln
    S aD aR w8
  have lW :
@@ -16424,7 +16425,7 @@ lemma zO
    W L 2 target
    (gO
      S aD aP dD lift)
-   (fun _=> (1:ℂ)) YG hL afs aeC
+   (fun _=> (1:ℂ)) YG hL afu aeD
      lW (by intros; rfl)
  simpa[lK,
   L,W,mul_comm] using iO
@@ -16486,16 +16487,16 @@ lemma MO
   (k6:0<aZ):
   0 <lB aZ bT∧
    2*lB aZ bT≤1:=by
- have af9:(1:ℝ)≤(bT.1:ℝ):=by
+ have af_:(1:ℝ)≤(bT.1:ℝ):=by
   exact_mod_cast iJ
- have acX:(1:ℝ)≤(aZ:ℝ):=by
+ have acY:(1:ℝ)≤(aZ:ℝ):=by
   exact_mod_cast k6
  have bR:
    0< (bT.1:ℝ)*((aZ:ℝ)+1):=by
   positivity
  have oI:
    (2:ℝ)≤(bT.1:ℝ)*((aZ:ℝ)+1):=by
-  nlinarith[mul_nonneg (sub_nonneg.mpr af9)
+  nlinarith[mul_nonneg (sub_nonneg.mpr af_)
    (show 0≤(aZ:ℝ)+1 by positivity)]
  constructor
  · unfold lB
@@ -16504,7 +16505,7 @@ lemma MO
    calc
     2 * (1/((bT.1:ℝ)*((aZ:ℝ)+1)))=
      2/((bT.1:ℝ)*((aZ:ℝ)+1)):=by ring
-    _≤1:=(UQ bR).mpr oI
+    _≤1:=(UR bR).mpr oI
 lemma zj
   (S:Finset ℕ) (b:ℕ→ℕ)
   (n target a d aZ:ℕ)
@@ -16528,11 +16529,11 @@ lemma zj
        b6 a d n τ ell β):=by
  let center :ℝ:=bY
   (∏ p∈S,p) bT.1 bT.2.1 bT.2.2
- let d8:ℝ:=lB aZ bT
+ let d5:ℝ:=lB aZ bT
  have wL:=MO
   aZ bT iJ k6
  change
-  (∫ α in ZO center d8,
+  (∫ α in ZO center d5,
     cQ
      S b n target a d τ ell bT α)=
     cZ S b target a d bT*
@@ -16541,13 +16542,13 @@ lemma zj
        (cP d n)
        (c_ τ ell n)
        a (2*d)).card:ℂ) -
-     ∫ β in Zy d8 (1 - d8),
+     ∫ β in Zy d5 (1 - d5),
        b6 a d n τ ell β)
  calc
-  (∫ α in ZO center d8,
+  (∫ α in ZO center d5,
     cQ
      S b n target a d τ ell bT α)=
-    ∫ α in ZO center d8,
+    ∫ α in ZO center d5,
      cZ S b target a d bT*
       b6 a d n τ ell
           (α - center):=by
@@ -16557,24 +16558,24 @@ lemma zj
     exact n6
      S b n target a d τ ell bT α
   _ = cZ S b target a d bT*
-     (∫ α in ZO center d8,
+     (∫ α in ZO center d5,
           b6 a d n τ ell
            (α - center)):=by
     rw[Yd]
   _ = cZ S b target a d bT*
-     (∫ β in ZO (0:ℝ) d8,
+     (∫ β in ZO (0:ℝ) d5,
           b6 a d n τ ell β):=by
     rw [u7
      (b6 a d n τ ell)
-     center d8 wL.1.le]
+     center d5 wL.1.le]
   _ = cZ S b target a d bT*
-     (∫ β in Zy (-d8) d8,
+     (∫ β in Zy (-d5) d5,
           b6 a d n τ ell β):=by
     rw[nT]
     simp
   _ = _:=by
     rw [kV
-     a d n τ ell d8 wL.1.le wL.2]
+     a d n τ ell d5 wL.1.le wL.2]
 end Erdos689
 end
 section
@@ -16595,31 +16596,31 @@ lemma FN
   aV bD aZ nJ aR
    (dG aV bD)
    k8
- have aav:= o8
+ have aaw:= o8
   aV bD aR dM
- have aa8:=pU
+ have aa9:=pU
   aV bD aR dM
- have af_:(0:ℝ)∈
+ have aga:(0:ℝ)∈
    cD aV aZ nJ 0:=by
   rw [oT
    aV bD aZ aR dM]
   simp
   positivity
- have ahw:(1:ℝ)∈
+ have ahx:(1:ℝ)∈
    cD aV aZ nJ 1:=by
   rw [pH
    aV bD aZ aR dM]
   simp
   positivity
  intro α oE
- have adl:= oE
- simp only[cD,Zr]at adl
- obtain ⟨bT,Oo,o7⟩:=adl
+ have adn:= oE
+ simp only[cD,Zr]at adn
+ obtain ⟨bT,Oo,o7⟩:=adn
  obtain ⟨iJ,qW⟩:=ZB.mp Oo
  constructor
  · by_contra hnot
    have alM:α≤ 0:=le_of_not_gt hnot
-   have aiq:(0:ℝ)∈
+   have air :(0:ℝ)∈
        dL aV aZ
         bT.1 bT.2.1 bT.2.2:=by
     unfold dL at o7⊢
@@ -16629,16 +16630,16 @@ lemma FN
     rw [Zm,Z8,
      abs_of_neg (by linarith:α - center<0)]at o7
     linarith
-   have air :(0:ℝ)∈
+   have ais:(0:ℝ)∈
        cD aV aZ nJ center :=by
     simp only[cD,Zr]
     exact ⟨bT,ZB.mpr
-     ⟨iJ,qW⟩,aiq⟩
+     ⟨iJ,qW⟩,air⟩
    exact Xb.mp
-    (QY dK aav (ne_of_gt s5))
-    air af_
+    (QY dK aaw (ne_of_gt s5))
+    ais aga
  · by_contra hnot
-   have afg:1<α:=lt_of_not_ge hnot
+   have afh:1<α:=lt_of_not_ge hnot
    have ajo:(1:ℝ)∈
        dL aV aZ
         bT.1 bT.2.1 bT.2.2:=by
@@ -16655,8 +16656,8 @@ lemma FN
     exact ⟨bT,ZB.mpr
      ⟨iJ,qW⟩,ajo⟩
    exact Xb.mp
-    (QY dK aa8 (ne_of_lt vG))
-    ajp ahw
+    (QY dK aa9 (ne_of_lt vG))
+    ajp ahx
 lemma GA
   (aV bD aZ:ℕ) (center :ℝ)
   (aR:0<aV) (dM:0<bD)
@@ -16738,10 +16739,10 @@ lemma A5
  have bR:=
   (dG
     W bD bT iJ).1
- have ais:=GA
+ have ait:=GA
   W bD aZ center hW dM k8
    dK s5 vG
- rw[ais,Kd]
+ rw[ait,Kd]
  simp_rw[FO]
  rw[Yd]
  unfold dL
@@ -16764,8 +16765,8 @@ def c9
 lemma JG
   (aV aD:ℕ)
   (aR:0<aV) (bR:0<aD):
-  Ur
-   (fun aob:ℕ=> (aob:ℝ)/
+  Ut
+   (fun aoa:ℕ=> (aoa:ℝ)/
     (aD *aV:ℕ)):=by
  intro left right nW
  have OQ:(0:ℝ)< (aD *aV:ℕ):=by
@@ -16784,15 +16785,15 @@ lemma sO
   YW bR aR
  have Q0:(0:ℝ)< (aD *aV:ℕ):=by
   exact_mod_cast OQ
- have ahx:=Yh
+ have ahy:=Yh
   (aP*aV+eo*aD) OQ
- have abK:
+ have abL:
    (jo
      aV aD aP eo:ℝ)<
      (aD *aV:ℕ):=by
-  exact_mod_cast ahx
+  exact_mod_cast ahy
  unfold c9
- exact ⟨by positivity,(Ve Q0).mpr abK⟩
+ exact ⟨by positivity,(Ve Q0).mpr abL⟩
 lemma nD
   (aV bD aD aP eo:ℕ)
   (aR:0<aV) (bR:0<aD)
@@ -16817,7 +16818,7 @@ lemma nD
    ((total % oW:ℕ):ℝ)+
      (oW:ℝ)*(pN:ℝ)=(total:ℝ):=by
   exact_mod_cast GQ
- have adT:YK N4 aD =1:=by
+ have adU:YK N4 aD =1:=by
   change YK
    ((aP:ℤ) - (pN:ℤ)*(aD:ℤ))
      (aD:ℤ)=1
@@ -16825,7 +16826,7 @@ lemma nD
    (aP:ℤ)+(aD:ℤ)*(-(pN:ℤ)) by ring,
    WQ,WZ]
   exact fG.gcd_eq_one
- have aeD :
+ have aeE :
    bY aV aD
      N4 QG=
     c9
@@ -16844,12 +16845,12 @@ lemma nD
    PN,Ee,O2⟩:=
   tB
    aV aD N4 QG
-   aR bR adT
+   aR bR adU
  have dK:bY aV aD
     lG (j9:ℤ)=
    c9
     aV aD aP eo:=
-  O2.symm.trans aeD
+  O2.symm.trans aeE
  obtain ⟨iO,m_⟩:=
   sO
    aV aD aP eo aR bR
@@ -16898,7 +16899,7 @@ lemma FU
  have fG:=jY
   aV bD bT iJ
  obtain ⟨aP,lift,QH,
-   v8,U_⟩:=
+   v8,Z_⟩:=
   rT
    bT.1 bT.2.1 bR fG
  let eo:=((-bT.2.2) % (aV:ℤ)).toNat
@@ -16906,7 +16907,7 @@ lemma FU
  have Lk:(0:ℤ)<aV:=by exact_mod_cast aR
  have P7:
    0≤(-bT.2.2) % (aV:ℤ):=
-  V8 (-bT.2.2) Lk.ne'
+  V9 (-bT.2.2) Lk.ne'
  have MA:(eo:ℤ)=
    (-bT.2.2) % (aV:ℤ):=
   VA P7
@@ -16937,20 +16938,20 @@ lemma FU
   have Qn:(0:ℝ)≤(rG:ℝ)/oW:=by
    rw[← RA]
    exact iO
-  simpa using (Tn Q0).mp Qn
- have Z_:(rG:ℝ)<oW:=by
+  simpa using (Tu Q0).mp Qn
+ have aac:(rG:ℝ)<oW:=by
   apply (Ve Q0).mp
   rw[← RA]
   exact m_
  have Rk:(0:ℤ)≤ rG:=by
   exact_mod_cast Qe
- have aa9:rG< (oW:ℤ):=by
-  exact_mod_cast Z_
+ have aa_:rG< (oW:ℤ):=by
+  exact_mod_cast aac
  have A3 :rG=
    ((aP*aV+eo*bT.1:ℕ):ℤ)+
      (lift+pN)*(oW:ℤ):=by
   dsimp[rG,oW]
-  rw[U_]
+  rw[Z_]
   calc
    ((aP :ℤ)+lift *(bT.1:ℤ))*
       (aV:ℤ) - bT.2.2*(bT.1:ℤ)=
@@ -16960,7 +16961,7 @@ lemma FU
    _ =_:=by
      rw[Jg]
      ring
- have ahx:
+ have ahy:
    (jo
      aV bT.1 aP eo:ℤ)=
      rG:=by
@@ -16969,18 +16970,18 @@ lemma FU
   have pD:= congrArg (fun value:ℤ=>
    value % (oW:ℤ)) A3
   rw [Int.emod_eq_of_lt Rk
-   aa9]at pD
+   aa_]at pD
   dsimp[oW]at pD⊢
   simpa[Int.add_emod,Int.mul_emod] using pD.symm
  refine ⟨aP,eo,QH,
   v8,KO,?_⟩
  rw[RA]
  unfold c9
- have abK:(rG:ℝ)=
+ have abL:(rG:ℝ)=
    (jo
      aV bT.1 aP eo:ℝ):=by
-  exact_mod_cast ahx.symm
- rw[abK]
+  exact_mod_cast ahy.symm
+ rw[abL]
 def gQ
   (aV bD aD:ℕ):Finset ℝ:=by
  classical
@@ -16996,7 +16997,7 @@ def cT
  (aV - dD) % aV
 lemma oY
   (aV dD:ℕ)
-  (ad6:0<aV) (pJ:dD <aV):
+  (ad7:0<aV) (pJ:dD <aV):
   cT aV
    (cT aV dD)=dD:=by
  unfold cT
@@ -17039,7 +17040,7 @@ lemma p8
        aV aD aP
         (cT aV dD)):=by
  classical
- let adn:=
+ let ado:=
   ((ZC aD).filter
     (fun aP=>ZQ aP aD =1)).product
       (ZC aV)
@@ -17050,12 +17051,12 @@ lemma p8
       c5 (c9
        aV aD aP
         (cT aV dD)))=
-     ∑ uL ∈ adn,
+     ∑ uL ∈ ado,
       c5 (c9
        aV aD uL.1
         (cT
           aV uL.2)):=by
-  simp[adn,Yp]
+  simp[ado,Yp]
  rw[PI]
  symm
  apply Wi
@@ -17090,16 +17091,16 @@ lemma p8
     aR bR dM LL,
     iO,m_,bT,iJ,Ho,dK⟩
  · intro left iQ right jP nW
-   obtain ⟨adU,ahy⟩:=
+   obtain ⟨adV,ahz⟩:=
     ZH.mp iQ
-   obtain ⟨ado,aga⟩:=
+   obtain ⟨adp,agb⟩:=
     ZH.mp jP
    have ajq:=ZI.mp
-    (ZB.mp adU).1
-   have ait:=ZI.mp
-    (ZB.mp ado).1
-   have agb:=ZI.mp ahy
-   have afv:=ZI.mp aga
+    (ZB.mp adV).1
+   have aiu:=ZI.mp
+    (ZB.mp adp).1
+   have agc:=ZI.mp ahz
+   have afw:=ZI.mp agb
    have alN:
      jo aV aD
          left.1 (cT aV left.2)=
@@ -17112,19 +17113,19 @@ lemma p8
      aV aD left.1 right.1
      (cT aV left.2)
      (cT aV right.2)
-     cI ajq ait
+     cI ajq aiu
      (Yh _ aR) (Yh _ aR) alN
    exact XQ ko
     (JH
       aV left.2 right.2 aR
-         agb afv kA)
+         agc afw kA)
  · intro center dK
    unfold gQ at dK
    obtain ⟨_,iO,m_,bT,iJ,
     Rm,qW⟩:=
     ZB.mp dK
    obtain ⟨aP,eo,QH,
-    v8,KO,aaw⟩:=
+    v8,KO,aax⟩:=
     FU
      aV bD bT aR iJ
          (qW.symm▸iO)
@@ -17137,15 +17138,15 @@ lemma p8
      ⟨ZI.mpr QH,
          v8.gcd_eq_one⟩,
      ZI.mpr pJ⟩,?_⟩
-   have agc:
+   have agd:
      cT aV dD =eo:=
     oY
      aV eo aR KO
    change c9
     aV bT.1 aP
      (cT aV dD)= center
-   rw[agc]
-   exact aaw.symm.trans qW
+   rw[agd]
+   exact aax.symm.trans qW
  · intro uL _
    rfl
 end Erdos689
@@ -17164,44 +17165,44 @@ lemma KT
     aV bD aZ center).1≤other.1:=by
  let wB:=bU
   aV bD aZ center
- obtain ⟨AN,x9,acw⟩:=
+ obtain ⟨AN,x9,acy⟩:=
   f5
    aV bD aZ center
  have Ou:0<wB.1:=
   (dG
     aV bD wB AN).1
- have aaI:0<other.1:=
+ have aaJ:0<other.1:=
   (dG
     aV bD other Pk).1
- let d8:ℝ:=1/((other.1:ℝ)*(aZ+1))
- have wL:0≤d8:=by
-  dsimp[d8]
+ let d5:ℝ:=1/((other.1:ℝ)*(aZ+1))
+ have wL:0≤d5:=by
+  dsimp[d5]
   positivity
- have LZ:center.val+d8∈
+ have LZ:center.val+d5∈
    dL aV aZ
     other.1 other.2.1 other.2.2:=by
   unfold dL
   rw[dK,Zm,Z8]
-  change |center.val+d8 - center.val| ≤d8
+  change |center.val+d5 - center.val| ≤d5
   simp[abs_of_nonneg wL]
- have Kd:center.val+d8∈
+ have Kd:center.val+d5∈
    cD aV aZ
     (aY aV bD) center.val:=by
   simp only[cD,Zr]
   exact ⟨other,ZB.mpr
    ⟨Pk,dK⟩,LZ⟩
- rw[acw]at Kd
+ rw[acy]at Kd
  unfold dL at Kd
  rw[x9,Zm,Z8]at Kd
- have agt:d8≤
+ have agu:d5≤
    1/((wB.1:ℝ)*(aZ+1)):=by
   simpa[abs_of_nonneg wL] using Kd
- have aiu:(0:ℝ)<
+ have aiv:(0:ℝ)<
   (other.1:ℝ)*(aZ+1):=by positivity
- have aeE:(0:ℝ)<
+ have aeF:(0:ℝ)<
   (wB.1:ℝ)*(aZ+1):=by positivity
- dsimp[d8]at agt
- have ajr :=(div_le_div_iff₀ aiu aeE).mp agt
+ dsimp[d5]at agu
+ have ajr :=(div_le_div_iff₀ aiv aeF).mp agu
  norm_num at ajr
  have hQ:(0:ℝ)< (aZ:ℝ)+1:=by positivity
  have qU:(wB.1:ℝ)≤other.1:=by
@@ -17226,7 +17227,7 @@ lemma jE
  have Ou:0<wB.1:=
   (dG
     aV bD wB AN).1
- have aaI:0<other.1:=
+ have aaJ:0<other.1:=
   (dG
     aV bD other Pk).1
  have La:=jY
@@ -17235,7 +17236,7 @@ lemma jE
   nI
    aV other.1 wB.1
    other.2.1 other.2.2 wB.2.1 wB.2.2
-   aR aaI Ou La cI
+   aR aaJ Ou La cI
     (dK.trans x9.symm)
  exact Nat.le_antisymm
   (KT
@@ -17269,22 +17270,22 @@ lemma Dq
    W bD aZ center
  have hW:0<W:=
   ZL fun p hp=> (aR p hp).pos
- obtain iO | aiv:=
+ obtain iO | aiw:=
   Ez
    S b n target a d bD τ ell wB aR
    AN (x9.symm▸s5)
     (x9.symm▸vG)
  · exact Or.inl iO
- · obtain ⟨pI,afw,_,cI,
-    abL⟩:=aiv
+ · obtain ⟨pI,afx,_,cI,
+    abM⟩:=aiw
    right
-   have abM:bY
+   have abN:bY
      W pI.1 pI.2.1 pI.2.2= center.val:=
-    abL.trans x9
+    abM.trans x9
    have bR:=
     jE
      W bD aZ center pI hW
-     afw abM cI
+     afx abN cI
    rw[bR]
    exact cI
 lemma CY
@@ -17318,12 +17319,12 @@ lemma CY
       (2*d*bF.2.2) from s4).of_dvd QN
  change (a*bF.2.1+bF.1) % p=
   (2*d*bF.2.2) % p at pD
- have ahz:target % p=0:=by
+ have ahA:target % p=0:=by
   rw[← nO]
   simpa[XK,Yj,
    XO hpa,
    XO hpd] using pD
- exact eO p oz (Nat.dvd_of_mod_eq_zero ahz)
+ exact eO p oz (Nat.dvd_of_mod_eq_zero ahA)
 lemma Ek
   (S:Finset ℕ) (b:ℕ→ℕ)
   (target a d aD:ℕ)
@@ -17337,12 +17338,12 @@ lemma Ek
  classical
  apply Yn.mp
  rintro ⟨bF,k5⟩
- have aaJ:=
+ have aaK:=
   rV
    S b target a d aD bF aR k5
  rw [CY
-  S b target a d aR ha hd eO cI]at aaJ
- simp at aaJ
+  S b target a d aR ha hd eO cI]at aaK
+ simp at aaK
 end Erdos689
 end
 section
@@ -17382,18 +17383,18 @@ lemma yA
    atTop (nhds 0):=by
  have D5:=
   jR b8
- have abN:
+ have abO:
    Tendsto (fun n:ℕ=>c8 n^6+1)
     atTop atTop:=
   (tendsto_add_atTop_nat 1).comp
     ((tendsto_pow_atTop (by norm_num:(6:ℕ)≠0)).comp
       jq)
- have abO:
+ have abP:
    Tendsto (fun n:ℕ=>aE n+1)
     atTop atTop:=
   (tendsto_add_atTop_nat 1).comp g9
- have jO:=D5.hasSum.tendsto_sum_nat.comp abO
- have jZ:=D5.hasSum.tendsto_sum_nat.comp abN
+ have jO:=D5.hasSum.tendsto_sum_nat.comp abP
+ have jZ:=D5.hasSum.tendsto_sum_nat.comp abO
  have Pe :
    Tendsto
     (fun n : ℕ=>
@@ -17415,7 +17416,7 @@ lemma yA
   apply X6
   unfold aE
   exact Xd n9 (by norm_num)
- have aa_ :
+ have abb :
    Finset.Icc (c8 n^6+1)
      (aE n)=
     ZJ (c8 n^6+1)
@@ -17423,7 +17424,7 @@ lemma yA
   ext aD
   simp only[ZK,Zv]
   omega
- rw[aa_]
+ rw[abb]
  exact (Xr
   (fun aD:ℕ=>
    ‖aW
@@ -17539,7 +17540,7 @@ lemma zo
    aE n:=by
   unfold aE
   exact Xd n9 (by norm_num)
- have aa_ :
+ have abb :
    Finset.Icc 1 (aE n)=
     (Finset.Icc 1 (c8 n^6))∪
       (ZM (c8 n^6+1)
@@ -17559,7 +17560,7 @@ lemma zo
   omega
  unfold k9
   lZ lP
- rw[aa_,WT BL]
+ rw[abb,WT BL]
 lemma C4
   (b8:ℕ) (lower :ℕ→ℕ)
   (kM:∀ᶠ n:ℕ in atTop,lower n≤n)
@@ -17648,19 +17649,19 @@ lemma A6
    atTop atTop:=
   (tendsto_pow_atTop (by norm_num:(6:ℕ)≠0)).comp
     jq
- have abN:
+ have abO:
    Tendsto (fun n:ℕ=>c8 n^6/2+1)
     atTop atTop:=
   (tendsto_add_atTop_nat 1).comp
     (p7.comp aju)
- have abO:
+ have abP:
    Tendsto (fun n:ℕ=>aE n/2+1)
     atTop atTop:=
   (tendsto_add_atTop_nat 1).comp
     (p7.comp
       g9)
- have jO:=D5.hasSum.tendsto_sum_nat.comp abO
- have jZ:=D5.hasSum.tendsto_sum_nat.comp abN
+ have jO:=D5.hasSum.tendsto_sum_nat.comp abP
+ have jZ:=D5.hasSum.tendsto_sum_nat.comp abO
  have Pe :
    Tendsto
     (fun n : ℕ=>
@@ -17683,8 +17684,8 @@ lemma A6
   exact Xd n9 (by norm_num)
  have dM:c8 n^6/2+1≤
    aE n/2+1:=by
-  exact X6 (Tm Ri) 1
- have aa_ :
+  exact X6 (Tn Ri) 1
+ have abb :
    Finset.Icc (c8 n^6/2+1)
      (aE n/2)=
     ZJ (c8 n^6/2+1)
@@ -17692,7 +17693,7 @@ lemma A6
   ext aD
   simp only[ZK,Zv]
   omega
- rw[aa_]
+ rw[abb]
  exact (Xr
   (fun aD:ℕ=>
    ‖aW
@@ -17729,11 +17730,11 @@ lemma Bw
      b8 aD‖ :=by
   intro aD bR
   obtain ⟨gT,Kw⟩:=ZK.mp bR
-  have aaF:2*aD ≤ c8 n^6:=by
+  have aaG:2*aD ≤ c8 n^6:=by
    have h:=
     (Zt (by norm_num:0< (2:ℕ))).mp Kw
    omega
-  have OU:=Mv (2*aD) (by omega) aaF
+  have OU:=Mv (2*aD) (by omega) aaG
   dsimp[term,Fy]
   rw[YN,Yk]
   calc
@@ -17857,7 +17858,7 @@ lemma Bz
   intro aD bR
   obtain ⟨akI,ajt⟩:=ZK.mp bR
   have gT:0<aD:=by omega
-  have aaF:2*aD ≤aE n:=by
+  have aaG:2*aD ≤aE n:=by
    have h:=
     (Zt (by norm_num:0< (2:ℕ))).mp ajt
    omega
@@ -17869,7 +17870,7 @@ lemma Bz
         (aE n:ℝ)≤1:=by
    apply (Y4 DJ).mpr
    norm_num
-   exact_mod_cast aaF
+   exact_mod_cast aaG
   dsimp[term]
   rw[YN,Yk]
   calc
@@ -17938,8 +17939,8 @@ lemma w9
   unfold aE
   exact Xd n9 (by norm_num)
  have Mv:c8 n^6/2≤
-  aE n/2:=Tm Ri
- have aa_ :
+  aE n/2:=Tn Ri
+ have abb :
    Finset.Icc 1 (aE n/2)=
     (Finset.Icc 1 (c8 n^6/2))∪
       (ZM (c8 n^6/2+1)
@@ -17960,7 +17961,7 @@ lemma w9
  unfold kN
   kJ
   kL
- rw[aa_,WT BL]
+ rw[abb,WT BL]
 lemma BG
   (b8:ℕ) (lower :ℕ→ℕ)
   (kM:∀ᶠ n:ℕ in atTop,lower n≤n)
@@ -18079,7 +18080,7 @@ lemma FZ
            (2*d*bF.2.2) % (∏ p∈S,p))=
        g8
          S b target a d aD by rfl]at k7
- have adh (bF:ℕ×ℕ×ℕ):
+ have adi (bF:ℕ×ℕ×ℕ):
    GoldbachChain.e
        (((g7
          bF.1 bF.2.1 bF.2.2 a d:ℝ)*
@@ -18090,7 +18091,7 @@ lemma FZ
   rw[kT]
   congr 1
   ring
- simp_rw[adh]at k7
+ simp_rw[adi]at k7
  rw[k7]
 lemma Nj
   (jc left right a d:ℕ) (center :ℝ) (pN:ℤ):
@@ -18100,7 +18101,7 @@ lemma Nj
     jc left right a d center :=by
  rw [kT,
   kT]
- have aiw :
+ have aix :
    (g7
       jc left right a d:ℝ)*(center+(pN:ℝ))=
      (g7
@@ -18109,8 +18110,8 @@ lemma Nj
          jc left right a d*pN:ℤ):ℝ):=by
   push_cast
   ring
- rw [aiw, ← GoldbachChain.LH,
-  GoldbachChain.MinorArc.aaL,mul_one]
+ rw [aix, ← GoldbachChain.LH,
+  GoldbachChain.MinorArc.aaM,mul_one]
 lemma qQ
   (S:Finset ℕ) (b:ℕ→ℕ)
   (target a d:ℕ)
@@ -18126,9 +18127,9 @@ lemma qQ
   cZ S b target a d bT=
    cZ S b target a d other :=by
  rcases bT with ⟨aD,aP,dD⟩
- rcases other with ⟨acy,aaK,adp⟩
+ rcases other with ⟨acz,aaL,adq⟩
  dsimp at bR gT dK⊢
- subst acy
+ subst acz
  unfold cZ
  dsimp
  apply congrArg
@@ -18142,12 +18143,12 @@ lemma qQ
    aP dD gT aR,
   mo
    S aD bF.1 bF.2.1 bF.2.2 a d
-       aaK adp gT aR]
+       aaL adq gT aR]
  have qU :
    (aP : ℝ)/ aD -
         (dD:ℝ)/(((∏ p∈S,p):ℕ):ℝ)=
-       ((aaK:ℝ)/ aD -
-         (adp:ℝ)/(((∏ p∈S,p):ℕ):ℝ))+
+       ((aaL:ℝ)/ aD -
+         (adq:ℝ)/(((∏ p∈S,p):ℕ):ℝ))+
            (pN:ℝ):=by
   simpa[bY] using dK
  rw[qU,Nj]
@@ -18173,7 +18174,7 @@ lemma GC
   W bD aZ r4
  let P8:=bU
   W bD aZ wC
- have acz:KV.1=1:=by
+ have acA:KV.1=1:=by
   apply jE
    W bD aZ r4 (1,(0:ℤ),(0:ℤ)) hW
   · exact nS W bD hW dM
@@ -18187,7 +18188,7 @@ lemma GC
   · simp
  apply qQ
   S b target a d KV P8 (-1)
- · exact acz.trans QI.symm
+ · exact acA.trans QI.symm
  · omega
  · exact aR
  · rw [(f5
@@ -18398,7 +18399,7 @@ lemma vT
   W bD aZ wC
  let Ak:= cZ
   S b target a d KV
- let d8:ℝ:=1/((aZ:ℝ)+1)
+ let d5:ℝ:=1/((aZ:ℝ)+1)
  let smooth:=b6 a d n τ ell
  have hW:0<W:=
   ZL fun p hp=> (aR p hp).pos
@@ -18409,7 +18410,7 @@ lemma vT
   GC
    S b target a d bD aZ r4 wC
     aR dM iO m_
- have ahA (α:ℝ):
+ have ahB (α:ℝ):
    cQ
     S b n target a d τ ell KV α=
     Ak*smooth α:=by
@@ -18418,7 +18419,7 @@ lemma vT
      W bD aZ r4).2.1,
    iO]
   simp[Ak,smooth]
- have aix (α:ℝ):
+ have aiy (α:ℝ):
    cQ
     S b n target a d τ ell P8 α=
     Ak*smooth α:=by
@@ -18433,23 +18434,23 @@ lemma vT
    simpa[smooth] using Oy.symm
   change Ak*smooth (α - 1)=Ak*smooth α
   rw[pJ]
- have r8:0≤d8:=by
-  dsimp[d8]
+ have r8:0≤d5:=by
+  dsimp[d5]
   positivity
- have ac6:d8<1:=by
-  dsimp[d8]
+ have ac7:d5<1:=by
+  dsimp[d5]
   apply (Ve (by positivity:
    (0:ℝ)< (aZ:ℝ)+1)).mpr
   have gT:(0:ℝ)<aZ:=by
    exact_mod_cast k6
   linarith
- have oI:2*d8≤1:=by
+ have oI:2*d5≤1:=by
   calc
-   2 *d8=2/((aZ:ℝ)+1):=by
-    dsimp[d8]
+   2 *d5=2/((aZ:ℝ)+1):=by
+    dsimp[d5]
     ring
    _ ≤ 1:=by
-    apply (UQ (by positivity)).mpr
+    apply (UR (by positivity)).mpr
     have gT:(1:ℝ)≤aZ:=by
      exact_mod_cast k6
     linarith
@@ -18460,46 +18461,46 @@ lemma vT
    W bD aZ hW dM]
  change
   (∫ α in ZR (0:ℝ) 1∩
-    Metric.closedBall (0:ℝ) d8,
+    Metric.closedBall (0:ℝ) d5,
      cQ
       S b n target a d τ ell KV α)+
   (∫ α in ZR (0:ℝ) 1∩
-    Metric.closedBall (1:ℝ) d8,
+    Metric.closedBall (1:ℝ) d5,
      cQ
       S b n target a d τ ell P8 α)=_
  calc
   _ =
    (∫ α in ZR (0:ℝ) 1∩
-     ZO (0:ℝ) d8,
+     ZO (0:ℝ) d5,
       Ak*smooth α)+
    (∫ α in ZR (0:ℝ) 1∩
-     ZO (1:ℝ) d8,
+     ZO (1:ℝ) d5,
       Ak*smooth α):=by
    congr 1
    · apply setIntegral_congr_fun
       (measurableSet_Ioc.inter Ym.measurableSet)
      intro α oE
-     exact ahA α
+     exact ahB α
    · apply setIntegral_congr_fun
       (measurableSet_Ioc.inter Ym.measurableSet)
      intro α oE
-     exact aix α
+     exact aiy α
   _ = Ak *
     ((∫ α in ZR (0:ℝ) 1∩
-           ZO (0:ℝ) d8,smooth α)+
+           ZO (0:ℝ) d5,smooth α)+
       (∫ α in ZR (0:ℝ) 1∩
-           ZO (1:ℝ) d8,smooth α)):=by
+           ZO (1:ℝ) d5,smooth α)):=by
    rw [Yd,
     Yd]
    ring
   _ = Ak*
-    (∫ α in Zy (-d8) d8,smooth α):=by
+    (∫ α in Zy (-d5) d5,smooth α):=by
    rw [Bq
-    a d n τ ell d8 r8 ac6]
+    a d n τ ell d5 r8 ac7]
   _ = _:=by
    rw [kV
-    a d n τ ell d8 r8 oI]
-   simp[Ak,KV,W,d8,
+    a d n τ ell d5 r8 oI]
+   simp[Ak,KV,W,d5,
     gd]
 lemma BH
   (S:Finset ℕ) (b:ℕ→ℕ)
@@ -18584,17 +18585,17 @@ lemma J9
  calc
   (dN left center j8 a c).card≤
      (left.product center).card:=by
-    apply Vk
+    apply Vm
      (fun bF:ℕ×(ℕ×ℕ)=> (bF.1,bF.2.1))
     · intro bF k5
       obtain ⟨jV,_⟩:=
        ZB.mp (YD.mp k5)
-      obtain ⟨iQ,aeI⟩:=ZH.mp jV
+      obtain ⟨iQ,aeJ⟩:=ZH.mp jV
       exact YD.mpr
        (ZH.mpr
-         ⟨iQ,(ZH.mp aeI).1⟩)
+         ⟨iQ,(ZH.mp aeJ).1⟩)
     · intro first ko je kA nW
-      obtain ⟨_,adV⟩:=
+      obtain ⟨_,adW⟩:=
        ZB.mp (YD.mp ko)
       obtain ⟨_,ajL⟩:=
        ZB.mp (YD.mp kA)
@@ -18602,7 +18603,7 @@ lemma J9
        congrArg (fun pair :ℕ×ℕ=>pair.1) nW
       have dK:first.2.1=je.2.1:=
        congrArg (fun pair :ℕ×ℕ=>pair.2) nW
-      rw[iQ,dK]at adV
+      rw[iQ,dK]at adW
       have nO:first.2.2=je.2.2:=by omega
       exact XQ iQ (XQ dK nO)
   _=_:=Wq _ _
@@ -18726,10 +18727,10 @@ lemma El
   GD
    S b n target τ ell
  have oP:mass /(n:ℝ)^2≤bound:=
-  (div_le_iff₀ (UK Rg)).mpr
+  (div_le_iff₀ (UL Rg)).mpr
     (EK
       S b n target τ ell)
- have aaw:mass /(n:ℝ)^2/phi≤bound/phi:=
+ have aax:mass /(n:ℝ)^2/phi≤bound/phi:=
   div_le_div_of_nonneg_right oP (by dsimp[phi]; positivity)
  rw[Ci]
  change |Q5*(mass /phi)| /(n:ℝ)^2≤
@@ -18738,7 +18739,7 @@ lemma El
  calc
   |Q5| *(mass /phi)/(n:ℝ)^2=
    |Q5| *(mass /(n:ℝ)^2/phi):=by ring
-  _≤_:=mul_le_mul_of_nonneg_left aaw (abs_nonneg _)
+  _≤_:=mul_le_mul_of_nonneg_left aax (abs_nonneg _)
 lemma r6
   (S:Finset ℕ) (b:ℕ→ℕ)
   (target:ℕ) (τ ell:ℝ):
@@ -18748,10 +18749,10 @@ lemma r6
      jB S b n target τ ell| /
          (n:ℝ)^2)
    atTop (nhds 0):=by
- have afx:=
+ have afy:=
   y9
    (2*(∏ p∈S,p))
- have aiy :
+ have aiz :
    Tendsto
     (fun n : ℕ=>
      |j6
@@ -18759,8 +18760,8 @@ lemma r6
           2 *g5
            (2*(∏ p∈S,p)) (aE n)|)
     atTop (nhds 0):=by
-  simpa using afx.abs
- have sw:=aiy.mul_const
+  simpa using afy.abs
+ have sw:=aiz.mul_const
   (lV S b target/
     (((∏ p∈S,p).totient:ℕ):ℝ))
  apply Zq
@@ -18785,14 +18786,14 @@ def nZ : Prop :=
             S b n target τ ell| /(n:ℝ)^2)
       atTop (nhds 0)
 lemma oL
-  (t6 old abP:ℕ→ℝ)
+  (t6 old abQ:ℕ→ℝ)
   (mD :
     Tendsto
-     (fun n:ℕ=> |t6 n - abP n| /(n:ℝ)^2)
+     (fun n:ℕ=> |t6 n - abQ n| /(n:ℝ)^2)
      atTop (nhds 0))
   (akK :
     Tendsto
-     (fun n:ℕ=> |abP n - old n| /(n:ℝ)^2)
+     (fun n:ℕ=> |abQ n - old n| /(n:ℝ)^2)
      atTop (nhds 0)):
   Tendsto
     (fun n:ℕ=> |t6 n - old n| /(n:ℝ)^2)
@@ -18801,15 +18802,15 @@ lemma oL
   (Zl fun n=>by positivity)
   (Zl fun n=>?_)
   (by simpa using mD.add akK)
- have abr :=abs_sub_le (t6 n) (abP n) (old n)
+ have abt:=abs_sub_le (t6 n) (abQ n) (old n)
  simpa[add_div] using
-  (div_le_div_of_nonneg_right abr (by positivity:
+  (div_le_div_of_nonneg_right abt (by positivity:
     0≤(n:ℝ)^2))
 lemma KW :
   nZ ↔
    pZ:=by
  constructor
- · intro ahB S b J τ ell aR k_ j3 jG target eO
+ · intro ahC S b J τ ell aR k_ j3 jG target eO
    exact oL
      (fun n =>gN
        S b n J target (aE n)
@@ -18817,10 +18818,10 @@ lemma KW :
            (fun m=>ZU (τ*(m:ℝ))) n) τ ell)
      (fun n=>jB S b n target τ ell)
      (fun n=>gJ S b n target τ ell)
-     (ahB S b J τ ell aR k_ j3 jG target eO)
+     (ahC S b J τ ell aR k_ j3 jG target eO)
      (r6
        S b target τ ell)
- · intro ag4 S b J τ ell aR k_ j3 jG target eO
+ · intro ag5 S b J τ ell aR k_ j3 jG target eO
    apply oL
      (fun n =>gN
        S b n J target (aE n)
@@ -18828,7 +18829,7 @@ lemma KW :
            (fun m=>ZU (τ*(m:ℝ))) n) τ ell)
      (fun n=>gJ S b n target τ ell)
      (fun n=>jB S b n target τ ell)
-     (ag4 S b J τ ell aR k_ j3 jG target eO)
+     (ag5 S b J τ ell aR k_ j3 jG target eO)
    simpa only[abs_sub_comm] using
     r6
      S b target τ ell
@@ -18939,18 +18940,18 @@ lemma A7
  classical
  filter_upwards
   [oO
-   lower κ tj jZ (∏ p∈S,p)] with n aaH
+   lower κ tj jZ (∏ p∈S,p)] with n aaI
  intro J target a d τ ell jO center
  let W:ℕ:=∏ p∈S,p
  let P:ℕ:=aE n
  let Q:ℕ:=bZ lower n
  let bT:=bU
   W P Q center
- have ac5:= f5
+ have ac6:= f5
   W P Q center
  have Dk:=dG
-  W P bT ac5.1
- rw[ac5.2.2]
+  W P bT ac6.1
+ rw[ac6.2.2]
  let nF:Set ℝ:=ZR (0:ℝ) 1∩
   dL W Q bT.1 bT.2.1 bT.2.2
  let uO:ℝ→ℂ:=eJ
@@ -18964,9 +18965,9 @@ lemma A7
   exact Jx
    S b n J target a d bT.1 (aE n)
    τ ell α Dk.1 Dk.2 aR jO
- have aat:MeasurableSet nF:=
+ have aau:MeasurableSet nF:=
   measurableSet_Ioc.inter Ym.measurableSet
- have adQ:volume nF< ⊤:=
+ have adR:volume nF< ⊤:=
   (measure_mono Zu).trans_lt measure_Ioc_lt_top
  have O6:IntegrableOn (fun α=> ‖uO α‖)
    nF volume:=
@@ -18981,21 +18982,21 @@ lemma A7
        Y8 _
    _ ≤ ∫ _α in nF,E:=by
        apply setIntegral_mono_on O6
-        (integrableOn_const adQ.ne) aat
+        (integrableOn_const adR.ne) aau
        exact LZ
    _ =_:=by
        rw[setIntegral_const,smul_eq_mul]
        rfl
  have bR:(1:ℝ)≤(bT.1:ℝ):=by
   exact_mod_cast Dk.1
- have adW:κ≤κ*(bT.1:ℝ):=by nlinarith
- have agu:=aaH bT.1 Dk.1
+ have adX:κ≤κ*(bT.1:ℝ):=by nlinarith
+ have agv:=aaI bT.1 Dk.1
   bT.2.1 bT.2.2
- rw[Set.inter_comm]at agu
+ rw[Set.inter_comm]at agv
  have Rb:(volume nF).toReal*n≤
    2*(P:ℝ)/κ:=
-  agu.trans
-   (Ww (by positivity) tj adW)
+  agv.trans
+   (Ww (by positivity) tj adX)
  change |(∫ α in nF,uO α).re| /
   (n:ℝ)^2≤_
  calc
@@ -19076,7 +19077,7 @@ lemma vH
         S b n J target a d τ ell
         (bU
            W P Q center) α).re
- have abT (a d:ℕ) (center :jd W P):
+ have abV (a d:ℕ) (center :jd W P):
    |qu a d center/(n:ℝ)^2| ≤Fy:=by
   rw[abs_div,abs_of_nonneg (Yb (n:ℝ))]
   exact iJ J target a d τ ell jO center
@@ -19093,7 +19094,7 @@ lemma vH
    _ ≤∑ PZ∈lJ.attach,Fy:=by
        apply ZP
        intro center dK
-       exact abT a d center
+       exact abV a d center
  have IZ (a :ℕ):
    |∑ d ∈W.divisors,
        ∑ center∈lJ.attach,
@@ -19113,7 +19114,7 @@ lemma vH
        apply ZP
        intro d hd
        exact dK a d
- have aaD :
+ have aaE :
    |∑ a ∈ W.divisors,
        ∑ d ∈W.divisors,
         ∑ center∈lJ.attach,
@@ -19165,7 +19166,7 @@ lemma vH
         simp_rw[Yt]
   _ ≤ ∑ a ∈W.divisors,
         ∑ d∈W.divisors,
-           ∑ PZ∈lJ.attach,Fy:=aaD
+           ∑ PZ∈lJ.attach,Fy:=aaE
   _ =pW S κ n:=by
    unfold pW
    dsimp[W,P,lJ,Fy]
@@ -19397,7 +19398,7 @@ lemma Bb
            (‖jU
              (2*W) lower a d n τ ell‖ /(n:ℝ)^2))
     atTop (nhds 0):=by
-  have aeZ := tendsto_finsetSum W.divisors
+  have ae0 := tendsto_finsetSum W.divisors
    (fun a ha =>tendsto_finsetSum W.divisors
      (fun d hd=>
        (yD
@@ -19405,7 +19406,7 @@ lemma Bb
          (gT a ha) (gT d hd) τ ell).const_mul
            ‖b9 S target b a d*
               (a:ℝ)*d/(W.totient:ℝ)‖))
-  simpa using aeZ
+  simpa using ae0
  apply Zq
   (Eventually.of_forall fun n=>by positivity)
   (Eventually.of_forall fun n=>?_) sw
@@ -19590,30 +19591,30 @@ lemma C5
  intro center dK Py
  obtain ⟨lN,cI⟩:=
   ZB.mp bR
- obtain ⟨ahC,abH⟩:=
+ obtain ⟨ahD,abI⟩:=
   ZB.mp Pk
  obtain ⟨gT,_⟩:=ZK.mp lN
- obtain ⟨ahD,_⟩:=ZK.mp ahC
+ obtain ⟨ahE,_⟩:=ZK.mp ahD
  unfold gQ at dK Py
  obtain ⟨_,_,_,bT,iJ,Ho,qU⟩:=
   ZB.mp dK
- obtain ⟨_,_,_,abV,ajv,afy,alP⟩:=
+ obtain ⟨_,_,_,abW,ajv,afz,alP⟩:=
   ZB.mp Py
  have fG:YK bT.2.1 aD =1:=by
   simpa[Ho] using
    jY
     aV bD bT iJ
- have Lh:YK abV.2.1 other=1:=by
-  simpa[afy] using
+ have Lh:YK abW.2.1 other=1:=by
+  simpa[afz] using
    jY
-    aV bD abV ajv
+    aV bD abW ajv
  apply LO
  apply zX
   aV aD other bT.2.1 bT.2.2
-   abV.2.1 abV.2.2
-   aR gT ahD fG Lh
-       cI abH
- simpa[Ho,afy] using qU.trans alP.symm
+   abW.2.1 abW.2.2
+   aR gT ahE fG Lh
+       cI abI
+ simpa[Ho,afz] using qU.trans alP.symm
 lemma u8
   (aV bD:ℕ) (center :ℝ):
   center ∈ kS
@@ -19628,12 +19629,12 @@ lemma u8
  classical
  constructor
  · intro nU
-   obtain ⟨aD,bR,aac⟩:=
-    TK.mp nU
+   obtain ⟨aD,bR,aad⟩:=
+    TN.mp nU
    obtain ⟨_,cI⟩:=ZB.mp bR
-   unfold gQ at aac
+   unfold gQ at aad
    obtain ⟨mD,iO,m_,bT,iJ,
-    Ho,dK⟩:=ZB.mp aac
+    Ho,dK⟩:=ZB.mp aad
    refine ⟨mD,iO,m_,bT,iJ,?_,dK⟩
    simpa[Ho] using cI
  · rintro ⟨mD,iO,m_,bT,
@@ -19641,7 +19642,7 @@ lemma u8
    have Dk:=dG
     aV bD bT iJ
    unfold kS
-   apply TK.mpr
+   apply TN.mpr
    refine ⟨bT.1,?_,?_⟩
    · unfold e8
      exact ZB.mpr
@@ -19694,7 +19695,7 @@ lemma H7
   {A:Type*} [AddCommMonoid A]
   (aV bD:ℕ) (c5:ℝ→ A)
   (aR:0<aV)
-  (adX : ∀ center∈kC
+  (adY : ∀ center∈kC
     aV bD,
     (¬ ∃ bT∈aY aV bD,
       Nat.Coprime bT.1 aV∧
@@ -19721,7 +19722,7 @@ lemma H7
      (Dr
        aV bD)
     intro center Kw hnot
-    apply adX center Kw
+    apply adY center Kw
     intro akL
     apply hnot
     apply (u8
@@ -19745,21 +19746,21 @@ lemma J_
  classical
  let lJ:= cV aV
   (aY aV bD)
- let aad:=kC aV bD
- let afz:=lJ.filter fun center=> 0≤ center∧center≤1
- have aav:(0:ℝ)∈lJ:=
+ let aae:=kC aV bD
+ let afA:=lJ.filter fun center=> 0≤ center∧center≤1
+ have aaw:(0:ℝ)∈lJ:=
   o8
    aV bD aR dM
- have aa8:(1:ℝ)∈lJ:=
+ have aa9:(1:ℝ)∈lJ:=
   pU
    aV bD aR dM
- have aiz:(0:ℝ)∈aad:=by
-  exact ZB.mpr ⟨aav,by norm_num,by norm_num⟩
- have ajw:(1:ℝ)∉aad:=by
+ have aiA:(0:ℝ)∈aae:=by
+  exact ZB.mpr ⟨aaw,by norm_num,by norm_num⟩
+ have ajw:(1:ℝ)∉aae:=by
   intro m_
   have hlt:=(ZB.mp m_).2.2
   linarith
- have akM:afz=insert (1:ℝ) aad:=by
+ have akM:afA=insert (1:ℝ) aae:=by
   ext center
   constructor
   · intro nU
@@ -19775,16 +19776,16 @@ lemma J_
     obtain nW | Kw:=XS.mp nU
     · subst center
       exact ZB.mpr
-       ⟨aa8,by norm_num,le_rfl⟩
+       ⟨aa9,by norm_num,le_rfl⟩
     · obtain ⟨mD,iO,m_⟩:=
        ZB.mp Kw
       exact ZB.mpr
        ⟨mD,iO,m_.le⟩
- have aiA:
+ have aiB:
    (∑ center∈lJ,c5 center)=
-     ∑ center∈afz,c5 center :=by
+     ∑ center∈afA,c5 center :=by
   symm
-  apply VO (Uw _ _)
+  apply VO (Uz _ _)
   intro center mD hnot
   apply Oq center mD
   by_cases iO:0≤ center
@@ -19796,18 +19797,18 @@ lemma J_
   · left
     exact lt_of_not_ge iO
  change (∑ center∈lJ,c5 center)=
-  ∑ center∈aad,
+  ∑ center∈aae,
    if center=0 then c5 0+ c5 1 else c5 center
  calc
   (∑ center∈lJ,c5 center)=
-    ∑ center∈afz,c5 center :=aiA
-  _ = c5 1+∑ center∈aad,c5 center :=by
+    ∑ center∈afA,c5 center :=aiB
+  _ = c5 1+∑ center∈aae,c5 center :=by
     rw[akM,VF ajw]
-  _ = ∑ center∈aad,
+  _ = ∑ center∈aae,
      (c5 center+if center=0 then c5 1 else 0):=by
     rw[WX]
-    simp[aiz,add_comm]
-  _ = ∑ center∈aad,
+    simp[aiA,add_comm]
+  _ = ∑ center∈aae,
      if center=0 then c5 0+ c5 1 else c5 center :=by
     apply ZG rfl
     intro center dK
@@ -19849,7 +19850,7 @@ lemma H_
       gI
         S b n target a d bD aZ τ ell center :=by
  classical
- rw [← Tk
+ rw [← Tm
   (cV (∏ p∈S,p)
     (aY (∏ p∈S,p) bD))
   (gI
@@ -19874,11 +19875,11 @@ lemma GJ
     S b n target a d bD aZ τ ell center=0:=by
  have hW:0< ∏ p∈S,p:=
   ZL fun p hp=> (aR p hp).pos
- have S6:=Gh
+ have S7:=Gh
   (∏ p∈S,p) bD aZ center
     hW dM k8 dK Oq
  unfold gI
- simp[dK,S6]
+ simp[dK,S7]
 lemma Bc
   (S:Finset ℕ) (b:ℕ→ℕ)
   (n target a d bD aZ:ℕ)
@@ -19897,11 +19898,11 @@ lemma Bc
    S b n target a d bD aZ τ ell center=0:=by
  let Bd:jd
   (∏ p∈S,p) bD:=⟨center,dK⟩
- obtain adX | cI:=
+ obtain adY | cI:=
   Dq
    S b n target a d bD aZ τ ell Bd
     aR iO m_
- · obtain ⟨_, _,_,ahE⟩:=adX
+ · obtain ⟨_, _,_,ahF⟩:=adY
    unfold gI
    simp only[dif_pos dK]
    have LZ : ∀ α:ℝ,
@@ -19909,7 +19910,7 @@ lemma Bc
      S b n target a d τ ell
      (bU
        (∏ p∈S,p) bD aZ
-         ⟨center,dK⟩) α=0:=ahE
+         ⟨center,dK⟩) α=0:=ahF
    simp_rw[LZ]
    simp
  · exfalso
@@ -19966,7 +19967,7 @@ lemma En
   ZL fun p hp=> (aR p hp).pos
  let c5:=gI
   S b n target a d bD aZ τ ell
- let afA:=iz
+ let afB:=iz
   S b n target a d bD aZ τ ell
  rw[H_]
  rw [J_
@@ -19976,12 +19977,12 @@ lemma En
      aR dM k8 dK Oq)]
  change
   (∑ center∈kC W bD,
-    afA center)=_
+    afB center)=_
  apply H7
-  W bD afA hW
+  W bD afB hW
  intro center dK hno
  obtain ⟨mD,iO,m_⟩:=ZB.mp dK
- have Sm:center≠0:=by
+ have Sz:center≠0:=by
   intro nW
   subst center
   apply hno
@@ -19990,9 +19991,9 @@ lemma En
     W bD hW dM,?_,?_⟩
   · exact Nat.coprime_one_left W
   · simp[bY]
- dsimp only[afA]
+ dsimp only[afB]
  unfold iz
- simp only[if_neg Sm]
+ simp only[if_neg Sz]
  exact Bc
   S b n target a d bD aZ τ ell center
    aR mD iO m_.le hno
@@ -20043,40 +20044,40 @@ lemma z5
       (cT aV dD)=
     ((aP:ℝ)/ aD -
       (dD:ℝ)/ aV)+(pN:ℝ):=by
- let aae:= cT aV dD
+ let aaf:= cT aV dD
  let OW:ℕ:=if dD =0 then 0 else 1
- let total:=aP*aV+aae *aD
+ let total:=aP*aV+aaf*aD
  let oW:=aD *aV
- let abb:=total/oW
- have ajJ:aae+dD = OW*aV:=by
+ let abd:=total/oW
+ have ajJ:aaf+dD = OW*aV:=by
   by_cases iO:dD =0
-  · simp[aae,OW,
+  · simp[aaf,OW,
      cT,iO]
   · have gT:0<dD:=WO iO
-    have ac6:aV - dD <aV:=by omega
-    simp[aae,OW,
+    have ac7:aV - dD <aV:=by omega
+    simp[aaf,OW,
      cT,iO,
-     Zo ac6]
+     Zo ac7]
     omega
- have GQ:total % oW+ oW*abb=total:=
+ have GQ:total % oW+ oW*abd=total:=
   WB total oW
- have aiB:(aae:ℝ)+dD =
+ have aiC:(aaf:ℝ)+dD =
   (OW:ℝ)*aV:=by exact_mod_cast ajJ
  have FQ:
    ((total % oW:ℕ):ℝ)+
-     (oW:ℝ)*(abb:ℝ)=(total:ℝ):=by
+     (oW:ℝ)*(abd:ℝ)=(total:ℝ):=by
   exact_mod_cast GQ
- refine ⟨(OW:ℤ) - (abb:ℤ),?_⟩
+ refine ⟨(OW:ℤ) - (abd:ℤ),?_⟩
  change (((total % oW:ℕ):ℝ)/(oW:ℝ))=
   ((aP:ℝ)/ aD - (dD:ℝ)/ aV)+
-    (((OW:ℤ) - (abb:ℤ):ℤ):ℝ)
+    (((OW:ℤ) - (abd:ℤ):ℤ):ℝ)
  push_cast
  dsimp[total,oW]at FQ
  push_cast at FQ
  dsimp[total,oW]
  push_cast
  field_simp
- linear_combination FQ+(aD:ℝ)*aiB
+ linear_combination FQ+(aD:ℝ)*aiC
 def iF
   (S:Finset ℕ) (b:ℕ→ℕ)
   (target a d bD aZ:ℕ) (center :ℝ):ℂ:=
@@ -20116,7 +20117,7 @@ lemma Bh
     hW bR dM fG
  let Bd:jd W bD:=
   ⟨center,Nk⟩
- obtain ⟨other,Pk,RG,afB⟩:=
+ obtain ⟨other,Pk,RG,afC⟩:=
   nD
    W bD aD aP
     (cT W dD)
@@ -20127,7 +20128,7 @@ lemma Bh
   rw[← RG]
   apply jE
    W bD aZ Bd other hW Pk
-  · exact afB
+  · exact afC
   · rw[RG]
     exact cI
  obtain ⟨pN,Oy⟩:=
@@ -20217,7 +20218,7 @@ lemma EO
     iz
      S b n target a d bD aZ τ ell center :=by
  classical
- have abT (value:ℝ):
+ have abV (value:ℝ):
    (jr
      S b n target a d bD aZ τ ell value).re=
      gI
@@ -20232,8 +20233,8 @@ lemma EO
  unfold i9
   iz
  split
- · simp[abT]
- · exact abT center
+ · simp[abV]
+ · exact abV center
 lemma xd
   (S:Finset ℕ) (b:ℕ→ℕ)
   (n target a d bD aZ:ℕ)
@@ -20252,32 +20253,32 @@ lemma xd
  classical
  let W:=∏ p∈S,p
  have hW:0<W:=ZL fun p hp=> (aR p hp).pos
- have acA:= o8
+ have acB:= o8
   W bD hW dM
- have agv:=pU
+ have agw:=pU
   W bD hW dM
  let r4:jd W bD:=
-  ⟨0,acA⟩
+  ⟨0,acB⟩
  let wC:jd W bD:=
-  ⟨1,agv⟩
+  ⟨1,agw⟩
  unfold i9
  rw[if_pos rfl]
  unfold jr
   iF
- rw[dif_pos acA,dif_pos agv,dif_pos acA]
+ rw[dif_pos acB,dif_pos agw,dif_pos acB]
  have LI:=
   vT
    S b n target a d bD aZ τ ell
    r4 wC aR dM k6 rfl rfl
  rw[LI]
  congr 1
- have acX:(1:ℝ)≤aZ:=by
+ have acY:(1:ℝ)≤aZ:=by
   exact_mod_cast k6
  have Kw :2*(1/((aZ:ℝ)+1))≤1:=by
   calc
    2 * (1/((aZ:ℝ)+1))=
     2/((aZ:ℝ)+1):=by ring
-   _≤1:=(UQ (by positivity)).mpr (by linarith)
+   _≤1:=(UR (by positivity)).mpr (by linarith)
  have alQ:=kV
   a d n τ ell (1/((aZ:ℝ)+1)) (by positivity) Kw
  simpa[gd] using alQ.symm
@@ -20290,9 +20291,9 @@ lemma xg
   (k8:
     2*((∏ p∈S,p)*bD)^2<aZ+1)
   (akT:0<aD)
-  (ahJ:aD ≤bD)
+  (ahK:aD ≤bD)
   (cI:ZD aD (∏ p∈S,p))
-  (aac:center∈gQ
+  (aad:center∈gQ
     (∏ p∈S,p) bD aD):
   i9
      S b n target a d bD aZ τ ell center=
@@ -20306,10 +20307,10 @@ lemma xg
  classical
  let W:=∏ p∈S,p
  have hW:0<W:=ZL fun p hp=> (aR p hp).pos
- unfold gQ at aac
+ unfold gQ at aad
  obtain ⟨Nk,iO,m_,
   akN,ajx,QO,
-  adY⟩:=ZB.mp aac
+  adZ⟩:=ZB.mp aad
  let Bd:jd W bD:=
   ⟨center,Nk⟩
  let bT:=bU
@@ -20321,29 +20322,29 @@ lemma xg
   rw[← QO]
   apply jE
    W bD aZ Bd akN hW ajx
-  · exact adY
+  · exact adZ
   · rw[QO]
     exact cI
- by_cases aan:center=0
- · have ahF:=nS
+ by_cases aao:center=0
+ · have ahG:=nS
     W bD hW dM
-   have agw:bT.1=1:=by
+   have agx:bT.1=1:=by
     apply jE
      W bD aZ Bd
-      (1,(0:ℤ),(0:ℤ)) hW ahF
-    · simpa[bY,Bd] using aan.symm
+      (1,(0:ℤ),(0:ℤ)) hW ahG
+    · simpa[bY,Bd] using aao.symm
     · simp
    have QI:aD =1:=by
     omega
-   rw[aan,QI]
+   rw[aao,QI]
    simpa using
     xd
      S b n target a d bD aZ τ ell
      aR dM k6
  · have gT : 0<center :=
-    lt_of_le_of_ne iO (Ne.symm aan)
+    lt_of_le_of_ne iO (Ne.symm aao)
    unfold i9
-   rw[if_neg aan]
+   rw[if_neg aao]
    unfold jr
     iF
    rw[dif_pos Nk,dif_pos Nk]
@@ -20447,14 +20448,14 @@ lemma zC
   S b n target a d bD aZ aD τ ell
   aR dM k6 k8 bR
    Eo cI
- have acY:=jC
+ have acZ:=jC
   S b n target a d aD aZ τ ell
    bR k6
  have alQ := kV
   a d n τ ell
      (1/((aD:ℝ)*(aZ+1)))
      (by positivity) (by
-       have ae6:(1:ℝ)≤aD:=by
+       have ae7:(1:ℝ)≤aD:=by
         exact_mod_cast bR
        have Om:(1:ℝ)≤aZ:=by
         exact_mod_cast k6
@@ -20463,7 +20464,7 @@ lemma zC
         calc
           (2:ℝ)=1*(1+1):=by ring
           _ ≤ (aD:ℝ)*(aZ+1):=
-           mul_le_mul ae6 (by linarith)
+           mul_le_mul ae7 (by linarith)
               (by positivity) (by positivity)
        calc
          2 * (1/((aD:ℝ)*(aZ+1)))=
@@ -20478,7 +20479,7 @@ lemma zC
         S b n target a d bD aZ τ ell center)=
        fD
         S b n target a d aD aZ τ ell:=by
-  rw[E4,acY]
+  rw[E4,acZ]
   congr 1
  have qU:= congrArg Complex.re PI
  simpa[map_sum,
@@ -20491,7 +20492,7 @@ namespace Erdos689
 lemma F3
   {A:Type*} [AddCommMonoid A]
   (aV bD:ℕ) (c5:ℕ→ A)
-  (aar :ZD aV 2)
+  (aas:ZD aV 2)
   (w8 :∀ aD,
     aD ∈e8
      aV bD→
@@ -20508,23 +20509,23 @@ lemma F3
  let all:=e8 aV bD
  let odd:=(ZM 1 bD).filter
   (fun outside=>ZD outside (2*aV))
- let aad:=(ZM 1 (bD /2)).filter
+ let aae:=(ZM 1 (bD /2)).filter
   (fun outside=>ZD outside (2*aV))
- let Qa:=aad.image (fun outside:ℕ=>2* outside)
- have aax (outside:ℕ)
+ let Qa:=aae.image (fun outside:ℕ=>2* outside)
+ have aay (outside:ℕ)
    (h:ZD outside (2*aV)):
    ZD outside 2∧ZD outside aV:=
   (Zj).mp h
- have ahG (outside:ℕ)
+ have ahH (outside:ℕ)
    (h:ZD outside (2*aV)):¬ 2∣outside:=by
   exact YG.coprime_iff_not_dvd.mp
-   (aax outside h).1.symm
- have ahH:odd⊆all:=by
+   (aay outside h).1.symm
+ have ahI:odd⊆all:=by
   intro outside f8
   obtain ⟨lN,cI⟩:=ZB.mp f8
   exact ZB.mpr
-   ⟨lN,(aax outside cI).2⟩
- have adZ:Qa⊆all:=by
+   ⟨lN,(aay outside cI).2⟩
+ have ad0:Qa⊆all:=by
   intro aD bR
   obtain ⟨outside,f8,rfl⟩:=Ze.mp bR
   obtain ⟨lN,cI⟩:=ZB.mp f8
@@ -20534,81 +20535,81 @@ lemma F3
   apply ZB.mpr
   constructor
   · exact ZK.mpr ⟨by omega,by omega⟩
-  · apply (UZ).mpr
-    exact ⟨aar.symm,(aax outside cI).2⟩
+  · apply (Ud).mpr
+    exact ⟨aas.symm,(aay outside cI).2⟩
  have BL:Disjoint odd Qa:=by
   apply XX.mpr
-  intro aD vh S5
+  intro aD vh S6
   obtain ⟨_,cI⟩:=ZB.mp vh
-  obtain ⟨outside,_,nW⟩:=Ze.mp S5
-  apply ahG aD cI
+  obtain ⟨outside,_,nW⟩:=Ze.mp S6
+  apply ahH aD cI
   rw[← nW]
   exact dvd_mul_right 2 outside
- have afC:odd∪Qa⊆all:=
-  Finset.union_subset ahH adZ
- have ad0 :
+ have afD:odd∪Qa⊆all:=
+  Finset.union_subset ahI ad0
+ have ad1 :
    ∀ aD∈all,aD∉odd∪Qa→
     c5 aD =0:=by
   intro aD bR o3
-  obtain ⟨lN,aao⟩:=
+  obtain ⟨lN,aap⟩:=
    ZB.mp bR
   obtain ⟨gT,dM⟩:=ZK.mp lN
   have akO:aD∉odd:=by
    intro vh
-   exact o3 (Ue Qa vh)
+   exact o3 (Uh Qa vh)
   have oI :2∣aD:=by
    by_contra akP
-   have agd:ZD aD 2:=
+   have agf:ZD aD 2:=
     (YG.coprime_iff_not_dvd.mpr akP).symm
    apply akO
    exact ZB.mpr
     ⟨lN,
      (Zj).mpr
-         ⟨agd,aao⟩⟩
+         ⟨agf,aap⟩⟩
   let outside:=aD /2
   have A3:aD =2* outside:=
    (Zb oI).symm
   have Jh:0<outside:=by omega
-  have ad1:outside≤bD /2:=by
+  have ad2:outside≤bD /2:=by
    apply (Zt (by norm_num:0< (2:ℕ))).mpr
    omega
-  have adq:ZD outside aV:=by
-   apply aao.coprime_dvd_left
+  have adr :ZD outside aV:=by
+   apply aap.coprime_dvd_left
    rw[A3]
    exact WD outside 2
-  have afD :2∣outside:=by
+  have afE :2∣outside:=by
    by_contra ajy
-   have agf:ZD outside 2:=
+   have agg:ZD outside 2:=
     (YG.coprime_iff_not_dvd.mpr ajy).symm
-   have afE:outside∈aad:=by
+   have afF:outside∈aae:=by
     exact ZB.mpr
-     ⟨ZK.mpr ⟨Jh,ad1⟩,
+     ⟨ZK.mpr ⟨Jh,ad2⟩,
         (Zj).mpr
-          ⟨agf,adq⟩⟩
+          ⟨agg,adr⟩⟩
    apply o3
-   apply UN odd
+   apply UO odd
    exact Ze.mpr
-    ⟨outside,afE,A3.symm⟩
+    ⟨outside,afF,A3.symm⟩
   apply w8 aD bR
-  obtain ⟨k,hk⟩:=afD
+  obtain ⟨k,hk⟩:=afE
   rw[A3,hk]
   exact ⟨k,by ring⟩
  change (∑ aD∈all,c5 aD)=
   (∑ outside∈odd,c5 outside)+
-    ∑ outside∈aad,c5 (2* outside)
+    ∑ outside∈aae,c5 (2* outside)
  calc
   (∑ aD∈all,c5 aD)=
      ∑ aD∈odd∪Qa,c5 aD:=by
     symm
-    apply VO afC
-    exact ad0
+    apply VO afD
+    exact ad1
   _ = (∑ outside∈odd,c5 outside)+
      ∑ aD∈Qa,c5 aD:=
     WT BL
   _ =_:=by
     congr 1
     unfold Qa
-    rw[Tx]
+    rw[Ty]
     intro left _ right _ nW
     change 2*left=2*right at nW
     omega
@@ -20627,14 +20628,14 @@ lemma Bk
   cZ S b target a d
    (aD,(aP:ℤ),(dD:ℤ))=0:=by
  unfold cZ
- have ahI:
+ have ahJ:
    f9 S
     (aD,(aP:ℤ),(dD:ℤ))=
    gO
     S aD aP (dD:ℤ) 0:=by
   simp[f9,
    gO]
- rw [ahI,
+ rw [ahJ,
   Ej
    S b aD aP target a d (dD:ℤ) 0
    aR bR w8 fG]
@@ -20769,12 +20770,12 @@ lemma Bl
        a (2 *d)).card:ℂ) -
          gd
           a d n outside aZ τ ell):=by
- have adr :
+ have ads:
    ZD (∏ p∈S,p) outside:=
   ((Zj.mp m6).2).symm
  rw [BH
   S b n target a d outside aZ τ ell aR
-  ha hd had jM eO hb f8 adr
+  ha hd had jM eO hb f8 ads
   (q9
     (∏ p∈S,p) a d outside ha hd m6)
   k6,
@@ -20808,12 +20809,12 @@ lemma z6
        a (2 *d)).card:ℂ) -
          gd
           a d n (2* outside) aZ τ ell):=by
- have acd:=
+ have ace:=
   Zj.mp m6
  rw [zv
   S b n target a d outside aZ τ ell aR
-  ha hd had jM eO hb f8 acd.1.symm
-  acd.2.symm
+  ha hd had jM eO hb f8 ace.1.symm
+  ace.2.symm
   (q9
     (∏ p∈S,p) a d outside ha hd m6)
   k6,
@@ -20853,7 +20854,7 @@ lemma Ds
  let W:=∏ p∈S,p
  let P:=aE n
  let Q:=bZ lower n
- let abW:ℂ:=
+ let abX:ℂ:=
   (((b9 S target b a d*
     (a:ℝ)*d/(W.totient:ℝ)):ℝ):ℂ)
  let orbit:ℕ→ℂ:= fun aD =>
@@ -20870,7 +20871,7 @@ lemma Ds
      (∑ outside∈(ZM 1 P).filter
         (fun outside=>ZD outside (2*W)),
        orbit outside)=
-       abW*k4
+       abX*k4
         (2*W) lower a d n τ ell:=by
     unfold k4
     rw[Zp,Zk]
@@ -20880,7 +20881,7 @@ lemma Ds
     · simp only[if_pos m6]
       have Jh:0<outside:=
        (ZK.mp f8).1
-      dsimp[orbit,abW,Q,W]
+      dsimp[orbit,abX,Q,W]
       rw [Bl
        S b n target a d outside (bZ lower n)
        τ ell aR ha hd cI jM eO hb
@@ -20894,7 +20895,7 @@ lemma Ds
      (∑ outside∈(ZM 1 (P/2)).filter
         (fun outside=>ZD outside (2*W)),
        orbit (2* outside))=
-       abW*kQ
+       abX*kQ
         (2*W) lower a d n τ ell:=by
     unfold kQ
     rw[Zp,Zk]
@@ -20904,7 +20905,7 @@ lemma Ds
     · simp only[if_pos m6]
       have Jh:0<outside:=
        (ZK.mp f8).1
-      dsimp[orbit,abW,Q,W]
+      dsimp[orbit,abX,Q,W]
       rw [z6
        S b n target a d outside (bZ lower n)
        τ ell aR ha hd cI jM eO hb
@@ -20955,7 +20956,7 @@ lemma DU :
  let lower :ℕ→ℕ:= fun m=>ZU (τ*(m:ℝ))
  let Q:=bZ lower n
  have iE:∀ p∈S,p.Prime:= fun p hp=> (aR p hp).1
- have ace:∀ p∈S,p.Prime∧3<p:=
+ have acf:∀ p∈S,p.Prime∧3<p:=
   fun p hp=> ⟨(aR p hp).1,(aR p hp).2.1⟩
  obtain ⟨jM,uY⟩:=
   Dt
@@ -20967,7 +20968,7 @@ lemma DU :
  rw [Ie
   S b n target P Q τ ell iE dM k8]
  unfold j7
- simp_rw[SD]
+ simp_rw[SF]
  apply ZG rfl
  intro a ha
  apply ZG rfl
@@ -20989,7 +20990,7 @@ lemma DU :
             (cT W dD)))=
        (∑ aD∈e8 W P,
          orbit aD).re:=by
-  rw[SD]
+  rw[SF]
   apply ZG rfl
   intro aD bR
   obtain ⟨lN,cI⟩:=
@@ -20999,11 +21000,11 @@ lemma DU :
    S b n target a d P Q aD τ ell iE
        dM k6 k8 gT oP cI
  have akR :=Ds
-  S b n target a d lower τ ell ace ajz ajA
+  S b n target a d lower τ ell acf ajz ajA
     jM uY hb k6
     (fun aD bR w8=>
        BJ
-        S b n target a d aD Q τ ell ace
+        S b n target a d aD Q τ ell acf
         (ZK.mp
           (ZB.mp bR).1).1 k6 w8)
  change
@@ -21057,7 +21058,7 @@ lemma zQ
     S b target (fun m=>ZU (τ*(m:ℝ))) n τ ell -
      ((gJ
        S b n target τ ell:ℝ):ℂ))
- simpa only[Vr,Complex.ofReal_re] using qU
+ simpa only[Vt,Complex.ofReal_re] using qU
 lemma C6
   (Ih:rO)
   (S:Finset ℕ) (b:ℕ→ℕ) (J target:ℕ) (τ ell:ℝ)
@@ -21086,7 +21087,7 @@ lemma C6
  apply WL _ jP
  filter_upwards
   [g9.eventually
-   (eventually_gt_atTop (0:ℕ)),k8] with n dM aoc
+   (eventually_gt_atTop (0:ℕ)),k8] with n dM aob
  have hW:0< ∏ p∈S,p:=
   ZL fun p hp=> (iE p hp).pos
  have k6:0<bZ
@@ -21095,7 +21096,7 @@ lemma C6
    YW hW dM
   nlinarith
  rw [Ih S b J target τ ell aR eO k_ j3 jG
-  n dM k6 aoc]
+  n dM k6 aob]
 lemma z7 (hOMAStop1:_root_.vX)
   (Ih:rO):
   nZ:=by
