@@ -2667,7 +2667,8 @@ theorem flat_final [Finite G] {p m : ℕ} (hp : p.Prime) (hG : Nat.card G = p ^ 
     (Hmono : ∀ i i', i ≤ i' → i' < r 1 → co 1 i ≤ co 1 i')
     (Hinj : ∀ i i', i < r 1 → i' < r 1 → pa 1 i = pa 1 i' → co 1 i = co 1 i' → i = i')
     (hstrict : StrictChainN (pN p G) u s) (Hw3 : ∀ i, i < r 2 → co 2 i ≤ co 1 (pa 2 i)) :
-    ∃ (d : SimsData) (X : Fin d.n → G), d.s = s ∧ SimsGen p u d X (fLen L r) := by
+    ∃ (d : SimsData) (X : Fin d.n → G), d.s = s ∧ SimsGen p u d X (fLen L r) ∧
+      ∀ w i, w ≤ L → i < r w → simsU d X (fOff (fLen L r) w + i) = xs w i := by
   have hd := fData_struct (s := s) (L := L) H0 Hpa Hco H1
   have hdf : ∀ t, 1 ≤ (fData s L r pa co).lv t → fX L r xs t =
       ⁅fX L r xs ((fData s L r pa co).df t).1, fX L r xs ((fData s L r pa co).df t).2⁆ :=
@@ -2717,7 +2718,8 @@ theorem flat_final [Finite G] {p m : ℕ} (hp : p.Prime) (hG : Nat.card G = p ^ 
     rw [h4, h2, h5]
     exact Hw3 _ hi
   refine ⟨⟨(fData s L r pa co).n, (fData s L r pa co).s, (fData s L r pa co).lv,
-    (fData s L r pa co).df, relOrd p (fData s L r pa co) (fX L r xs), b, c⟩, fX L r xs, rfl, ?_⟩
+    (fData s L r pa co).df, relOrd p (fData s L r pa co) (fX L r xs), b, c⟩, fX L r xs, rfl, ?_,
+    fun w i hw hi => ?_⟩
   refine
     { core := fun t ht => flat_core u H0 Hc0 t ht
       valid := hv
@@ -2775,6 +2777,10 @@ theorem flat_final [Finite G] {p m : ℕ} (hp : p.Prime) (hG : Nat.card G = p ^ 
       exact ⟨⟨_, fpos_lt (Nat.zero_le L) hi⟩, fpos_lv (Nat.zero_le L) hi,
         fX_pos xs (Nat.zero_le L) hi⟩
     · exact flat_lev (s := s) (pa := pa) (co := co) HU HL w
+  · show (if h : fOff (fLen L r) w + i < fOff (fLen L r) (L + 1) then
+        fX L r xs ⟨fOff (fLen L r) w + i, h⟩ else 1) = xs w i
+    rw [dif_pos (fpos_lt hw hi)]
+    exact fX_pos xs hw hi
 
 /-- The layer data of the construction. -/
 noncomputable def gR [Finite G] (p s : ℕ) (u : ℕ → G) (w : ℕ) : ℕ :=
@@ -2903,7 +2909,7 @@ theorem sims_gen_of_core [Finite G] {p m : ℕ} (hp : p.Prime) (hG : Nat.card G 
     fun i i' hi hi' hp' hc => sLay_one_inj p s u (lay0 p s u) hi hi' hp' hc
   have Hw3 : ∀ i, i < gR p s u 2 → gCo p s u 2 i ≤ gCo p s u 1 (gPa p s u 2 i) :=
     fun i hi => sLay_w3 p s u (lay0 p s u) hi
-  obtain ⟨d, X, hds, hspec⟩ := flat_final (L := N + 1) (r := gR p s u) (xs := gXs p s u)
+  obtain ⟨d, X, hds, hspec, -⟩ := flat_final (L := N + 1) (r := gR p s u) (xs := gXs p s u)
     (pa := gPa p s u) (co := gCo p s u) hp hG u hr0 Hpa Hco H1 Hx hx0 hgen0 (fun w _ => hU w) hL
     (by omega) Hind (fun w _ => Hcard w) HS1 Hmono Hinj hstrict Hw3
   refine ⟨d, X, fLen (N + 1) (gR p s u), hds, ?_, ?_, hspec⟩

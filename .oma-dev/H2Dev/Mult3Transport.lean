@@ -51,19 +51,29 @@ core-centraliser equations `Σ_t β_v(j, t) w_t = 0` for all `w ∈ K`, all core
 * `m3t_classes_mul_le` (the division step of Corollary 14.1 with Proposition 2.4): if every group
   of `T` has at least `M` codes with data `D` and array pairs in `E`, then `#classes · M ≤ #E`.
 
+* `m3t_family_code` (the family `S_Z0` of (148)): for a Sims core `u` (strict flag) and a complement
+  `Z` of its image `U` in `V`, every ordered basis `x` of `Z` gives a Sims generating set with core
+  `u`, layer-0 generators at `s + l` lifting `x l`, and layer-1 generators independent of `x`
+  (`m3t_sims_gen_of_L0`: `sims_gen_of_core` with an arbitrary layer 0; `m3t_sLay_congr`).
+  `m3t_exists_family_data`: such `u`, `Z` exist, with `dim Z + s = r1` (so `z = r1 - s`).
+* `m3t_mult_count_full`, `m3t_group_codes`: the family gives a set `P` of full codes of `G` in
+  `m3tEfull hp T k` (`k = dim` core centraliser) with `p ^ (z (z - 1)) ≤ #P · p ^ (z k)`.
+* `m3t_classes_mul_le_full`, `m3tEfull_ncard_le`, `m3t_classes_mult` (THE MULTIPLICITY CLASS COUNT):
+  `#classes(T) · p ^ (z (z - 1)) ≤ (Σ_D #m3tED hp T k D) · p ^ (z k)`, and `m3tED hp T k D =
+  m3tE hp T D h2 k` (`m3tED_eq`), empty for `D` with fewer than three layers.
+
 ## How these combine to `H2` (for the assembler)
 
-For the `δ = 0` class-3 set, fix `D` (`cnt3Layers`, `h3`) and `k`. For each class choose a group,
-a Sims core `u` and the family `S_Z0` of (148) with `z = r1 - s`; its codes lie in
-`m3tE hp T D h2 k` (`SimsGen.m3t_code_mem_E`), they number at least `p ^ (z (z - 1) - z k)`
-(`m3t_mult_count`), so `#classes(D, k) · p ^ (z (z-1) - z k) ≤ #m3tE` (`m3t_classes_mul_le`), and
-`#m3tE · p ^ (s k r2) ≤ p ^ PW · 2 ^ r1 p ^ (k (r1 - k)) · Σ_b A_b · deeper` (`m3t_strat_ncard_le`).
-With `cnt3_cfactor_A`'s identification of `Σ_b A_b · deeper` with `Σ_b 2 ^ cnt3A b`, the exponent is
-`PW + A b2 + k (r1 - k) - s k r2 - z (z - 1) + z k + O(m)` = `PW + A b2 - z^2 + k (r1 + z - k - s r2) + O(m)`
-(`Mult3.mult3_exponent_eq`), and at `z = r1 - s` this is the exponent of `H2`.
-Not done here: the construction of the family `S_Z0` with common recorded data (a variant of
-`sims_gen_of_core` with an arbitrary completion of the core, and `a(1, j) = 1` at `δ = 0`), and the
-final real-arithmetic assembly. -/
+For the `δ = 0` class-3 set `T`, split `T` by `k` (`T_k`: the groups with a core of centraliser
+dimension `k`, via `m3t_exists_family_data`, `z = r1 - s`). `m3t_classes_mult` gives
+`#classes(T_k) · 2 ^ (z (z - 1)) ≤ (Σ_D #m3tE T_k D k) · 2 ^ (z k)`; for each `D` with a code
+(`cnt3Layers`, `cnt3_code_facts`) `m3t_strat_ncard_le` gives
+`#m3tE · 2 ^ (s k r2) ≤ 2 ^ PW · 2 ^ r1 2 ^ (k (r1 - k)) · Σ_b A_b · deeper`, and `cnt3_cfactor_A`
+identifies `Σ_b A_b · deeper` with `Σ_b 2 ^ cnt3A b`. The exponent is
+`PW + A b2 + k (r1 - k) - s k r2 - z (z - 1) + z k + O(m)`, which at `z = r1 - s` equals
+`PW + A b2 - (r1 - s)^2 + k (2 r1 - s - k - s r2) + (r1 - s) + O(m)` (`Mult3.mult3_exponent_eq`;
+the extra `r1 - s ≤ m` goes into `C m (log m + 1)`). Left to the assembler: this real-arithmetic
+assembly (sums over `D`, `k`, `b2`, the `2^O(m log m)` data count `hypData`). -/
 
 namespace OMA.SimsLite
 
@@ -1149,5 +1159,596 @@ theorem m3t_classes_mul_le {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (D :
   rwa [← Set.ncard_eq_toFinset_card _ hQf, ← Set.ncard_eq_toFinset_card _ (Set.toFinite E)] at h
 
 end M3tDiv
+
+
+/-! ### The family `S_Z0` of (148): Sims codes with a prescribed completion of the core -/
+
+section M3tFamily
+
+variable {G : Type u} [Group G]
+
+/-- Above layer `0`, the layer construction only sees the core part `x_0, ..., x_{s-1}` of
+layer `0`. -/
+theorem m3t_sLay_congr (p s : ℕ) (u : ℕ → G) {L0 L0' : SLay G} (hs : 0 < s)
+    (h : ∀ a < s, L0.x a = L0'.x a) (w : ℕ) :
+    sLay p s u L0 (w + 1) = sLay p s u L0' (w + 1) := by
+  induction w with
+  | zero =>
+    show sLay p s u L0 1 = sLay p s u L0' 1
+    rw [sLay_one, sLay_one]
+    have hc : cVal s u 0 L0 = cVal s u 0 L0' := by
+      funext j
+      unfold cVal
+      have e1 : cPar s 0 j = j % s := cPar_zero
+      rw [e1, h (j % s) (Nat.mod_lt _ hs)]
+      by_cases hc : j % s < cCor s 0 j <;> simp [hc]
+    rw [hc, cN_zero, cN_zero]
+  | succ w ih =>
+    rw [sLay_succ p s u L0 (w + 1), sLay_succ p s u L0' (w + 1), ih]
+
+/-- `sims_gen_of_core` with an arbitrary layer `0` (a completion `L0` of the core modulo
+`Φ(G)`), also recording the positions of layers `0` and `1`. -/
+theorem m3t_sims_gen_of_L0 [Finite G] {p m : ℕ} (hp : p.Prime) (hG : Nat.card G = p ^ m)
+    {s : ℕ} (hs : 2 ≤ s) (u : ℕ → G) (hstrict : StrictChainN (pN p G) u s)
+    (hW : WkN (pN p G) u s = lcs G 1) (L0 : SLay G) (hx0 : ∀ a < s, L0.x a = u a)
+    (hr0 : s ≤ L0.r) (hgen0 : Subgroup.closure (L0.x '' Set.Iio L0.r) = ⊤)
+    (hind0 : ∀ i < L0.r, L0.x i ∉ Subgroup.closure (L0.x '' Set.Iio i) ⊔ pPhi p G) :
+    ∃ (d : SimsData) (X : Fin d.n → G) (r : ℕ → ℕ), d.s = s ∧ d.n ≤ m ∧ ∑ t, d.a t = m ∧
+      r 0 = L0.r ∧ r 1 = (sLay p s u L0 1).r ∧ SimsGen p u d X r ∧
+      (∀ i < L0.r, simsU d X i = L0.x i) ∧
+      (∀ v < (sLay p s u L0 1).r, simsU d X (L0.r + v) = (sLay p s u L0 1).x v) := by
+  have : Fact p.Prime := ⟨hp⟩
+  have hpg : IsPGroup p G := IsPGroup.of_card hG
+  have : Group.IsNilpotent G := hpg.isNilpotent
+  have hs0 : 0 < s := by omega
+  have hcore := core_lieE hp hG hW
+  have hU := sLay_lcs p s u L0 hp hG hs0 hx0 (by rw [hgen0, top_sup_eq]) hcore hr0
+  obtain ⟨N, hN⟩ : ∃ N, lcs G N = ⊥ := Subgroup.nilpotent_iff_lowerCentralSeries.mp inferInstance
+  have hL : lcs G (N + 1 + 1) = ⊥ :=
+    le_bot_iff.mp (hN ▸ lcs_antitone (D := G) (show N ≤ N + 1 + 1 by omega))
+  have Hind : ∀ w i, i < (sLay p s u L0 w).r → (sLay p s u L0 w).x i ∉
+      Subgroup.closure ((sLay p s u L0 w).x '' Set.Iio i) ⊔ layK p G w := by
+    intro w i hi
+    rcases w with _ | w
+    · exact hind0 i hi
+    · exact sLay_indep p s u L0 w hi
+  have Heq : ∀ w, Subgroup.closure ((sLay p s u L0 w).x '' Set.Iio (sLay p s u L0 w).r) ⊔
+      layK p G w = lcs G w := by
+    intro w
+    rcases w with _ | w
+    · show Subgroup.closure (L0.x '' Set.Iio L0.r) ⊔ pPhi p G = lcs G 0
+      rw [hgen0, top_sup_eq, lcs_zero]
+    · apply le_antisymm
+      · refine sup_le ?_ (layK_le_lcs p w)
+        rw [Subgroup.closure_le]
+        rintro _ ⟨i, -, rfl⟩
+        exact sLay_mem p s u L0 (w + 1) i
+      · exact (hU w).trans (sup_le_sup_left (lcs_succ_le_layK p (w + 1)) _)
+  have Hcard : ∀ w, p ^ (sLay p s u L0 w).r * Nat.card (layK p G w) = Nat.card (lcs G w) := by
+    intro w
+    have hmem : ∀ i, (sLay p s u L0 w).x i ∈ lcs G w := fun i => sLay_mem p s u L0 w i
+    have hN' : ∀ j, (Subgroup.closure ((sLay p s u L0 w).x '' Set.Iio j) ⊔
+        layK p G w).Normal :=
+      fun j => layK_normal_sup p w _ (by rintro _ ⟨i, -, rfl⟩; exact hmem i)
+    have h1 := card_growth hp hG (layK p G w) (v := (sLay p s u L0 w).x) (sLay p s u L0 w).r
+      (fun k hk => Hind w k hk)
+    have h2 := card_closure_sup_le_of hp.pos (layK p G w) (sLay p s u L0 w).x hN'
+      (fun j => pow_mem_layK p w _ (hmem j)) (sLay p s u L0 w).r
+    rw [Heq w] at h1 h2
+    exact le_antisymm h1 h2
+  have Hpa : ∀ w i, i < (sLay p s u L0 (w + 1)).r →
+      (sLay p s u L0 (w + 1)).par i < (sLay p s u L0 w).r :=
+    fun w i hi => (sLay_gen p s u L0 hs0 hr0 w hi).1
+  have Hco : ∀ w i, i < (sLay p s u L0 (w + 1)).r → (sLay p s u L0 (w + 1)).cor i < s :=
+    fun w i hi => (sLay_gen p s u L0 hs0 hr0 w hi).2.1
+  have H1 : ∀ i, i < (sLay p s u L0 1).r → (sLay p s u L0 1).par i < (sLay p s u L0 1).cor i :=
+    fun i hi => (sLay_gen p s u L0 hs0 hr0 0 hi).2.2.1 rfl
+  have Hx : ∀ w i, i < (sLay p s u L0 (w + 1)).r → (sLay p s u L0 (w + 1)).x i =
+      ⁅(sLay p s u L0 w).x ((sLay p s u L0 (w + 1)).par i),
+        (sLay p s u L0 0).x ((sLay p s u L0 (w + 1)).cor i)⁆ := by
+    intro w i hi
+    obtain ⟨-, hc, -, he⟩ := sLay_gen p s u L0 hs0 hr0 w hi
+    have e0 : (sLay p s u L0 0).x ((sLay p s u L0 (w + 1)).cor i) =
+        u ((sLay p s u L0 (w + 1)).cor i) := hx0 _ hc
+    rw [e0]
+    exact he
+  have HS1 : ∀ k ≤ s, ∀ a b, a < b → b < k → ⁅u a, u b⁆ ∈
+      Subgroup.closure ((sLay p s u L0 1).x ''
+        {i | i < (sLay p s u L0 1).r ∧ (sLay p s u L0 1).cor i < k}) ⊔ pN p G :=
+    fun k hk a b hab hb => sLay_span_one p s u L0 hs0 hx0 hk hab hb
+  have Hmono : ∀ i i', i ≤ i' → i' < (sLay p s u L0 1).r →
+      (sLay p s u L0 1).cor i ≤ (sLay p s u L0 1).cor i' :=
+    fun i i' h hi' => sLay_one_cor_mono p s u L0 h hi'
+  have Hinj : ∀ i i', i < (sLay p s u L0 1).r → i' < (sLay p s u L0 1).r →
+      (sLay p s u L0 1).par i = (sLay p s u L0 1).par i' →
+      (sLay p s u L0 1).cor i = (sLay p s u L0 1).cor i' → i = i' :=
+    fun i i' hi hi' hp' hc => sLay_one_inj p s u L0 hi hi' hp' hc
+  have Hw3 : ∀ i, i < (sLay p s u L0 2).r →
+      (sLay p s u L0 2).cor i ≤ (sLay p s u L0 1).cor ((sLay p s u L0 2).par i) :=
+    fun i hi => sLay_w3 p s u L0 hi
+  obtain ⟨d, X, hds, hspec, hpos⟩ := flat_final (L := N + 1)
+    (r := fun w => (sLay p s u L0 w).r) (xs := fun w i => (sLay p s u L0 w).x i)
+    (pa := fun w i => (sLay p s u L0 w).par i) (co := fun w i => (sLay p s u L0 w).cor i)
+    hp hG u hr0 Hpa Hco H1 Hx hx0 hgen0 (fun w _ => hU w) hL (by omega) Hind
+    (fun w _ => Hcard w) HS1 Hmono Hinj hstrict Hw3
+  have hsum : ∑ t, d.a t = m := by
+    have h1 := hspec.realizes.card
+    rw [hG] at h1
+    exact (Nat.pow_right_injective hp.two_le h1).symm
+  refine ⟨d, X, fLen (N + 1) (fun w => (sLay p s u L0 w).r), hds, ?_, hsum, ?_, ?_, hspec, ?_, ?_⟩
+  · rw [← hsum]
+    exact hspec.n_le_sum
+  · exact fLen_of_le (Nat.zero_le _)
+  · exact fLen_of_le (by omega)
+  · intro i hi
+    have h := hpos 0 i (Nat.zero_le _) hi
+    have e : ∀ q : ℕ → ℕ, fOff q 0 + i = i := fun q => Nat.zero_add i
+    rw [e] at h
+    exact h
+  · intro v hv
+    have h := hpos 1 v (by omega) hv
+    rw [fOff_one] at h
+    exact h
+
+/-- Layer `0` with a prescribed completion of the core: `u_0, ..., u_{s-1}, y_0, ..., y_{z-1}`. -/
+def m3tL0 (s z : ℕ) (u y : ℕ → G) : SLay G where
+  r := s + z
+  x := fun i => if i < s then u i else y (i - s)
+  par := id
+  cor := id
+
+lemma m3tL0_x_lt {s z : ℕ} {u y : ℕ → G} {i : ℕ} (h : i < s) : (m3tL0 s z u y).x i = u i :=
+  if_pos h
+
+lemma m3tL0_x_add {s z : ℕ} {u y : ℕ → G} (l : ℕ) : (m3tL0 s z u y).x (s + l) = y l := by
+  show (if s + l < s then u (s + l) else y (s + l - s)) = y l
+  rw [if_neg (by omega), Nat.add_sub_cancel_left]
+
+/-- The completed layer `0` generates `G` and is independent modulo `Φ(G)`: the core images span
+`U`, the `y_l` lift a basis of a complement `Z` of `U` in `V`. -/
+theorem m3tL0_props [Finite G] {p : ℕ} [Fact p.Prime] (hpg : IsPGroup p G) {s : ℕ} (u : ℕ → G)
+    (hind : ∀ k < s, u k ∉ Subgroup.closure (u '' Set.Iio k) ⊔ pPhi p G)
+    (Z : Submodule (ZMod p) (Additive (VQ p G)))
+    (hZ : Z ⊓ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊥)
+    (hZtop : Z ⊔ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊤)
+    (z : ℕ) (hz : finrank (ZMod p) Z = z) (x : Fin z → Z) (hx : LinearIndependent (ZMod p) x)
+    (y : ℕ → G)
+    (hy : ∀ l (hl : l < z), Additive.ofMul (piV p G (y l)) = ((x ⟨l, hl⟩ : Z) : Additive (VQ p G))) :
+    Subgroup.closure ((m3tL0 s z u y).x '' Set.Iio (m3tL0 s z u y).r) = ⊤ ∧
+      ∀ i < (m3tL0 s z u y).r, (m3tL0 s z u y).x i ∉
+        Subgroup.closure ((m3tL0 s z u y).x '' Set.Iio i) ⊔ pPhi p G := by
+  have : Finite (VQ p G) := Finite.of_surjective _ piV_surjective
+  have : Finite (Additive (VQ p G)) := inferInstance
+  have : Module.Finite (ZMod p) (Additive (VQ p G)) := inferInstance
+  have hpker : ∀ g ∈ pPhi p G, Additive.ofMul (piV p G g) = 0 := by
+    intro g hg
+    have h : g ∈ (piV p G).ker := by rw [ker_piV]; exact hg
+    rw [MonoidHom.mem_ker.mp h]
+    rfl
+  constructor
+  · apply closure_eq_top_of_sup_frattini
+    rw [frattini_eq_pPhi hpg, eq_top_iff]
+    intro g _
+    have hUle : Mult3.coreImg (p := p) (fun j : Fin s => u j.val) ≤ Mult3.imgSub (p := p)
+        (Subgroup.closure ((m3tL0 s z u y).x '' Set.Iio (m3tL0 s z u y).r)) := by
+      unfold Mult3.coreImg
+      rw [Submodule.span_le]
+      rintro _ ⟨j, rfl⟩
+      refine Mult3.mem_imgSub.mpr ⟨u j.val, Subgroup.subset_closure ⟨j.val, ?_, m3tL0_x_lt j.isLt⟩,
+        rfl⟩
+      show j.val < s + z
+      have := j.isLt
+      omega
+    have hspan : Submodule.span (ZMod p) (Set.range x) = ⊤ :=
+      hx.span_eq_top_of_card_eq_finrank' (by rw [Fintype.card_fin, hz])
+    have hZle : Z ≤ Mult3.imgSub (p := p)
+        (Subgroup.closure ((m3tL0 s z u y).x '' Set.Iio (m3tL0 s z u y).r)) := by
+      intro v hv
+      have h1 : Submodule.span (ZMod p) (Set.range x) ≤ (Mult3.imgSub (p := p)
+          (Subgroup.closure ((m3tL0 s z u y).x '' Set.Iio (m3tL0 s z u y).r))).comap
+            Z.subtype := by
+        rw [Submodule.span_le]
+        rintro _ ⟨l, rfl⟩
+        refine Submodule.mem_comap.mpr (Mult3.mem_imgSub.mpr ⟨y l.val,
+          Subgroup.subset_closure ⟨s + l.val, ?_, m3tL0_x_add l.val⟩, hy l.val l.isLt⟩)
+        show s + l.val < s + z
+        have := l.isLt
+        omega
+      have h2 : (⟨v, hv⟩ : Z) ∈ Submodule.span (ZMod p) (Set.range x) := by
+        rw [hspan]
+        exact Submodule.mem_top
+      exact h1 h2
+    have hv : Additive.ofMul (piV p G g) ∈ Mult3.imgSub (p := p)
+        (Subgroup.closure ((m3tL0 s z u y).x '' Set.Iio (m3tL0 s z u y).r)) := by
+      have h0 : Additive.ofMul (piV p G g) ∈
+          Z ⊔ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) := by
+        rw [hZtop]
+        exact Submodule.mem_top
+      exact (sup_le hZle hUle) h0
+    obtain ⟨b, hb, hbg⟩ := Mult3.mem_imgSub.mp hv
+    have hpe : piV p G g = piV p G b := (congrArg Additive.toMul hbg).symm
+    rw [piV_eq_iff] at hpe
+    rw [← inv_mul_cancel_right g b]
+    exact Subgroup.mul_mem _ (Subgroup.mem_sup_right hpe) (Subgroup.mem_sup_left hb)
+  · intro i hi hmem
+    have hi' : i < s + z := hi
+    by_cases his : i < s
+    · have himg : (m3tL0 s z u y).x '' Set.Iio i = u '' Set.Iio i :=
+        Set.image_congr (fun j hj => m3tL0_x_lt (lt_trans (Set.mem_Iio.mp hj) his))
+      rw [m3tL0_x_lt his, himg] at hmem
+      exact hind i his hmem
+    · obtain ⟨l, rfl⟩ : ∃ l, i = s + l := ⟨i - s, by omega⟩
+      have hl : l < z := by omega
+      rw [m3tL0_x_add] at hmem
+      obtain ⟨Wv, hWv⟩ : ∃ Wv : Submodule (ZMod p) (Additive (VQ p G)),
+          Wv = Mult3.coreImg (p := p) (fun j : Fin s => u j.val) ⊔
+            Submodule.span (ZMod p) ((fun l' : Fin z => ((x l' : Z) : Additive (VQ p G))) ''
+              {l' | l'.val < l}) := ⟨_, rfl⟩
+      have hle : Subgroup.closure ((m3tL0 s z u y).x '' Set.Iio (s + l)) ⊔ pPhi p G ≤
+          Alt2.preV (p := p) Wv := by
+        refine sup_le ?_ ?_
+        · rw [Subgroup.closure_le]
+          rintro _ ⟨j, hj, rfl⟩
+          have hj' : j < s + l := hj
+          show Additive.ofMul (piV p G ((m3tL0 s z u y).x j)) ∈ Wv
+          rw [hWv]
+          by_cases hjs : j < s
+          · rw [m3tL0_x_lt hjs]
+            exact Submodule.mem_sup_left (Submodule.subset_span ⟨⟨j, hjs⟩, rfl⟩)
+          · obtain ⟨l', rfl⟩ : ∃ l', j = s + l' := ⟨j - s, by omega⟩
+            have hl' : l' < z := by omega
+            rw [m3tL0_x_add, hy l' hl']
+            exact Submodule.mem_sup_right (Submodule.subset_span
+              ⟨⟨l', hl'⟩, show l' < l by omega, rfl⟩)
+        · intro g hg
+          show Additive.ofMul (piV p G g) ∈ Wv
+          rw [hpker g hg]
+          exact Wv.zero_mem
+      have h1 : ((x ⟨l, hl⟩ : Z) : Additive (VQ p G)) ∈ Wv := by
+        rw [← hy l hl]
+        exact hle hmem
+      rw [hWv] at h1
+      obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp h1
+      have hbZ : b ∈ Z := by
+        refine (Submodule.span_le.mpr ?_) hb
+        rintro _ ⟨l', -, rfl⟩
+        exact (x l').2
+      have haZ : a ∈ Z := by
+        rw [eq_sub_of_add_eq hab]
+        exact Z.sub_mem (x ⟨l, hl⟩).2 hbZ
+      have ha0 : a = 0 := by
+        have h0 : a ∈ Z ⊓ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) :=
+          Submodule.mem_inf.mpr ⟨haZ, ha⟩
+        rw [hZ, Submodule.mem_bot] at h0
+        exact h0
+      rw [ha0, zero_add] at hab
+      have hli : LinearIndependent (ZMod p)
+          (fun l' : Fin z => ((x l' : Z) : Additive (VQ p G))) :=
+        hx.map' Z.subtype (Submodule.ker_subtype Z)
+      apply hli.notMem_span_image (s := {l' : Fin z | l'.val < l}) (x := ⟨l, hl⟩) (by simp)
+      have h2 : ((x ⟨l, hl⟩ : Z) : Additive (VQ p G)) ∈ Submodule.span (ZMod p)
+          ((fun l' : Fin z => ((x l' : Z) : Additive (VQ p G))) '' {l' | l'.val < l}) :=
+        hab ▸ hb
+      exact h2
+
+/-- THE FAMILY `S_Z0` of (148) (Section 13.1): for a Sims core `u` of a `p`-group (the strict flag
+of BNV 5.2) and a complement `Z` of its image `U` in `V`, every ordered basis `x` of `Z` gives a Sims
+generating set with core `u`, layer-0 generators `X_{s+l}` lifting `x_l`, and layer-1 generators
+`(sLay p s u (lay0 p s u) 1).x v` independent of `x` (the weight-2 generators only see the core). -/
+theorem m3t_family_code [Finite G] {p m : ℕ} [Fact p.Prime] (hp : p.Prime)
+    (hG : Nat.card G = p ^ m) {s : ℕ} (hs : 2 ≤ s) (u : ℕ → G)
+    (hstrict : StrictChainN (pN p G) u s) (hW : WkN (pN p G) u s = lcs G 1)
+    (hind : ∀ k < s, u k ∉ Subgroup.closure (u '' Set.Iio k) ⊔ pPhi p G)
+    (Z : Submodule (ZMod p) (Additive (VQ p G)))
+    (hZ : Z ⊓ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊥)
+    (hZtop : Z ⊔ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊤)
+    (x : Fin (finrank (ZMod p) Z) → Z) (hx : LinearIndependent (ZMod p) x) :
+    ∃ (d : SimsData) (X : Fin d.n → G) (r : ℕ → ℕ), d.s = s ∧ d.n ≤ m ∧ ∑ t, d.a t = m ∧
+      r 0 = s + finrank (ZMod p) Z ∧ r 1 = (sLay p s u (lay0 p s u) 1).r ∧ SimsGen p u d X r ∧
+      (∀ j < s, simsU d X j = u j) ∧
+      (∀ l : Fin (finrank (ZMod p) Z),
+        Additive.ofMul (piV p G (simsU d X (s + l.val))) = ((x l : Z) : Additive (VQ p G))) ∧
+      (∀ v < (sLay p s u (lay0 p s u) 1).r,
+        simsU d X (s + finrank (ZMod p) Z + v) = (sLay p s u (lay0 p s u) 1).x v) := by
+  have hpg : IsPGroup p G := IsPGroup.of_card hG
+  obtain ⟨y, hy⟩ : ∃ y : ℕ → G, ∀ l (hl : l < finrank (ZMod p) Z),
+      Additive.ofMul (piV p G (y l)) = ((x ⟨l, hl⟩ : Z) : Additive (VQ p G)) :=
+    ⟨fun l => if h : l < finrank (ZMod p) Z then
+        liftV (Additive.toMul ((x ⟨l, h⟩ : Z) : Additive (VQ p G))) else 1, fun l hl => by
+      dsimp only
+      rw [dif_pos hl, piV_liftV, ofMul_toMul]⟩
+  obtain ⟨hgen0, hind0⟩ := m3tL0_props hpg u hind Z hZ hZtop (finrank (ZMod p) Z) rfl x hx y hy
+  obtain ⟨d, X, r, hds, hnm, hsum, hr0, hr1, hS, hpos0, hpos1⟩ :=
+    m3t_sims_gen_of_L0 hp hG hs u hstrict hW (m3tL0 s (finrank (ZMod p) Z) u y)
+      (fun a ha => m3tL0_x_lt ha) (by show s ≤ s + _; omega) hgen0 hind0
+  have hcong : sLay p s u (m3tL0 s (finrank (ZMod p) Z) u y) 1 = sLay p s u (lay0 p s u) 1 :=
+    m3t_sLay_congr p s u (by omega) (fun a ha => by rw [m3tL0_x_lt ha, lay0_x_lt p s u ha]) 0
+  refine ⟨d, X, r, hds, hnm, hsum, hr0, hr1.trans (by rw [hcong]), hS, fun j hj => ?_,
+    fun l => ?_, fun v hv => ?_⟩
+  · rw [hpos0 j (by show j < s + _; omega), m3tL0_x_lt hj]
+  · rw [hpos0 (s + l.val) (by show s + l.val < s + _; have := l.isLt; omega), m3tL0_x_add]
+    exact hy l.val l.isLt
+  · have h := hpos1 v (by rw [hcong]; exact hv)
+    rw [hcong] at h
+    exact h
+
+/-- Existence of the data of the family: a Sims core `u` (`s = simsRank G`) and a complement `Z`
+of its image in `V`, of dimension `r1 - s` (`dim Z_0 = r1 - s`, Section 13.1). -/
+theorem m3t_exists_family_data [Finite G] {p m : ℕ} [Fact p.Prime] (hp : p.Prime)
+    (hG : Nat.card G = p ^ m) (hna : lcs G 1 ≠ ⊥) :
+    2 ≤ simsRank G ∧ ∃ u : ℕ → G, StrictChainN (pN p G) u (simsRank G) ∧
+      WkN (pN p G) u (simsRank G) = lcs G 1 ∧
+      (∀ k < simsRank G, u k ∉ Subgroup.closure (u '' Set.Iio k) ⊔ pPhi p G) ∧
+      ∃ Z : Submodule (ZMod p) (Additive (VQ p G)),
+        Z ⊓ Mult3.coreImg (p := p) (fun j : Fin (simsRank G) => u j.val) = ⊥ ∧
+        Z ⊔ Mult3.coreImg (p := p) (fun j : Fin (simsRank G) => u j.val) = ⊤ ∧
+        finrank (ZMod p) Z + simsRank G = Group.rank G := by
+  have hpg : IsPGroup p G := IsPGroup.of_card hG
+  have : Finite (VQ p G) := Finite.of_surjective _ piV_surjective
+  have : Finite (Additive (VQ p G)) := inferInstance
+  have : Module.Finite (ZMod p) (Additive (VQ p G)) := inferInstance
+  obtain ⟨hs2, u, hstrict, hW, hind, hcore⟩ := exists_core hp hG hna
+  obtain ⟨Z, hZ⟩ := Submodule.exists_isCompl
+    (Mult3.coreImg (p := p) (fun j : Fin (simsRank G) => u j.val))
+  have hrange : Set.range (fun j : Fin (simsRank G) => u j.val) = u '' Set.Iio (simsRank G) := by
+    ext w
+    constructor
+    · rintro ⟨j, rfl⟩
+      exact ⟨j.val, j.isLt, rfl⟩
+    · rintro ⟨i, hi, rfl⟩
+      exact ⟨⟨i, hi⟩, rfl⟩
+  have hcore' : lcs G 1 ≤ ⁅Subgroup.closure (Set.range (fun j : Fin (simsRank G) => u j.val)),
+      Subgroup.closure (Set.range (fun j : Fin (simsRank G) => u j.val))⁆ ⊔ lcs G 2 := by
+    rw [hrange]
+    exact hcore
+  obtain ⟨-, hdim⟩ := Mult3.group_coreCent_inf_eq_bot (p := p) hpg
+    (fun j : Fin (simsRank G) => u j.val) hcore' rfl
+  have h := Submodule.finrank_sup_add_finrank_inf_eq Z
+    (Mult3.coreImg (p := p) (fun j : Fin (simsRank G) => u j.val))
+  rw [hZ.symm.inf_eq_bot, hZ.symm.sup_eq_top, finrank_bot, finrank_top, hdim] at h
+  have hfr : finrank (ZMod p) (Additive (VQ p G)) = Group.rank G :=
+    Nat.pow_right_injective hp.two_le
+      ((card_eq_pow_finrank_elemQ (p := p) (pPhi p G)).symm.trans (card_V hpg))
+  refine ⟨hs2, u, hstrict, hW, hind, Z, hZ.symm.inf_eq_bot, hZ.symm.sup_eq_top, ?_⟩
+  omega
+
+end M3tFamily
+
+/-! ### Proposition 13.1 on full codes, the division step, and the class count -/
+
+section M3tFull
+
+variable {p : ℕ}
+
+/-- Proposition 13.1 on full codes: a family of codes of one `p`-group indexed by the ordered bases
+`x` of `Z ≤ V` (with possibly different recorded data), with common core `u`, common layer-1
+generators `y`, and free layer-0 generators at positions `z0 + l` lifting `x l`, produces at least
+`p ^ (z (z - 1) - z dim K)` distinct full codes. -/
+theorem m3t_mult_count_full [Fact p.Prime] (hp : p.Prime) {G : Type} [Group G] [Finite G]
+    (hG : IsPGroup p G) {m s : ℕ} (u : Fin s → G) (Z : Submodule (ZMod p) (Additive (VQ p G)))
+    (z0 : ℕ) (y : ℕ → G)
+    (F : {x : Fin (finrank (ZMod p) Z) → Z // LinearIndependent (ZMod p) x} → FullData p m)
+    (hF : ∀ x, ∃ (u' : ℕ → G) (d : SimsData) (X : Fin d.n → G) (r : ℕ → ℕ)
+      (hS : SimsGen p u' d X r) (hnm : d.n ≤ m) (hs2 : 2 ≤ d.s) (hsum : ∑ t, d.a t = m),
+      hS.enc hp m hnm hs2 hsum = F x ∧ 2 < (F x).1.1.val ∧ s ≤ fibR (F x).1 0 ∧
+      z0 + finrank (ZMod p) Z ≤ fibR (F x).1 0 ∧ (∀ j : Fin s, simsU d X j.val = u j) ∧
+      (∀ l : Fin (finrank (ZMod p) Z),
+        Additive.ofMul (piV p G (simsU d X (z0 + l.val))) = ((x.1 l : Z) : Additive (VQ p G))) ∧
+      ∀ v < fibR (F x).1 1, simsU d X (fibR (F x).1 0 + v) = y v) :
+    Nat.card (ZMod p) ^ (finrank (ZMod p) Z * (finrank (ZMod p) Z - 1)) ≤
+      Nat.card (Set.range F) * Nat.card (ZMod p) ^ (finrank (ZMod p) Z *
+        finrank (ZMod p) (Mult3.coreCent (lamLin (p := p) (G := G)) (Mult3.coreImg (p := p) u))) := by
+  have : NeZero p := ⟨hp.ne_zero⟩
+  have : Finite (VQ p G) := Finite.of_surjective _ piV_surjective
+  have : Finite (Additive (VQ p G)) := inferInstance
+  have : Module.Finite (ZMod p) (Additive (VQ p G)) := inferInstance
+  have hpc := Mult3.prop_13_1_count (lamLin (p := p) (G := G)) Mult3.lamLin_alt
+    (fun j => Additive.ofMul (piV p G (u j))) Z
+  refine hpc.trans (Nat.mul_le_mul_right _ ?_)
+  set R := fun x : {x : Fin (finrank (ZMod p) Z) → Z // LinearIndependent (ZMod p) x} =>
+    Mult3.coreRow (lamLin (p := p) (G := G)) (fun j => Additive.ofMul (piV p G (u j)))
+      (fun l => (x.1 l : Additive (VQ p G))) with hRdef
+  have hRF : ∀ x x', F x = F x' → R x = R x' := by
+    intro x x' hxx
+    obtain ⟨u1, d1, X1, r1', hS1, hnm1, hs21, hsum1, e1, h2a, hsa, hza, hc1, hz1, hw1⟩ := hF x
+    obtain ⟨u2, d2, X2, r2', hS2, hnm2, hs22, hsum2, e2, -, -, -, hc2, hz2, hw2⟩ := hF x'
+    rw [hxx] at e1 h2a hsa hza hw1
+    funext l j
+    show lamLin (p := p) (G := G) (Additive.ofMul (piV p G (u j))) (x.1 l : Additive (VQ p G)) =
+      lamLin (p := p) (G := G) (Additive.ofMul (piV p G (u j))) (x'.1 l : Additive (VQ p G))
+    conv_lhs => rw [← hz1 l, ← hc1 j]
+    conv_rhs => rw [← hz2 l, ← hc2 j]
+    revert e1 e2 h2a hsa hza hw1 hw2
+    generalize F x' = q
+    obtain ⟨D, B, C⟩ := q
+    intro e1 e2 h2a hsa hza hw1 hw2
+    have h2' : 2 < D.1.val := h2a
+    have hsa' : s ≤ fibR D 0 := hsa
+    have hza' : z0 + finrank (ZMod p) Z ≤ fibR D 0 := hza
+    exact m3t_lamLin_eq_of_code hp hG hS1 hS2 hnm1 hs21 hsum1 hnm2 hs22 hsum2
+      (D := D) (B₁ := B) (B₂ := B) (C := C) e1 e2 h2'
+      (fun v hv => (hw1 v hv).trans (hw2 v hv).symm) (by have := j.isLt; omega)
+      (by have := l.isLt; omega)
+  let g : Set.range F → Set.range R := fun yy => ⟨R (Classical.choose yy.2), _, rfl⟩
+  have hg : Function.Surjective g := by
+    rintro ⟨_, x, rfl⟩
+    refine ⟨⟨F x, x, rfl⟩, Subtype.ext ?_⟩
+    exact hRF _ _ (Classical.choose_spec (⟨x, rfl⟩ : ∃ x', F x' = F x))
+  exact Nat.card_le_card_of_surjective g hg
+
+/-- The division step of Corollary 14.1 on full codes, with Proposition 2.4 (`simsCode_rigid`):
+if every group of `T` has a set `P ⊆ E` of its full codes with `A ≤ #P · B`, then
+`#classes(T) · A ≤ #E · B`. -/
+theorem m3t_classes_mul_le_full {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0})
+    (E : Set (FullData p m)) (A B : ℕ)
+    (hT : ∀ G ∈ T, ∃ P ⊆ E, (∀ y ∈ P, SimsCode hp m G y) ∧ A ≤ P.ncard * B) :
+    (Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) '' T).ncard * A ≤
+      E.ncard * B := by
+  classical
+  set Q := Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) '' T with hQdef
+  rcases Q.finite_or_infinite with hQf | hQi
+  swap
+  · rw [hQi.ncard, Nat.zero_mul]
+    exact Nat.zero_le _
+  have hsel : ∀ q ∈ Q, ∃ G ∈ T,
+      Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) G = q := fun q hq => hq
+  choose! Gs hGsT hGsq using hsel
+  have hP : ∀ q ∈ Q, ∃ P ⊆ E, (∀ y ∈ P, SimsCode hp m (Gs q) y) ∧ A ≤ P.ncard * B :=
+    fun q hq => hT (Gs q) (hGsT q hq)
+  choose! Ps hPE hPc hPA using hP
+  set S := hQf.toFinset with hS
+  set Pf := fun q => (Set.toFinite (Ps q)).toFinset with hPf
+  have hdisj : ∀ q ∈ S, ∀ q' ∈ S, q ≠ q' → Disjoint (Pf q) (Pf q') := by
+    intro q hq q' hq' hne
+    rw [Finset.disjoint_left]
+    intro y hy hy'
+    apply hne
+    have hq1 := hQf.mem_toFinset.mp hq
+    have hq2 := hQf.mem_toFinset.mp hq'
+    obtain ⟨e⟩ := simsCode_rigid hp (hPc q hq1 y ((Set.toFinite _).mem_toFinset.mp hy))
+      (hPc q' hq2 y ((Set.toFinite _).mem_toFinset.mp hy'))
+    rw [← hGsq q hq1, ← hGsq q' hq2]
+    exact Quotient.sound ⟨CategoryTheory.InducedCategory.isoMk (MulEquiv.toGrpIso e)⟩
+  have hsub : S.biUnion Pf ⊆ (Set.toFinite E).toFinset := by
+    intro y hy
+    obtain ⟨q, hq, hyq⟩ := Finset.mem_biUnion.mp hy
+    exact (Set.toFinite E).mem_toFinset.mpr
+      (hPE q (hQf.mem_toFinset.mp hq) ((Set.toFinite _).mem_toFinset.mp hyq))
+  calc Q.ncard * A = ∑ _q ∈ S, A := by
+        rw [Finset.sum_const, smul_eq_mul, Set.ncard_eq_toFinset_card _ hQf]
+    _ ≤ ∑ q ∈ S, (Pf q).card * B := Finset.sum_le_sum fun q hq => by
+        rw [hPf]
+        dsimp only
+        rw [← Set.ncard_eq_toFinset_card _ (Set.toFinite _)]
+        exact hPA q (hQf.mem_toFinset.mp hq)
+    _ = (∑ q ∈ S, (Pf q).card) * B := (Finset.sum_mul _ _ _).symm
+    _ = (S.biUnion Pf).card * B := by rw [Finset.card_biUnion hdisj]
+    _ ≤ (Set.toFinite E).toFinset.card * B := Nat.mul_le_mul_right _ (Finset.card_le_card hsub)
+    _ = E.ncard * B := by rw [← Set.ncard_eq_toFinset_card _ (Set.toFinite E)]
+
+/-- The full codes whose commutator array lies in a stratum of dimension `k` (`m3tE`). -/
+def m3tEfull {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) : Set (FullData p m) :=
+  {y | ∃ h2 : 2 < y.1.1.val, y.2 ∈ m3tE hp T y.1 h2 k}
+
+/-- The stratum set of one recorded data `D` (empty unless `D` has three or more layers). -/
+def m3tED {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) (D : RecData m) :
+    Set ((Fin D.2.2.1.tot → Fin D.2.2.1.tot → Fin (p ^ m)) ×
+      (Fin D.2.2.1.tot → Fin D.2.2.1.tot → Fin D.2.2.1.tot → Fin (p ^ m))) :=
+  {y | ∃ h2 : 2 < D.1.val, y ∈ m3tE hp T D h2 k}
+
+theorem m3tED_eq {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) (D : RecData m)
+    (h2 : 2 < D.1.val) : m3tED hp T k D = m3tE hp T D h2 k := by
+  ext y
+  exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨h2, h⟩⟩
+
+theorem m3tED_eq_empty {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) (D : RecData m)
+    (h2 : ¬ 2 < D.1.val) : m3tED hp T k D = ∅ := by
+  ext y
+  exact ⟨fun ⟨h, _⟩ => absurd h h2, fun h => h.elim⟩
+
+/-- The full stratum set is the disjoint union over the recorded data. -/
+theorem m3tEfull_ncard_le {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) :
+    (m3tEfull (m := m) hp T k).ncard ≤ ∑ D : RecData m, (m3tED hp T k D).ncard := by
+  classical
+  have hsub : m3tEfull (m := m) hp T k ⊆ ⋃ D ∈ (Finset.univ : Finset (RecData m)),
+      (Sigma.mk D) '' m3tED hp T k D := by
+    rintro ⟨D, y⟩ ⟨h2, hy⟩
+    exact Set.mem_iUnion₂.mpr ⟨D, Finset.mem_univ _, y, ⟨h2, hy⟩, rfl⟩
+  calc (m3tEfull (m := m) hp T k).ncard
+      ≤ (⋃ D ∈ (Finset.univ : Finset (RecData m)), (Sigma.mk D) '' m3tED hp T k D).ncard :=
+        Set.ncard_le_ncard hsub (Set.toFinite _)
+    _ ≤ ∑ D ∈ (Finset.univ : Finset (RecData m)), ((Sigma.mk D) '' m3tED hp T k D).ncard :=
+        m3t_ncard_biUnion_le _ _
+    _ ≤ ∑ D : RecData m, (m3tED hp T k D).ncard :=
+        Finset.sum_le_sum fun D _ => Set.ncard_image_le (Set.toFinite _)
+
+/-- Group level (Proposition 13.1 + (149)-(150) on the family `S_Z0`): for a Sims core `u` of a
+group `G ∈ T` (`s = simsRank G`) and a complement `Z` of its image in `V`, the codes of the family
+lie in `m3tEfull hp T k` (`k = dim` core centraliser), and they number at least
+`p ^ (z (z - 1) - z k)` (`z = dim Z`). -/
+theorem m3t_group_codes {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set FiniteGrp.{0})
+    {G : FiniteGrp.{0}} (hGT : G ∈ T) (hG : Nat.card G = p ^ m) {s : ℕ} (hs : 2 ≤ s)
+    (hsr : simsRank G = s) (u : ℕ → G) (hstrict : StrictChainN (pN p G) u s)
+    (hW : WkN (pN p G) u s = lcs G 1)
+    (hind : ∀ k < s, u k ∉ Subgroup.closure (u '' Set.Iio k) ⊔ pPhi p G)
+    (Z : Submodule (ZMod p) (Additive (VQ p G)))
+    (hZ : Z ⊓ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊥)
+    (hZtop : Z ⊔ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊤)
+    (h3 : ∀ y : FullData p m, SimsCode hp m G y → 2 < y.1.1.val) :
+    ∃ P : Set (FullData p m), P ⊆ m3tEfull hp T (finrank (ZMod p) (Mult3.coreCent
+        (lamLin (p := p) (G := G)) (Mult3.coreImg (p := p) (fun j : Fin s => u j.val)))) ∧
+      (∀ y ∈ P, SimsCode hp m G y) ∧
+      p ^ (finrank (ZMod p) Z * (finrank (ZMod p) Z - 1)) ≤ P.ncard *
+        p ^ (finrank (ZMod p) Z * finrank (ZMod p) (Mult3.coreCent (lamLin (p := p) (G := G))
+          (Mult3.coreImg (p := p) (fun j : Fin s => u j.val)))) := by
+  have hpg : IsPGroup p G := IsPGroup.of_card hG
+  choose d X r hds hnm hsum hr0 hr1 hS hc hz hw using
+    fun x : {x : Fin (finrank (ZMod p) Z) → Z // LinearIndependent (ZMod p) x} =>
+      m3t_family_code hp hG hs u hstrict hW hind Z hZ hZtop x.1 x.2
+  have hs2 : ∀ x, 2 ≤ (d x).s := fun x => by rw [hds x]; exact hs
+  obtain ⟨F, hF⟩ : ∃ F : {x : Fin (finrank (ZMod p) Z) → Z // LinearIndependent (ZMod p) x} →
+      FullData p m, ∀ x, F x = (hS x).enc hp m (hnm x) (hs2 x) (hsum x) := ⟨_, fun x => rfl⟩
+  have hcode : ∀ x, SimsCode hp m G (F x) :=
+    fun x => ⟨u, d x, X x, r x, hS x, hnm x, hs2 x, hsum x, (hF x).symm⟩
+  have he : ∀ x, (hS x).enc hp m (hnm x) (hs2 x) (hsum x) =
+      ⟨(F x).1, ((F x).2.1, (F x).2.2)⟩ := fun x => (hF x).symm
+  refine ⟨Set.range F, ?_, ?_, ?_⟩
+  · rintro _ ⟨x, rfl⟩
+    have h2 := h3 _ (hcode x)
+    obtain ⟨-, c2, -⟩ := (hS x).lf_code hp (hnm x) (hs2 x) (hsum x) (he x)
+    have hmem := (hS x).m3t_code_mem_E hp T hGT hpg (hnm x) (hs2 x) (hsum x) (he x) h2
+      (hsr.trans ((hds x).symm.trans c2))
+    rw [hds x] at hmem
+    exact ⟨h2, hmem⟩
+  · rintro _ ⟨x, rfl⟩
+    exact hcode x
+  · have hcnt := m3t_mult_count_full hp hpg (fun j : Fin s => u j.val) Z s
+      (sLay p s u (lay0 p s u) 1).x F (fun x => by
+        have h2 := h3 _ (hcode x)
+        obtain ⟨c1, -, c3, -⟩ := (hS x).lf_code hp (hnm x) (hs2 x) (hsum x) (he x)
+        have hf0 : fibR (F x).1 0 = s + finrank (ZMod p) Z :=
+          (c3 0 (by rw [c1]; omega)).symm.trans (hr0 x)
+        have hf1 : fibR (F x).1 1 = (sLay p s u (lay0 p s u) 1).r :=
+          (c3 1 (by rw [c1]; omega)).symm.trans (hr1 x)
+        refine ⟨u, d x, X x, r x, hS x, hnm x, hs2 x, hsum x, (hF x).symm, h2, ?_, ?_,
+          fun j => hc x j.val j.isLt, hz x, fun v hv => ?_⟩
+        · rw [hf0]
+          omega
+        · rw [hf0]
+        · rw [hf0]
+          rw [hf1] at hv
+          exact hw x v hv)
+    rw [Nat.card_zmod, Set.Nat.card_coe_set_eq] at hcnt
+    exact hcnt
+
+/-- THE MULTIPLICITY CLASS COUNT (Proposition 13.1, (149)-(150) and the division step of
+Corollary 14.1): if every group of `T` has order `p ^ m`, Sims rank `s`, codes with at least three
+layers, and a Sims core `u` with a complement `Z` of its image of dimension `z` and core centraliser
+of dimension `k`, then
+`#classes(T) · p ^ (z (z - 1)) ≤ (Σ_D #m3tED hp T k D) · p ^ (z k)`. -/
+theorem m3t_classes_mult {m : ℕ} [Fact p.Prime] (hp : p.Prime) (T : Set FiniteGrp.{0})
+    (s z k : ℕ) (hs : 2 ≤ s)
+    (hT : ∀ G ∈ T, Nat.card G = p ^ m ∧ simsRank G = s ∧
+      (∀ y : FullData p m, SimsCode hp m G y → 2 < y.1.1.val) ∧
+      ∃ u : ℕ → G, StrictChainN (pN p G) u s ∧ WkN (pN p G) u s = lcs G 1 ∧
+        (∀ k < s, u k ∉ Subgroup.closure (u '' Set.Iio k) ⊔ pPhi p G) ∧
+        ∃ Z : Submodule (ZMod p) (Additive (VQ p G)),
+          Z ⊓ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊥ ∧
+          Z ⊔ Mult3.coreImg (p := p) (fun j : Fin s => u j.val) = ⊤ ∧
+          finrank (ZMod p) Z = z ∧
+          finrank (ZMod p) (Mult3.coreCent (lamLin (p := p) (G := G))
+            (Mult3.coreImg (p := p) (fun j : Fin s => u j.val))) = k) :
+    (Quotient.mk (CategoryTheory.isIsomorphicSetoid FiniteGrp.{0}) '' T).ncard *
+        p ^ (z * (z - 1)) ≤
+      (∑ D : RecData m, (m3tED hp T k D).ncard) * p ^ (z * k) := by
+  refine (m3t_classes_mul_le_full hp T (m3tEfull hp T k) _ _ fun G hG => ?_).trans
+    (Nat.mul_le_mul_right _ (m3tEfull_ncard_le hp T k))
+  obtain ⟨hcard, hsr, h3, u, hstrict, hW, hind, Z, hZ, hZtop, hzz, hkk⟩ := hT G hG
+  obtain ⟨P, hPE, hPc, hPA⟩ := m3t_group_codes hp T hG hcard hs hsr u hstrict hW hind Z hZ hZtop h3
+  rw [hzz, hkk] at hPA
+  rw [hkk] at hPE
+  exact ⟨P, hPE, hPc, hPA⟩
+
+end M3tFull
 
 end OMA.SimsLite
