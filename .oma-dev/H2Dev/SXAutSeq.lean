@@ -10,6 +10,7 @@ sequence `1 → Hom(V,W) → Aut G → Γ_{y_G}` is needed for H1.
 -/
 
 namespace SuXia
+open scoped commutatorElement
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
@@ -40,10 +41,10 @@ theorem ncard_ker_le {G : Type*} [Group G] [Finite G] (hG : IsRoot p G) {d s : �
   obtain ⟨S, hSc, hS⟩ := Group.rank_spec G
   let toΦ : G → frattini G := fun g => if h : g ∈ frattini G then ⟨g, h⟩ else 1
   let F : MulAut G → (S → frattini G) := fun a i => toΦ ((a i)⁻¹ * i)
-  have hle := Set.ncard_le_ncard_of_injOn (t := (Set.univ : Set (S → frattini G))) F
-    (fun _ _ => Set.mem_univ _) ?_ (Set.toFinite _)
-  · refine hle.trans (le_of_eq ?_)
-    rw [Set.ncard_univ, Nat.card_fun, hs, Nat.card_eq_fintype_card, Fintype.card_coe, hSc, hr,
+  refine (Set.ncard_le_ncard_of_injOn (t := (Set.univ : Set (S → frattini G))) F
+    (fun _ _ => Set.mem_univ _) ?_ (Set.toFinite _)).trans (le_of_eq ?_)
+  rotate_left
+  · rw [Set.ncard_univ, Nat.card_fun, hs, Nat.card_eq_fintype_card, Fintype.card_coe, hSc, hr,
       ← pow_mul, mul_comm]
   · intro a ha b hb hab
     have hmem : ∀ c : MulAut G, (∀ x : G, (QuotientGroup.mk (c x) : G ⧸ frattini G) =
@@ -114,7 +115,7 @@ theorem exists_autHom {G : Type*} [Group G] [Finite G] {d s : ℕ} (hG : IsRoot 
     (ncard_ker_le hG hd hs)
   · intro a ha
     simp only [Set.mem_preimage, Set.mem_singleton_iff] at ha
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     intro x
     have hφ : ∀ u, φ (a u) = φ (a0 u) := by
       intro u
@@ -145,8 +146,7 @@ theorem card_mulAut_le {G : Type*} [Group G] [Finite G] {d s : ℕ} (hG : IsRoot
     exact this)
   rw [Nat.card_eq_fintype_card, ← Finset.card_univ]
   refine h.trans (Nat.mul_le_mul_left _ ?_)
-  rw [← Set.Nat.card_coe_set_eq, ← Set.ncard_coe_finset]
-  rw [Set.Nat.card_coe_set_eq]
+  rw [Nat.card_coe_set_eq, ← Set.ncard_coe_finset]
   apply Set.ncard_le_ncard _ (Set.toFinite _)
   intro g hg
   obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hg)
