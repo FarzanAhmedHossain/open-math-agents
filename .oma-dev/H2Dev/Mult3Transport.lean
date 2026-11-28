@@ -1650,23 +1650,26 @@ theorem m3tED_eq_empty {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ
   ext y
   exact ⟨fun ⟨h, _⟩ => absurd h h2, fun h => h.elim⟩
 
+theorem m3tEfull_subset {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) :
+    m3tEfull (m := m) hp T k ⊆ ⋃ D ∈ (Finset.univ : Finset (RecData m)),
+      (Sigma.mk D) '' m3tED hp T k D := by
+  intro y hy
+  obtain ⟨h2, hy2⟩ := hy
+  refine Set.mem_iUnion₂.mpr ⟨y.1, Finset.mem_univ _, y.2, ⟨h2, hy2⟩, rfl⟩
+
 /-- The full stratum set is the disjoint union over the recorded data. -/
-set_option maxHeartbeats 1000000 in
 theorem m3tEfull_ncard_le {m : ℕ} (hp : p.Prime) (T : Set FiniteGrp.{0}) (k : ℕ) :
     (m3tEfull (m := m) hp T k).ncard ≤ ∑ D : RecData m, (m3tED hp T k D).ncard := by
   classical
-  have : Finite (FullData p m) := Finite.of_fintype _
-  have hsub : m3tEfull (m := m) hp T k ⊆ ⋃ D ∈ (Finset.univ : Finset (RecData m)),
-      (Sigma.mk D) '' m3tED hp T k D := by
-    rintro ⟨D, y⟩ ⟨h2, hy⟩
-    exact Set.mem_iUnion₂.mpr ⟨D, Finset.mem_univ _, y, ⟨h2, hy⟩, rfl⟩
-  calc (m3tEfull (m := m) hp T k).ncard
-      ≤ (⋃ D ∈ (Finset.univ : Finset (RecData m)), (Sigma.mk D) '' m3tED hp T k D).ncard :=
-        Set.ncard_le_ncard hsub (Set.toFinite _)
-    _ ≤ ∑ D ∈ (Finset.univ : Finset (RecData m)), ((Sigma.mk D) '' m3tED hp T k D).ncard :=
-        m3t_ncard_biUnion_le _ _
-    _ ≤ ∑ D : RecData m, (m3tED hp T k D).ncard :=
-        Finset.sum_le_sum fun D _ => Set.ncard_image_le (Set.toFinite _)
+  have hfin : (⋃ D ∈ (Finset.univ : Finset (RecData m)), (Sigma.mk D) '' m3tED hp T k D).Finite :=
+    Set.Finite.biUnion (Finset.finite_toSet _) fun D _ =>
+      Set.Finite.image _ (Set.toFinite (m3tED hp T k D))
+  have h1 := Set.ncard_le_ncard (m3tEfull_subset hp T k) hfin
+  have h2 := m3t_ncard_biUnion_le (Finset.univ : Finset (RecData m))
+    (fun D => (Sigma.mk D) '' m3tED hp T k D)
+  have h3 : ∀ D : RecData m, ((Sigma.mk D) '' m3tED hp T k D).ncard ≤ (m3tED hp T k D).ncard :=
+    fun D => Set.ncard_image_le (Set.toFinite (m3tED hp T k D))
+  exact h1.trans (h2.trans (Finset.sum_le_sum fun D _ => h3 D))
 
 /-- Group level (Proposition 13.1 + (149)-(150) on the family `S_Z0`): for a Sims core `u` of a
 group `G ∈ T` (`s = simsRank G`) and a complement `Z` of its image in `V`, the codes of the family
