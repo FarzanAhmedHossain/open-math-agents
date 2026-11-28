@@ -256,8 +256,6 @@ theorem m3cA_H2 :
         ((r1 - s : ℕ) : ℝ) ^ 2 + (k : ℝ) * (2 * (r1 : ℝ) - s - k - (s : ℝ) * r2) :=
   mult3_redA_H2 m3cFam m3c_hypSave m3c_hypMult
 
-#print axioms m3cA_H2
-
 end M3CloseAH2
 
 end OMA.SimsLite
