@@ -41,7 +41,7 @@ theorem card_orbit_mul_card_stab [Fact p.Prime] {d s : ℕ} (y : Param p d s) :
     Nat.card (MulAction.orbit (Gam p d s) y) * Nat.card (stab y) = Nat.card (Gam p d s) := by
   rw [stab_eq_stabilizer, mul_comm]
   change Nat.card (MulAction.stabilizer (Gam p d s) y) * _ = _
-  rw [Set.Nat.card_coe_set_eq, ← MulAction.index_stabilizer, Subgroup.card_mul_index]
+  rw [Nat.card_coe_set_eq, ← MulAction.index_stabilizer, Subgroup.card_mul_index]
 
 /-- SX-X6: `sameOrbit` is membership in `MulAction.orbit`. -/
 theorem sameOrbit_iff_mem_orbit {d s : ℕ} (y y' : Param p d s) :
