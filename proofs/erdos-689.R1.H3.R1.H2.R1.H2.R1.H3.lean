@@ -2387,7 +2387,7 @@ lemma castFn_bound (g : ℕ → ℝ) (hg : ∀ n, |g n| ≤ 1) (n : ℕ) : ‖ca
     exact hg n
 set_option maxHeartbeats 2000000 in
 lemma castFn_conv (u v : ℕ → ℝ) (n : ℕ) :
-    (((toArith u * toArith v) n : ℝ) : ℂ) = (castFn u ⍟ castFn v) n := by
+    (((toArith u * toArith v) n : ℝ) : ℂ) = (LSeries.convolution (castFn u) (castFn v)) n := by
   rw [ArithmeticFunction.mul_apply, LSeries.convolution_def]
   push_cast
   apply Finset.sum_congr rfl
@@ -2426,14 +2426,14 @@ theorem quad_LSeries_eq (g₁ g₂ : ℕ → ℝ)
 
   have hbridge : (fun n => (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂
       * toArith (fun m => g₁ m * g₂ m)) n : ℝ) : ℂ))
-      = ((castFn (fun _ => (1:ℝ)) ⍟ castFn g₁) ⍟ castFn g₂)
-        ⍟ castFn (fun m => g₁ m * g₂ m) := by
+      = LSeries.convolution (LSeries.convolution (LSeries.convolution (castFn (fun _ => (1:ℝ))) (castFn g₁)) (castFn g₂))
+        (castFn (fun m => g₁ m * g₂ m)) := by
     funext n
 
     have step1 : (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂
         * toArith (fun m => g₁ m * g₂ m)) n : ℝ) : ℂ)
-        = ((fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂) m : ℝ) : ℂ))
-          ⍟ castFn (fun m => g₁ m * g₂ m)) n := by
+        = (LSeries.convolution (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂) m : ℝ) : ℂ))
+          (castFn (fun m => g₁ m * g₂ m))) n := by
       rw [ArithmeticFunction.mul_apply, LSeries.convolution_def]
       push_cast
       apply Finset.sum_congr rfl
@@ -2447,7 +2447,7 @@ theorem quad_LSeries_eq (g₁ g₂ : ℕ → ℝ)
     rw [step1]
 
     have step2 : (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂) m : ℝ) : ℂ))
-        = (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁) m : ℝ) : ℂ)) ⍟ castFn g₂ := by
+        = LSeries.convolution (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁) m : ℝ) : ℂ)) (castFn g₂) := by
       funext m
       rw [ArithmeticFunction.mul_apply, LSeries.convolution_def]
       push_cast
@@ -2462,7 +2462,7 @@ theorem quad_LSeries_eq (g₁ g₂ : ℕ → ℝ)
     rw [step2]
 
     have step3 : (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁) m : ℝ) : ℂ))
-        = castFn (fun _ => (1:ℝ)) ⍟ castFn g₁ := by
+        = LSeries.convolution (castFn (fun _ => (1:ℝ))) (castFn g₁) := by
       funext m
       exact castFn_conv (fun _ => (1:ℝ)) g₁ m
     rw [step3]
@@ -4976,13 +4976,13 @@ set_option maxHeartbeats 2000000 in
 lemma quad_cast_bridge (g₁ g₂ : ℕ → ℝ) :
     (fun n => (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂
         * toArith (fun m => g₁ m * g₂ m)) n : ℝ) : ℂ))
-    = ((castFn (fun _ => (1:ℝ)) ⍟ castFn g₁) ⍟ castFn g₂)
-        ⍟ castFn (fun m => g₁ m * g₂ m) := by
+    = LSeries.convolution (LSeries.convolution (LSeries.convolution (castFn (fun _ => (1:ℝ))) (castFn g₁)) (castFn g₂))
+        (castFn (fun m => g₁ m * g₂ m)) := by
   funext n
   have step1 : (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂
       * toArith (fun m => g₁ m * g₂ m)) n : ℝ) : ℂ)
-      = ((fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂) m : ℝ) : ℂ))
-        ⍟ castFn (fun m => g₁ m * g₂ m)) n := by
+      = (LSeries.convolution (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂) m : ℝ) : ℂ))
+        (castFn (fun m => g₁ m * g₂ m))) n := by
     rw [ArithmeticFunction.mul_apply, LSeries.convolution_def]
     push_cast
     apply Finset.sum_congr rfl
@@ -4995,7 +4995,7 @@ lemma quad_cast_bridge (g₁ g₂ : ℕ → ℝ) :
     rw [castFn]
   rw [step1]
   have step2 : (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁ * toArith g₂) m : ℝ) : ℂ))
-      = (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁) m : ℝ) : ℂ)) ⍟ castFn g₂ := by
+      = LSeries.convolution (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁) m : ℝ) : ℂ)) (castFn g₂) := by
     funext m
     rw [ArithmeticFunction.mul_apply, LSeries.convolution_def]
     push_cast
@@ -5009,7 +5009,7 @@ lemma quad_cast_bridge (g₁ g₂ : ℕ → ℝ) :
     rw [castFn]
   rw [step2]
   have step3 : (fun m => (((toArith (fun _ => (1:ℝ)) * toArith g₁) m : ℝ) : ℂ))
-      = castFn (fun _ => (1:ℝ)) ⍟ castFn g₁ := by
+      = LSeries.convolution (castFn (fun _ => (1:ℝ))) (castFn g₁) := by
     funext m
     exact castFn_conv (fun _ => (1:ℝ)) g₁ m
   rw [step3]
