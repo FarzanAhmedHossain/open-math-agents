@@ -1,0 +1,208 @@
+[
+ {
+  "id": "P-class2",
+  "module": "H2Dev.SXClass2",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXClass2.lean",
+  "lemmas": [
+   "commutatorElement_mul_left_of_central",
+   "commutatorElement_mul_right_of_central",
+   "mul_pow_of_central"
+  ],
+  "depends_on": [],
+  "difficulty": "easy",
+  "wave": 0,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. Class-2 calculus with hypothesis hc : ∀ a b, ⁅a,b⁆ ∈ center. Mathlib ⁅x,y⁆ = x*y*x⁻¹*y⁻¹; use commutatorElement_def, Subgroup.mem_center_iff to move central factors, group tactic. K3: induction on n with Nat.choose_succ_succ / Nat.succ_sub_one: (xy)^{n+1} = (xy)^n*(xy); needs y^n x = ⁅y^n,x⁆ x y^n and ⁅y^n,x⁆ = ⁅y,x⁆^n (from K1 by induction)."
+ },
+ {
+  "id": "P-param",
+  "module": "H2Dev.SXParam",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXParam.lean",
+  "lemmas": [
+   "param_injective_basis",
+   "finite_param",
+   "card_param_le",
+   "finite_gam",
+   "stab_finite"
+  ],
+  "depends_on": [],
+  "difficulty": "easy",
+  "wave": 1,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. Blueprint §6. Polarization + bilinearity: y determined by beta(e_i,e_j) (i,j) and pi(e_i); use LinearMap.ext on Pi.basisFun, induction on Finset sums for pi via y.polar. For card_param_le, refine injection: beta(e_i,e_j) for i<j only (alt + antisymmetry give the rest) so target has C(d,2)+d=Dd d coordinates in W, |W|=p^s; Nat.card_le_card_of_injective + Fintype.card_fun. finite_gam: Finite of LinearEquiv between finite modules (LinearEquiv.toLinearMap injective into Module.End)."
+ },
+ {
+  "id": "P-num",
+  "module": "H2Dev.SXNum",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXNum.lean",
+  "lemmas": [
+   "lam_eq",
+   "lemma28_identity",
+   "quad_le",
+   "exponent_le",
+   "Dd_cast",
+   "exponent_t_le",
+   "offstrip_cubic",
+   "offstrip_exponent_le"
+  ],
+  "depends_on": [],
+  "difficulty": "easy-medium",
+  "wave": 1,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. Blueprint §7. ring / nlinarith. quad_le: lemma28_identity + (x-2/3)^2*(x+1/3)>=0. exponent_le: substitute m=d+s, nlinarith with hints sq_nonneg (3d-2(d+s)) etc. (exact rational sup of LHS-lam over m+1 is 2656/8073 < 1, python-checked m<300). Dd_cast: Nat.div_mul_cancel with even d(d+1) (Nat.even_mul_succ_self). N6 exponent_t_le: take C = (5+2t)^2/24 + 1; write x = d − 2m/3 (m=d+s); LHS−(lam+2tm²/9) = −x²(m+x)/2 − (5+2t)mx/6 − (5/2+t)x² exactly; with x = −y, y ≤ 2m/3 so m+x ≥ m/3, then complete the square (python: slack ≥ 2 for t≤20, m<400). N7a offstrip_cubic: case d>3s (s < m/4) or s>d (d < m/2); s·d²/2 ≤ 2m³/27 − m³/300 since f(u)=u²(1−u)/2 is ≤ 9/128 for u ≥ 3/4 and ≤ 1/16 for u ≤ 1/2 (u=d/m); s·d/2 ≤ m². Python min slack 1.07 (m<500). N7: N7a + t(ds+d²+s²) ≤ t m², and m³/300 dominates (4/9 + t)m² − 2tm²/9 for m ≥ C'; small m absorbed in C."
+ },
+ {
+  "id": "P-gl",
+  "module": "H2Dev.SXGL",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXGL.lean",
+  "lemmas": [
+   "card_gam_le",
+   "card_gam_ge",
+   "card_stab_le",
+   "stab_moment_trivial"
+  ],
+  "depends_on": [
+   "P-param"
+  ],
+  "difficulty": "easy-medium",
+  "wave": 1,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. Gam p d s = (V≃ₗV)×(W≃ₗW), V = Fin d → ZMod p. Nat.card_prod; LinearEquiv ≃ GL ≃ Matrix.GeneralLinearGroup (LinearMap.toMatrix', LinearEquiv.toGeneralLinearGroup / GeneralLinearGroup.generalLinearEquiv). Matrix.card_GL_field: |GL_n(q)| = ∏_{i<n}(q^n − q^i). G1: each factor ≤ q^n. G2: |GL_n(2)| ≥ 2^{n²}∏_{k≥1}(1−2^{-k}) ≥ 2^{n²}/4 (prove ∏_{k=1}^n(1−2^{-k}) ≥ 1/4 via 1 − Σ2^{-k}... e.g. (1−a)(1−b) ≥ 1−a−b iterated gives ≥ 1/2·(1−1/2)... simplest: prove 4·∏(2^n−2^i) ≥ 2^{n²} by induction on n using 2^{n}-2^{i}≥..., or reuse H2Dev.Alt2.card_GL_le if it has a lower form); product of two ≥ 1/16. G3: stab ⊆ univ, Finite from finite_gam (SXParam). G4: finsum over Fintype = Finset.sum, termwise G3."
+ },
+ {
+  "id": "P-action",
+  "module": "H2Dev.SXAction",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXAction.lean",
+  "lemmas": [
+   "act_one",
+   "act_mul",
+   "stab_eq_stabilizer",
+   "card_orbit_mul_card_stab",
+   "sameOrbit_iff_mem_orbit",
+   "exists_mulEquiv_out"
+  ],
+  "depends_on": [
+   "P-param"
+  ],
+  "difficulty": "easy",
+  "wave": 1,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. act_one/act_mul: Param.ext (β via LinearMap.ext twice, π via funext), simp [act]; Gam multiplication is LinearEquiv.automorphismGroup on each factor ((f*g) x = f (g x)). The instance instMulActionGam is already given from these. X4: Set.ext, rfl/MulAction.mem_stabilizer_iff. X5: MulAction.card_orbit_mul_card_stabilizer_eq_card_group (Fintype/Nat.card versions; Finite from finite_gam/finite_param in SXParam). X7: Quotient.mk_out gives an isomorphism in FiniteGrp (IsIsomorphic = Nonempty Iso); convert CategoryTheory.Iso in FiniteGrp to MulEquiv (FiniteGrp.hom / ConcreteCategory, Grp.Iso.groupIsoToMulEquiv style)."
+ },
+ {
+  "id": "P-root",
+  "module": "H2Dev.SXRoot",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXRoot.lean",
+  "lemmas": [
+   "exists_presents",
+   "adm_of_presents",
+   "presents_of_mulEquiv",
+   "presents_act",
+   "sameOrbit_of_presents"
+  ],
+  "depends_on": [
+   "P-class2"
+  ],
+  "difficulty": "medium",
+  "wave": 1,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. Blueprint §3. Build W = Phi(G) as ZMod p-module (Additive, AddCommGroup.zmodModule from x^p=1, center gives commutativity), V = G/Phi (H2Dev.Burnside quot_frattini_elementary, card_quot_frattini), choose linear equivs to Fin d -> ZMod p (Module.finrank from card = p^d, LinearEquiv.ofFinrankEq). beta: class-2 bimultiplicativity of commutator (commutator lands in Phi via frattini_eq_pPhi; Phi central). pi: (xy)^p = x^p y^p [y,x]^{C(p,2)} in class 2 — use SXClass2.mul_pow_of_central and commutatorElement_mul_left/right_of_central (commutators central by SX-K4: [G,G] ≤ Φ ≤ Z). adm: Phi = closure(p-th powers ∪ commutators) (frattini_eq_pPhi). presents_act: compose phi with g.1, psi with g.2. sameOrbit: two presentations differ by automorphisms of V and W. Sign: Mathlib gives π(v+w)=πv+πw−C(p,2)β(v,w); equals polar since C(p,2)≡0 mod p (p odd) or −β=β (p=2)."
+ },
+ {
+  "id": "P-aut",
+  "module": "H2Dev.SXAutSeq",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXAutSeq.lean",
+  "lemmas": [
+   "exists_autHom",
+   "ncard_ker_le",
+   "card_mulAut_le"
+  ],
+  "depends_on": [
+   "P-class2"
+  ],
+  "difficulty": "medium",
+  "wave": 1,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. Blueprint §4. a in Aut G preserves Phi (frattini_characteristic) so induces (P,Q) on V,W through the Presents data; it stabilizes y since a commutes with commutators/powers. Fibre of f = coset of the kernel {a : a acts trivially on G/Phi}; a in kernel gives x ↦ x^{-1} a(x) in Phi, a hom G -> Phi (Phi central) killing Phi (x^p=1 on Phi... use a(w)=w for w in Phi since Phi generated by x^p, commutators and (x w)^p = x^p, [xw,yw']=[x,y]) so factors through V -> W: injective map kernel -> (V →+ W), card p^{ds}. card_mulAut_le from exists_autHom by summing fibres (Set.ncard / Finite.card_le of fibration). exists_autHom need not be a hom (not asserted). Use SXClass2 lemmas for the power/commutator compatibility."
+ },
+ {
+  "id": "P-lift",
+  "module": "H2Dev.SXLift",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXLift.lean",
+  "lemmas": [
+   "nonempty_mulEquiv_of_presents",
+   "nonempty_mulEquiv_of_sameOrbit"
+  ],
+  "depends_on": [
+   "P-class2",
+   "P-root"
+  ],
+  "difficulty": "hard",
+  "wave": 1,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. Size ~500 lines. Sub-milestones (private lemmas): L1a: a subgroup D generated by d elements in a finite p-group has |D/Φ(D)| ≤ p^d (H2Dev.Burnside quot_frattini_elementary + spanning). L1b: Φ(D) = closure(p-th powers ∪ commutators) (H2Dev.Burnside frattini_eq_pPhi) lies in the graph {(w, ψ_H⁻¹ψ_G w)} of Φ(G)×Φ(H), using that β,π agree (SXClass2 power/commutator identities). L1c assembly: Diagonal subgroup trick (template H2Dev.Rigidity diagSub/diagFst_surj): pick g_i in G with phi_G g_i = e_i, h_i in H with phi_H h_i = e_i, D = closure{(g_i,h_i)} ≤ G×H. Projections onto by Burnside (closure_image_frattini_eq_top_iff). Phi(D) = D^p[D,D] sits in graph {(w, psi_H^{-1} psi_G w)} because beta,pi agree; and D ∩ (Phi G × 1) trivial ⇒ |D| ≤ p^{d+s} = |G| ⇒ projections bijective ⇒ MulEquiv.ofBijective. L2: from SameOrbit get g with act g y = y'; presents_act (SXRoot, black box) turns hyG into Presents G y', then L1."
+ },
+ {
+  "id": "P-stab",
+  "module": "H2Dev.SXStab",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXStab.lean",
+  "lemmas": [
+   "stab_moment"
+  ],
+  "depends_on": [
+   "P-param"
+  ],
+  "difficulty": "research",
+  "wave": 2,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. Su–Xia Lemma 3.2(a), 3.3, 8.1 (txt line ~1683) on the strip d ≤ e s, s ≤ b d only (statement false off-strip: y=0 has stabilizer Γ). 2^{C(d+s+1)} loss allowed. Sub-milestones (state as private lemmas in SXStab.lean): S1a reduction y→β: Γ_y ≤ Γ_β-type bound, at most 2^{ds} refinements π per β; S1b Lemma 3.3 fixed-point moment (Burnside-type count Σ_y |Γ_y|^h = Σ_{g∈Γ^h} |Fix|) — easy part; S1c Lemma 3.2 rank bounds (research core: for (P,Q) ≠ small, few β fixed; needs fixed-space dimension bounds of P on Λ²V, centralizer counts in GL); S1d |B_K| ≤ 2^{2K(n+s)}. First re-read paper §3 and write exact sub-statements; report back if any is not provable in this form. 3000+ lines."
+ },
+ {
+  "id": "P-count",
+  "module": "H2Dev.SXCount",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXCount.lean",
+  "lemmas": [
+   "rootClasses_finite",
+   "B_le",
+   "aut_moment_ds",
+   "rootClassesOrd_eq",
+   "R_le_sum",
+   "autMoment_ord_le_sum"
+  ],
+  "depends_on": [
+   "P-param",
+   "P-root",
+   "P-aut",
+   "P-lift",
+   "P-action"
+  ],
+  "difficulty": "medium",
+  "wave": 2,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. Blueprint §8. Map class x ↦ Γ-orbit of a parameter of Quotient.out x (exists_presents, Quotient.mk_out + presents_of_mulEquiv); injective by nonempty_mulEquiv_of_sameOrbit and Quotient.sound ⟨InducedCategory.isoMk (MulEquiv.toGrpIso e)⟩. B_le: injection into orbits ⊆ Param, card_param_le. aut_moment_ds: Nat.card Σ = Σ_x |Aut|^t, card_mulAut_le, then orbit–stabilizer (MulAction.card_orbit_mul_card_stabilizer_eq_card_group; use SXAction (instMulActionGam, card_orbit_mul_card_stab, exists_mulEquiv_out)) to convert sum over orbit reps into (1/|Γ|)Σ_y|Γ_y|^{t+1}. rootClassesOrd_eq: |G| = |G/Phi||Phi| (Subgroup.card_eq_card_quotient_mul_card_subgroup) + Nat.pow_right_injective / dvd of prime powers. p is explicit: call as B_le 2 d s. C6: rootClassesOrd_eq gives a union; Nat.card of Σ over a union ≤ sum over pieces (Finset.card_biUnion_le / Nat.card_sigma)."
+ },
+ {
+  "id": "P-roots",
+  "module": "H2Dev.SXRoots",
+  "file": "/home/user/wt-sx/.oma-dev/H2Dev/SXRoots.lean",
+  "lemmas": [
+   "autMoment_strip",
+   "autMoment_trivial",
+   "roots_aut_moment"
+  ],
+  "depends_on": [
+   "P-count",
+   "P-stab",
+   "P-num",
+   "P-gl"
+  ],
+  "difficulty": "medium-hard",
+  "wave": 3,
+  "brief": "Self-contained brief. Edit ONLY the file named; do not change statements (if one is false, stop and report). Check with /tmp/claude-0/-home-user/3c59e331-c75a-5beb-8b14-74337e7a460c/scratchpad/bin/leanrun <file>. Definitions in H2Dev/SXDefs.lean (namespace SuXia). Lemmas from other SX files may be used as black boxes (they have sorry statements). Done = no sorry, only standard warnings. M0a: aut_moment_ds 2 d s t, sum over Adm ≤ sum over all Param, stab_moment (t+1) 3 1, card_param_le, card_gam_ge (16 absorbed into C). M0b: aut_moment_ds + stab_moment_trivial + card_gam_le + card_param_le, divide by |Γ|. M1: autMoment_ord_le_sum; each d: strip ⇒ M0a + exponent_t_le, else M0b + offstrip_exponent_le, giving 27·log₂ ≤ 27λ(m)+6tm²+C(m+1) = 2m³−12m²+6tm²+C(m+1); (m+1) terms and 27th power: sum ≤ (m+1)·max, (m+1)^27 ≤ 2^{27(m+1)}. Convert reals to ℕ exponents via Real.rpow/ Nat.cast_le and log₂ monotonicity (or work with 2^·-bounds in ℝ). The factor 2^{8m²} leaves 4m² slack."
+ },
+ {
+  "id": "P-nonroot",
+  "module": null,
+  "file": null,
+  "lemmas": [
+   "SX-H0 (Prop 3.5: nonroot reduction)",
+   "SX-H1 (H1Stmt from SX-M1 + nonroot control)"
+  ],
+  "depends_on": [
+   "P-roots"
+  ],
+  "difficulty": "open",
+  "wave": 4,
+  "brief": "NOT skeletoned. H1Stmt (SXDefs) needs control of non-roots: Su–Xia §§4–6 (Props 3.5, 5.6, 5.7; ~20–30k lines) or Li–Qiao Lemma 15.5 + |Aut N| ≤ a(N)·2^{d(n−d)} using the (4/27)b² slack. Exact statement to be fixed after literature check; no prover should start this yet."
+ }
+]
