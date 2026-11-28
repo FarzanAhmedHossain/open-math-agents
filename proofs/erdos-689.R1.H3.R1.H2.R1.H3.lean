@@ -455,6 +455,7 @@ lemma MellinOf1 (s : ℂ) (h : s.re > 0) :
     (mellin) ((fun x ↦ if 0 < x ∧ x ≤ 1 then 1 else 0)) s = 1 / s := by
   convert (hasMellin_one_Ioc h).right
   congr
+  all_goals simp [Set.indicator_apply]
 noncomputable def Smooth1 (ν : ℝ → ℝ) (ε : ℝ) : ℝ → ℝ :=
   MellinConvolution (fun x ↦ if 0 < x ∧ x ≤ 1 then 1 else 0) (DeltaSpike ν ε)
 lemma Smooth1Properties_estimate {ε : ℝ} (εpos : 0 < ε) :
@@ -1018,7 +1019,8 @@ open FourierTransform Real Complex MeasureTheory Filter Topology BoundedContinuo
   SchwartzMap VectorFourier BigOperators
 local instance {E : Type*} : Coe (E → ℝ) (E → ℂ) := ⟨fun f n => f n⟩
 section lemmas
-@[simp] theorem nnnorm_eq_of_mem_circle (z : Circle) : ‖z.val‖₊ = 1 := NNReal.coe_eq_one.mp (by simp)
+@[simp] theorem nnnorm_eq_of_mem_circle (z : Circle) : ‖z.val‖₊ = 1 :=
+  NNReal.coe_eq_one.mp (by rw [coe_nnnorm]; exact Circle.norm_coe z)
 @[simp] theorem nnnorm_circle_smul (z : Circle) (s : ℂ) : ‖z • s‖₊ = ‖s‖₊ := by
   simp [show z • s = z.val * s from rfl]
 @[simp] lemma F_neg {f : ℝ → ℂ} {u : ℝ} : 𝓕 (fun x => -f x) u = - 𝓕 f u := by
@@ -1251,7 +1253,7 @@ lemma integral_self_div_sq_add_sq (hy : y ≠ 0) :
   simp_rw [← e2.deriv]
   exact integral_deriv_eq_sub (fun _ _ => e2.differentiableAt) (e4.intervalIntegrable _ _)
 lemma integral_const_div_sq_add_sq (hy : y ≠ 0) :
-    ∫ x in x₁..x₂, y / (x ^ 2 + y ^ 2) = arctan (x₂ / y) - arctan (x₁ / y) := by
+    ∫ x in x₁..x₂, y / (x ^ 2 + y ^ 2) = Real.arctan (x₂ / y) - Real.arctan (x₁ / y) := by
   nth_rewrite 1 [← div_mul_cancel₀ x₁ hy, ← div_mul_cancel₀ x₂ hy]
   simp_rw [← mul_integral_comp_mul_right, ← intervalIntegral.integral_const_mul,
     ← integral_one_div_one_add_sq]
@@ -1261,7 +1263,7 @@ lemma integral_const_div_sq_add_sq (hy : y ≠ 0) :
 lemma integral_const_div_self_add_im (hy : y ≠ 0) :
     ∫ x : ℝ in x₁..x₂, A / (x + y * I) =
     A * (Real.log (x₂ ^ 2 + y ^ 2) / 2 - Real.log (x₁ ^ 2 + y ^ 2) / 2) -
-    A * I * (arctan (x₂ / y) - arctan (x₁ / y)) := by
+    A * I * (Real.arctan (x₂ / y) - Real.arctan (x₁ / y)) := by
   have e1 {x : ℝ} : A / (x + y * I) = A * x / (x ^ 2 + y ^ 2) - A * I * y / (x ^ 2 + y ^ 2) := by
     ring_nf
     simp_rw [inv_re_add_im]
@@ -1283,7 +1285,7 @@ lemma integral_const_div_self_add_im (hy : y ≠ 0) :
 lemma integral_const_div_re_add_self (hx : x ≠ 0) :
     ∫ y : ℝ in y₁..y₂, A / (x + y * I) =
     A / I * (Real.log (y₂ ^ 2 + (-x) ^ 2) / 2 - Real.log (y₁ ^ 2 + (-x) ^ 2) / 2) -
-    A / I * I * (arctan (y₂ / -x) - arctan (y₁ / -x)) := by
+    A / I * I * (Real.arctan (y₂ / -x) - Real.arctan (y₁ / -x)) := by
   have l1 {y : ℝ} : A / (x + y * I) = A / I / (y + ↑(-x) * I) := by
     have e1 : x + y * I ≠ 0 := by
       contrapose! hx
@@ -1458,7 +1460,8 @@ lemma intervalIntegrable_deriv_mul_B1 (ha : 0 ≤ a) (hab : a ≤ b) (h_cont : C
     IntervalIntegrable (fun t ↦ deriv f t * B1 t) volume a b := by
   refine IntervalIntegrable.continuousOn_mul ?_ h_cont
   rw [intervalIntegrable_iff']
-  apply MeasureTheory.Measure.integrableOn_of_bounded (by simp) (by fun_prop) (M := 1 / 2)
+  apply MeasureTheory.Measure.integrableOn_of_bounded (by simp)
+    (by have := aestronglyMeasurable_B1; fun_prop) (M := 1 / 2)
   filter_upwards [self_mem_ae_restrict (by measurability)] with x hx
   rw [Set.uIcc_of_le hab, Set.mem_Icc] at hx
   norm_cast
@@ -4487,7 +4490,12 @@ lemma SmoothedChebyshevDirichlet_aux_tsum_integral {SmoothingF : ℝ → ℝ}
     by_cases i_eq_zero : i = 0
     · simpa [i_eq_zero] using aestronglyMeasurable_const
     · apply Continuous.aestronglyMeasurable
-      fun_prop (disch := simp[i_eq_zero, x_neq_zero])
+      have hc1 : Continuous fun t : ℝ => (i : ℂ) ^ ((σ : ℂ) + t * I) :=
+        Continuous.const_cpow (by fun_prop) (Or.inl (by exact_mod_cast i_eq_zero))
+      have hc2 : Continuous fun t : ℝ => (X : ℂ) ^ ((σ : ℂ) + t * I) :=
+        Continuous.const_cpow (by fun_prop) (Or.inl (by exact_mod_cast x_neq_zero))
+      exact ((continuous_const.div₀ hc1 (fun t => by simp [i_eq_zero])).mul
+        cont_mellin_smooth).mul hc2
   · rw [← lt_top_iff_ne_top]
     simp_rw [enorm_mul, enorm_eq_nnnorm, nnnorm_div, ← norm_toNNReal,
       Complex.norm_cpow_eq_rpow_re_of_pos X_pos, norm_toNNReal, abs_two]
@@ -4495,7 +4503,7 @@ lemma SmoothedChebyshevDirichlet_aux_tsum_integral {SmoothingF : ℝ → ℝ}
       sub_self, add_zero]
     simp_rw [MeasureTheory.lintegral_mul_const' (r := ↑(X ^ σ).toNNReal) (hr := by simp),
       ENNReal.tsum_mul_right]
-    apply WithTop.mul_lt_top ?_ ENNReal.coe_lt_top
+    apply ENNReal.mul_lt_top ?_ ENNReal.coe_lt_top
 
     conv =>
       arg 1
@@ -4504,8 +4512,8 @@ lemma SmoothedChebyshevDirichlet_aux_tsum_integral {SmoothingF : ℝ → ℝ}
       rw [MeasureTheory.lintegral_const_mul' (hr := by simp)]
 
     rw [ENNReal.tsum_mul_right]
-    apply WithTop.mul_lt_top
-    · rw [WithTop.lt_top_iff_ne_top, ENNReal.tsum_coe_ne_top_iff_summable_coe]
+    apply ENNReal.mul_lt_top
+    · rw [lt_top_iff_ne_top, ENNReal.tsum_coe_ne_top_iff_summable_coe]
       push_cast
       convert (ArithmeticFunction.LSeriesSummable_vonMangoldt (s := σ)
         (by simp only [ofReal_re]; linarith)).norm
