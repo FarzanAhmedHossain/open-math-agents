@@ -32,9 +32,9 @@ Main results (`p > 0`, finite groups):
 * `s5_thm52_conj` : Theorem 5.2(ii) (63): conjugation by corresponding Sims generators preserves
   the matched pairs;
 * `s5_prop53_mul`, `s5_prop53_inv` and `s5Dlt`, `s5_dlt_mul`, `s5_dlt_inv`,
-  `s5_dlt_eq_zero_iff` : Proposition 5.3 (products and inverses of matched pairs are matched;
-  the first possible difference `∂_{i,ξ}` (61) is additive, and its kernel consists of the pairs
-  matched below excess `ξ + 1`);
+  `s5_dlt_eq_zero_iff`, `s5_dlt_coord` : Proposition 5.3 (products and inverses of matched pairs
+  are matched; the first possible difference `∂_{i,ξ}` (61) is additive, its kernel consists of
+  the pairs matched below excess `ξ + 1`, and it is the difference of the Sims coordinates);
 * `s5_prop54`, `s5_prop54_matched` : Proposition 5.4: `⁅F_a, F_b⁆ ≤ F_{a+b+1}`;
 * `s5F_anti`, `s5F_bot`, `s5F_nseries` : `(F_i)` is a terminating `N`-series in `F_0` (Sec 5.2),
   so the graded objects `GrL`, `grBr` of `Graded` apply to it. -/
@@ -383,6 +383,26 @@ theorem s5_coord_mul_deep (S : SimsGenSet p a g) (hp : 0 < p) (hbot : lcs G c = 
   rw [hfull] at hu
   rw [hu, hE]
   simp [hh]
+
+/-- The coordinates of the tail word `Π_{layers ≥ t} g ^ e` are those of `e` there. -/
+theorem s5_coord_tail (S : SimsGenSet p a g) (hp : 0 < p) (t : ℕ)
+    (e : (h : SimsIdx c r) → Fin (p ^ a h)) (h : SimsIdx c r) (hh : ¬ h.1.val < t) :
+    (S.nf.coord (fullProd g (fun h => if h.1.val < t then 0 else (e h : ℕ))) h : ℕ) = e h := by
+  have hv : (fun h => ((if h.1.val < t then (⟨0, pow_pos hp (a h)⟩ : Fin (p ^ a h)) else e h :
+      Fin (p ^ a h)) : ℕ)) = fun h => if h.1.val < t then 0 else (e h : ℕ) := by
+    funext h'
+    by_cases h1 : h'.1.val < t <;> simp [h1]
+  have hu := S.nf.uniq
+    (fun h => if h.1.val < t then (⟨0, pow_pos hp (a h)⟩ : Fin (p ^ a h)) else e h)
+  rw [hv] at hu
+  rw [hu]
+  simp [hh]
+
+theorem s5_coord_tail_at (S : SimsGenSet p a g) (hp : 0 < p) (n : Fin c)
+    (e : (h : SimsIdx c r) → Fin (p ^ a h)) (v : Fin (r n)) :
+    (S.nf.coord (fullProd g (fun h => if h.1.val < n.val then 0 else (e h : ℕ))) ⟨n, v⟩ : ℕ) =
+      e ⟨n, v⟩ :=
+  s5_coord_tail S hp n.val e ⟨n, v⟩ (lt_irrefl _)
 
 /-- `|γ_{k+1}| ≥ p ^ (Σ_{k ≤ h < t} a h) |γ_{t+1}|`, by the injectivity of Sims coordinates. -/
 theorem s5_card_lcs_ge [Finite G] (S : SimsGenSet p a g) (hp : 0 < p) (hbot : lcs G c = ⊥)
@@ -1310,6 +1330,55 @@ theorem s5_dlt_eq_zero_iff [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁
       rw [inv_mul_cancel]
       exact Subgroup.one_mem _)
 
+/-- The first possible difference in Sims coordinates (61):
+`∂_{i,ξ}(x⁰, x¹) = Σ_v (e¹(n, v) - e⁰(n, v)) ḡ_{n,v}` in `L_n = γ_{n+1}(G¹)/γ_{n+2}(G¹)`, `n = i + ξ`,
+where `e⁰`, `e¹` are the Sims coordinates of `x⁰`, `x¹` (the identification (57) of `L_n` with the
+coordinate group sends `π_n(x¹) - π_n(x⁰)` to this element). -/
+theorem s5_dlt_coord [Finite G₀] [Finite G₁] (Hy : S5Hyp p a g₀ g₁ ξ) (hp : 0 < p) {i : ℕ}
+    {x : G₀ × G₁} (hx : x ∈ s5F g₀ g₁ ξ i) (n : Fin c) (hn : (n : ℕ) = i + ξ) :
+    s5Dlt g₁ Hy.S₀ (i + ξ) x =
+      ∑ v : Fin (r n), (Hy.S₁.nf.coord x.2 ⟨n, v⟩ : ℕ) • grOf (lcs G₁) (i + ξ) (g₁ ⟨n, v⟩) -
+      ∑ v : Fin (r n), (Hy.S₀.nf.coord x.1 ⟨n, v⟩ : ℕ) • grOf (lcs G₁) (i + ξ) (g₁ ⟨n, v⟩) := by
+  obtain ⟨hx1, hx2, hag⟩ :=
+    (s5_mem_M_iff Hy hp (k := i) (t := i + ξ) (by omega) (by omega) x.1 x.2).mp hx
+  rw [← hn] at hag ⊢
+  have hA : (fun h => if h.1.val < (n : ℕ) then (Hy.S₁.nf.coord x.2 h : ℕ) else 0) =
+      fun h => if h.1.val < (n : ℕ) then (Hy.S₀.nf.coord x.1 h : ℕ) else 0 := by
+    funext h
+    by_cases h1 : h.1.val < (n : ℕ)
+    · rw [if_pos h1, if_pos h1]
+      by_cases h2 : i ≤ h.1.val
+      · exact (hag h h2 h1).symm
+      · rw [s5_coord_below Hy.S₀ hp Hy.bot₀ hx1 h (by omega),
+          s5_coord_below Hy.S₁ hp Hy.bot₁ hx2 h (by omega)]
+    · rw [if_neg h1, if_neg h1]
+  have hx2' := s5_fullProd_split g₁ (fun h => (Hy.S₁.nf.coord x.2 h : ℕ)) n
+  rw [s5_fullProd_coord Hy.S₁ Hy.bot₁, hA] at hx2'
+  have hw' := s5_fullProd_split g₁ (fun h => (Hy.S₀.nf.coord x.1 h : ℕ)) n
+  have hB2 : fullProd g₁ (fun h => if h.1.val < (n : ℕ) then 0 else (Hy.S₁.nf.coord x.2 h : ℕ)) ∈
+      lcs G₁ n := s5_fullProd_mem Hy.S₁.mem fun h hh => if_pos hh
+  have hBw : fullProd g₁ (fun h => if h.1.val < (n : ℕ) then 0 else (Hy.S₀.nf.coord x.1 h : ℕ)) ∈
+      lcs G₁ n := s5_fullProd_mem Hy.S₁.mem fun h hh => if_pos hh
+  have e : (fullProd g₁ (fun h => (Hy.S₀.nf.coord x.1 h : ℕ)))⁻¹ * x.2 =
+      (fullProd g₁ (fun h => if h.1.val < (n : ℕ) then 0 else (Hy.S₀.nf.coord x.1 h : ℕ)))⁻¹ *
+        fullProd g₁ (fun h => if h.1.val < (n : ℕ) then 0 else (Hy.S₁.nf.coord x.2 h : ℕ)) := by
+    conv_lhs => rw [hw', hx2']
+    group
+  unfold s5Dlt
+  rw [e, grOf_mul (Subgroup.inv_mem _ hBw) hB2, grOf_inv hBw, Hy.S₁.lf_grOf_coord n hB2,
+    Hy.S₁.lf_grOf_coord n hBw]
+  simp only [s5_coord_tail_at Hy.S₁ hp n]
+  rw [neg_add_eq_sub]
+
 end S5Pair
+
+#print axioms s5_thm52_iso
+#print axioms s5_prop54
+#print axioms s5F_nseries
+#print axioms s5_dlt_coord
+#print axioms s5_dlt_mul
+#print axioms s5_dlt_eq_zero_iff
+#print axioms s5_thm52_conj
+
 
 end OMA.SimsLite
