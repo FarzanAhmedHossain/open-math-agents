@@ -43,6 +43,9 @@ jobs:
             GH_TOKEN="$PR_PAT" gh pr edit "$EDIT" --repo "$UPSTREAM_REPO" --body-file /tmp/body.md
             echo "PR_EDITED=https://github.com/$UPSTREAM_REPO/pull/$EDIT"; exit 0
           fi
+          # Keep the fork's main in step with upstream: a fork main far behind makes GitHub's cross-fork compare
+          # (and so PR creation) time out with HTTP 502.
+          GH_TOKEN="$PR_PAT" gh api -X POST "repos/$GITHUB_REPOSITORY/merge-upstream" -f branch=main --jq .message || echo "sync failed (continuing)"
           EXISTING=$(GH_TOKEN="$PR_PAT" gh pr list --repo "$UPSTREAM_REPO" --head "$HEAD" --state open --json url --jq '.[0].url // empty')
           if [ -n "$EXISTING" ]; then echo "already open: $EXISTING"; exit 0; fi
           URL=""
