@@ -67,27 +67,27 @@ lemma ball_subset_square_iff (c : E2) (x : ℝ) :
     obtain ⟨h0, h1, h2, h3⟩ := hc
     refine ⟨?_, ?_, ?_, ?_⟩
     · by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hq : pt 0 (c 1) ∈ ball c 1 := by
-        apply mem_ball_one_of_sq; rw [dist_sq_coord]; simp; nlinarith
+        apply mem_ball_one_of_sq; rw [dist_sq_coord]; simp only [pt_zero, pt_one]; nlinarith
       have := (h hq).1
       simp at this
     · by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hq : pt x (c 1) ∈ ball c 1 := by
-        apply mem_ball_one_of_sq; rw [dist_sq_coord]; simp; nlinarith
+        apply mem_ball_one_of_sq; rw [dist_sq_coord]; simp only [pt_zero, pt_one]; nlinarith
       have := (h hq).2.1
       simp at this
     · by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hq : pt (c 0) 0 ∈ ball c 1 := by
-        apply mem_ball_one_of_sq; rw [dist_sq_coord]; simp; nlinarith
+        apply mem_ball_one_of_sq; rw [dist_sq_coord]; simp only [pt_zero, pt_one]; nlinarith
       have := (h hq).2.2.1
       simp at this
     · by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hq : pt (c 0) x ∈ ball c 1 := by
-        apply mem_ball_one_of_sq; rw [dist_sq_coord]; simp; nlinarith
+        apply mem_ball_one_of_sq; rw [dist_sq_coord]; simp only [pt_zero, pt_one]; nlinarith
       have := (h hq).2.2.2
       simp at this
   · rintro ⟨h0, h1, h2, h3⟩ p hp
@@ -108,18 +108,20 @@ theorem packing_iff_n (n : ℕ) (x : ℝ) :
       rw [image_unitCircle] at this
       exact (ball_subset_square_iff _ x).1 this
     · have := P.disjoint hij
+      dsimp only at this
       rw [image_unitCircle, image_unitCircle] at this
       exact (disjoint_ball_one_iff _ _).1 this
   · rintro ⟨c, hb, hd⟩
     refine ⟨{ embeddings := fun i => IsometryEquiv.addRight (c i),
               disjoint := ?_, inside := ?_ }⟩
     · intro i j hij
-      simp only
+      show Disjoint (IsometryEquiv.addRight (c i) '' SquarePacking.UnitCircle)
+        (IsometryEquiv.addRight (c j) '' SquarePacking.UnitCircle)
       rw [image_unitCircle, image_unitCircle, IsometryEquiv.addRight_apply,
         IsometryEquiv.addRight_apply, zero_add, zero_add]
       exact (disjoint_ball_one_iff _ _).2 (hd i j hij)
     · intro i
-      simp only
+      show IsometryEquiv.addRight (c i) '' SquarePacking.UnitCircle ⊆ SquarePacking.Square x
       rw [image_unitCircle, IsometryEquiv.addRight_apply, zero_add]
       exact (ball_subset_square_iff _ x).2 (hb i)
 
