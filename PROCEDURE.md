@@ -1,5 +1,5 @@
 # Merge watch procedure (run at each check-in)
-State: prs.json in this directory (update its "merged", "retriggered", "commented" maps; keep it the source of truth).
+State: prs.json in this directory (durable copy on fork branch watch/e689; restore from there if the scratchpad was cleared, and push updates back) (update its "merged", "retriggered", "commented" maps; keep it the source of truth).
 1. For every PR in prs.json not yet in "merged": read it with mcp__github__pull_request_read method get (owner lefttosolve2, repo open-math-agents). If merged, record merged[pr] = merged_at. If closed without merge, report to the user and stop acting on its subtree.
 2. For every unmerged PR whose parents are ALL merged and that is not in "retriggered":
    a. git -C /home/user/open-math-agents fetch up main; in its worktree /home/user/wt-pr-<id> (for 41164: /home/user/wt-e689fix; create from origin/<branch> if missing) run git rebase up/main (the PR has exactly one file; resolve nothing else), then git -c push.negotiate=true push --force-with-lease=<branch>:<old sha> origin HEAD:<branch> (retry on 429). This re-runs its upstream check on a merge commit that now contains its parents.

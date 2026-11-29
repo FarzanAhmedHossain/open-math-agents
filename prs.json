@@ -1,27 +1,184 @@
-{"repo": "lefttosolve2/open-math-agents",
+{
+ "repo": "lefttosolve2/open-math-agents",
  "note": "parents = upstream PRs that must merge before this one can pass its check. retriggered_after = parent set already handled (rebased + commented).",
  "prs": [
-  {"pr": 41164, "id": "statement fix (statements/erdos-689.lean)", "branch": "fix/erdos-689-statement-atTop", "parents": []},
-  {"pr": 43180, "id": "erdos-689.R1", "branch": "oma/erdos-689.R1", "parents": [41164]},
-  {"pr": 43214, "id": "erdos-689.R1.H1", "branch": "oma/erdos-689.R1.H1", "parents": [43180]},
-  {"pr": 43218, "id": "erdos-689.R1.H2", "branch": "oma/erdos-689.R1.H2", "parents": [43180]},
-  {"pr": 43192, "id": "erdos-689.R1.H4.R1", "branch": "oma/erdos-689.R1.H4.R1", "parents": [43180]},
-  {"pr": 43231, "id": "erdos-689.R1.H4.R1.H1", "branch": "oma/erdos-689.R1.H4.R1.H1", "parents": [43192]},
-  {"pr": 43251, "id": "erdos-689.R1.H4.R1.H2", "branch": "oma/erdos-689.R1.H4.R1.H2", "parents": [43192]},
-  {"pr": 43268, "id": "erdos-689.R1.H4.R1.H3", "branch": "oma/erdos-689.R1.H4.R1.H3", "parents": [43192]},
-  {"pr": 45991, "id": "erdos-689.R1.H3.R1", "branch": "oma/erdos-689.R1.H3.R1", "parents": [43180]},
-  {"pr": 46012, "id": "erdos-689.R1.H3.R1.H1", "branch": "oma/erdos-689.R1.H3.R1.H1", "parents": [45991]},
-  {"pr": 46027, "id": "erdos-689.R1.H3.R1.H3", "branch": "oma/erdos-689.R1.H3.R1.H3", "parents": [45991]},
-  {"pr": 46044, "id": "erdos-689.R1.H3.R1.H2.R1", "branch": "oma/erdos-689.R1.H3.R1.H2.R1", "parents": [45991]},
-  {"pr": 46064, "id": "erdos-689.R1.H3.R1.H2.R1.H1", "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H1", "parents": [46044]},
-  {"pr": 46076, "id": "erdos-689.R1.H3.R1.H2.R1.H3", "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H3", "parents": [46044]},
-  {"pr": 46090, "id": "erdos-689.R1.H3.R1.H2.R1.H4", "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H4", "parents": [46044]},
-  {"pr": 46106, "id": "erdos-689.R1.H3.R1.H2.R1.H2.R1", "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H2.R1", "parents": [46044]},
-  {"pr": 46119, "id": "erdos-689.R1.H3.R1.H2.R1.H2.R1.H1", "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H2.R1.H1", "parents": [46106]},
-  {"pr": 46145, "id": "erdos-689.R1.H3.R1.H2.R1.H2.R1.H2", "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H2.R1.H2", "parents": [46106]},
-  {"pr": 46175, "id": "erdos-689.R1.H3.R1.H2.R1.H2.R1.H3", "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H2.R1.H3", "parents": [46106]},
-  {"pr": 32695, "id": "Erdos1160...H3.R2.H1.R1.H3", "branch": "oma/Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R2.H1.R1.H3", "parents": [], "note": "check already passes; watch for merge only"},
-  {"pr": 35526, "id": "Erdos1160...H3.R2.H1.R1.H1", "branch": "oma/Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R2.H1.R1.H1", "parents": [], "note": "check already passes; watch for merge only"},
-  {"pr": 38523, "id": "Erdos1160...H3.R2.H1.R1.H2", "branch": "oma/Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R2.H1.R1.H2", "parents": [], "note": "check already passes; watch for merge only"}
+  {
+   "pr": 41164,
+   "id": "statement fix (statements/erdos-689.lean)",
+   "branch": "fix/erdos-689-statement-atTop",
+   "parents": []
+  },
+  {
+   "pr": 43180,
+   "id": "erdos-689.R1",
+   "branch": "oma/erdos-689.R1",
+   "parents": [
+    41164
+   ]
+  },
+  {
+   "pr": 43214,
+   "id": "erdos-689.R1.H1",
+   "branch": "oma/erdos-689.R1.H1",
+   "parents": [
+    43180
+   ]
+  },
+  {
+   "pr": 43218,
+   "id": "erdos-689.R1.H2",
+   "branch": "oma/erdos-689.R1.H2",
+   "parents": [
+    43180
+   ]
+  },
+  {
+   "pr": 43192,
+   "id": "erdos-689.R1.H4.R1",
+   "branch": "oma/erdos-689.R1.H4.R1",
+   "parents": [
+    43180
+   ]
+  },
+  {
+   "pr": 43231,
+   "id": "erdos-689.R1.H4.R1.H1",
+   "branch": "oma/erdos-689.R1.H4.R1.H1",
+   "parents": [
+    43192
+   ]
+  },
+  {
+   "pr": 43251,
+   "id": "erdos-689.R1.H4.R1.H2",
+   "branch": "oma/erdos-689.R1.H4.R1.H2",
+   "parents": [
+    43192
+   ]
+  },
+  {
+   "pr": 43268,
+   "id": "erdos-689.R1.H4.R1.H3",
+   "branch": "oma/erdos-689.R1.H4.R1.H3",
+   "parents": [
+    43192
+   ]
+  },
+  {
+   "pr": 45991,
+   "id": "erdos-689.R1.H3.R1",
+   "branch": "oma/erdos-689.R1.H3.R1",
+   "parents": [
+    43180
+   ]
+  },
+  {
+   "pr": 46012,
+   "id": "erdos-689.R1.H3.R1.H1",
+   "branch": "oma/erdos-689.R1.H3.R1.H1",
+   "parents": [
+    45991
+   ]
+  },
+  {
+   "pr": 46027,
+   "id": "erdos-689.R1.H3.R1.H3",
+   "branch": "oma/erdos-689.R1.H3.R1.H3",
+   "parents": [
+    45991
+   ]
+  },
+  {
+   "pr": 46044,
+   "id": "erdos-689.R1.H3.R1.H2.R1",
+   "branch": "oma/erdos-689.R1.H3.R1.H2.R1",
+   "parents": [
+    45991
+   ]
+  },
+  {
+   "pr": 46064,
+   "id": "erdos-689.R1.H3.R1.H2.R1.H1",
+   "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H1",
+   "parents": [
+    46044
+   ]
+  },
+  {
+   "pr": 46076,
+   "id": "erdos-689.R1.H3.R1.H2.R1.H3",
+   "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H3",
+   "parents": [
+    46044
+   ]
+  },
+  {
+   "pr": 46090,
+   "id": "erdos-689.R1.H3.R1.H2.R1.H4",
+   "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H4",
+   "parents": [
+    46044
+   ]
+  },
+  {
+   "pr": 46106,
+   "id": "erdos-689.R1.H3.R1.H2.R1.H2.R1",
+   "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H2.R1",
+   "parents": [
+    46044
+   ]
+  },
+  {
+   "pr": 46119,
+   "id": "erdos-689.R1.H3.R1.H2.R1.H2.R1.H1",
+   "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H2.R1.H1",
+   "parents": [
+    46106
+   ]
+  },
+  {
+   "pr": 46145,
+   "id": "erdos-689.R1.H3.R1.H2.R1.H2.R1.H2",
+   "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H2.R1.H2",
+   "parents": [
+    46106
+   ]
+  },
+  {
+   "pr": 46175,
+   "id": "erdos-689.R1.H3.R1.H2.R1.H2.R1.H3",
+   "branch": "oma/erdos-689.R1.H3.R1.H2.R1.H2.R1.H3",
+   "parents": [
+    46106
+   ]
+  },
+  {
+   "pr": 32695,
+   "id": "Erdos1160...H3.R2.H1.R1.H3",
+   "branch": "oma/Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R2.H1.R1.H3",
+   "parents": [],
+   "note": "check already passes; watch for merge only"
+  },
+  {
+   "pr": 35526,
+   "id": "Erdos1160...H3.R2.H1.R1.H1",
+   "branch": "oma/Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R2.H1.R1.H1",
+   "parents": [],
+   "note": "check already passes; watch for merge only"
+  },
+  {
+   "pr": 38523,
+   "id": "Erdos1160...H3.R2.H1.R1.H2",
+   "branch": "oma/Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R2.H1.R1.H2",
+   "parents": [],
+   "note": "check already passes; watch for merge only"
+  }
  ],
- "retriggered": {}, "merged": {}, "commented": {}}
+ "retriggered": {},
+ "merged": {
+  "32695": "seen on up/main by 2026-11-29T00:34Z (our commit, file identical)",
+  "35526": "seen on up/main by 2026-11-29T00:34Z (our commit, file identical)",
+  "38523": "seen on up/main by 2026-11-29T00:34Z (our commit, file identical)"
+ },
+ "commented": {}
+}
