@@ -72,7 +72,7 @@ theorem hasDerivAt_evalL (x : ℝ) : ∀ p : List ℤ, HasDerivAt (evalL p) (eva
       rw [e]; exact hasDerivAt_const x (0 : ℝ)
   | a :: p => by
       have h := ((hasDerivAt_id x).mul (hasDerivAt_evalL x p)).const_add (a : ℝ)
-      have e1 : evalL (a :: p) = fun y => (a : ℝ) + (id * evalL p) y := by
+      have e1 : evalL (a :: p) = fun y => (a : ℝ) + ((id : ℝ → ℝ) * evalL p) y := by
         funext y; simp
       have e2 : evalL (derivL (a :: p)) x = 1 * evalL p x + id x * evalL (derivL p) x := by
         simp [derivL, evalL_addL]
@@ -197,7 +197,7 @@ theorem hev_spec (a : ℤ) (B : ℕ) (hB : 0 < B) : ∀ p : List ℤ,
       have hB' : (B : ℝ) * ((a : ℝ) / B) = a := by
         have : (B : ℝ) ≠ 0 := by exact_mod_cast hB.ne'
         field_simp
-      simp only [hev, Int.ofNat_eq_coe, Nat.pow_eq]
+      simp only [hev, Int.ofNat_eq_natCast, Nat.pow_eq]
       push_cast
       rw [hev_spec a B hB p]
       simp only [evalL_cons, List.length_cons]
