@@ -224,7 +224,8 @@ theorem contact_20_21 :
   contact_of_kron _ _ _ _ kron_20_21
 
 set_option profiler true in
-theorem Dn_encLo_pos : 0 < encLo Dn := by decide +kernel
+theorem Dn_encLo_pos : 0 < hev mloN B300 (posL Dn) - hev mhiN B300 (negL Dn) := by
+  decide +kernel
 
 /-- The common denominator is positive at `m*`. -/
 theorem Dn_pos : 0 < evalL Dn mstar := evalL_mstar_pos Dn Dn_encLo_pos

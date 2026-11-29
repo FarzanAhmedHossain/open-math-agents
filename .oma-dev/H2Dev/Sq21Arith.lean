@@ -469,35 +469,49 @@ theorem hev_spec (a : ℤ) (B : ℕ) (hB : 0 < B) : ∀ p : List ℤ,
       rw [pow_succ]
       linear_combination (-((B : ℝ) ^ p.length * evalL p ((a : ℝ) / B))) * hB'
 
-def posL (p : List ℤ) : List ℤ := p.map (fun c => max c 0)
-def negL (p : List ℤ) : List ℤ := p.map (fun c => max (-c) 0)
+/-- Positive part of the coefficients. -/
+def posL : List ℤ → List ℤ
+  | [] => []
+  | c :: p => (if c < 0 then 0 else c) :: posL p
 
-theorem length_posL (p : List ℤ) : (posL p).length = p.length := by simp [posL]
-theorem length_negL (p : List ℤ) : (negL p).length = p.length := by simp [negL]
+/-- Negative part of the coefficients (as nonnegative integers). -/
+def negL : List ℤ → List ℤ
+  | [] => []
+  | c :: p => (if c < 0 then -c else 0) :: negL p
 
-theorem posL_nonneg (p : List ℤ) : ∀ c ∈ posL p, 0 ≤ c := by
-  intro c hc
-  simp only [posL, List.mem_map] at hc
-  obtain ⟨d, -, rfl⟩ := hc
-  exact le_max_right _ _
+theorem length_posL : ∀ p : List ℤ, (posL p).length = p.length
+  | [] => rfl
+  | _ :: p => by simp [posL, length_posL p]
 
-theorem negL_nonneg (p : List ℤ) : ∀ c ∈ negL p, 0 ≤ c := by
-  intro c hc
-  simp only [negL, List.mem_map] at hc
-  obtain ⟨d, -, rfl⟩ := hc
-  exact le_max_right _ _
+theorem length_negL : ∀ p : List ℤ, (negL p).length = p.length
+  | [] => rfl
+  | _ :: p => by simp [negL, length_negL p]
+
+theorem posL_nonneg : ∀ p : List ℤ, ∀ c ∈ posL p, 0 ≤ c
+  | [], c, hc => by simp [posL] at hc
+  | d :: p, c, hc => by
+      simp only [posL, List.mem_cons] at hc
+      rcases hc with rfl | hc
+      · split_ifs <;> omega
+      · exact posL_nonneg p c hc
+
+theorem negL_nonneg : ∀ p : List ℤ, ∀ c ∈ negL p, 0 ≤ c
+  | [], c, hc => by simp [negL] at hc
+  | d :: p, c, hc => by
+      simp only [negL, List.mem_cons] at hc
+      rcases hc with rfl | hc
+      · split_ifs <;> omega
+      · exact negL_nonneg p c hc
 
 theorem evalL_pos_sub_neg (x : ℝ) :
     ∀ p : List ℤ, evalL (posL p) x - evalL (negL p) x = evalL p x
   | [] => by simp [posL, negL]
   | c :: p => by
       have ih := evalL_pos_sub_neg x p
-      simp only [posL, negL, List.map_cons, evalL_cons] at ih ⊢
-      have hz : max c 0 - max (-c) 0 = c := by
-        rcases le_total c 0 with h | h
-        · rw [max_eq_right h, max_eq_left (show (0 : ℤ) ≤ -c by omega)]; ring
-        · rw [max_eq_left h, max_eq_right (show -c ≤ (0 : ℤ) by omega)]; ring
-      have hc : ((max c 0 : ℤ) : ℝ) - ((max (-c) 0 : ℤ) : ℝ) = c := by
+      simp only [posL, negL, evalL_cons] at ih ⊢
+      have hz : (if c < 0 then 0 else c) - (if c < 0 then -c else 0) = c := by
+        split_ifs <;> omega
+      have hc : (((if c < 0 then 0 else c : ℤ)) : ℝ) - (((if c < 0 then -c else 0 : ℤ)) : ℝ) = c := by
         rw [← Int.cast_sub, hz]
       linear_combination hc + x * ih
 
@@ -909,14 +923,16 @@ theorem mstar_enclosure (p : List ℤ) :
   rw [hi_real] at h2
   exact evalL_bounds p mloN mhiN B300 B300_pos mloN_nonneg mstar h1 h2
 
-theorem evalL_mstar_pos (p : List ℤ) (h : 0 < encLo p) : 0 < evalL p mstar := by
+theorem evalL_mstar_pos (p : List ℤ)
+    (h : 0 < hev mloN B300 (posL p) - hev mhiN B300 (negL p)) : 0 < evalL p mstar := by
   have h1 := lo_le_mstar
   have h2 := mstar_le_hi
   rw [lo_real] at h1
   rw [hi_real] at h2
   exact evalL_pos_of_bounds p mloN mhiN B300 B300_pos mloN_nonneg mstar h1 h2 h
 
-theorem evalL_mstar_neg (p : List ℤ) (h : encHi p < 0) : evalL p mstar < 0 := by
+theorem evalL_mstar_neg (p : List ℤ)
+    (h : hev mhiN B300 (posL p) - hev mloN B300 (negL p) < 0) : evalL p mstar < 0 := by
   have h1 := lo_le_mstar
   have h2 := mstar_le_hi
   rw [lo_real] at h1
