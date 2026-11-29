@@ -43,6 +43,10 @@ evidence in workflow wf_51cffa94-d5a. Copy what made them productive; skip what 
 - A watcher polls upstream main every few minutes. When a parent (statement or reduction) merges, it opens the held
   children at once. For any child already open, it pushes one `recheck: <id> (parent merged)` commit.
 
+- Owner's standing choice (2026-11-29): for our own reduction trees, open the dependent leaf/step PRs in parallel
+  with the reduction PRs (all batch-checked first). Each child PR states which PR it depends on and why its check
+  fails until then; the merge watch re-runs it after the parent merges.
+
 ## 6. Throughput
 - Parallel lanes (workflow subagents), each on its own id or family and its own branch prefix.
 - A claim file lists the ids in flight, so our own lanes never race each other.
