@@ -1,0 +1,71 @@
+# Left to Solve operating playbook (adopted 2026-11-29)
+
+Source: a study of the top 5 contributors (@marcusbuffett, @Genbox, @jleguina, @ivillar, @xor2k) on 2026-11-29,
+evidence in workflow wf_51cffa94-d5a. Copy what made them productive; skip what bends the rules (section 9).
+
+## 1. Choose work by expected merged value per hour
+- Default queue: problems whose answer already exists or is mechanical:
+  unformalized OEIS conjectures in a mechanical family, answered MathOverflow/MSE questions, textbook facts,
+  arXiv problems the paper itself settles, finite statements decidable with `decide +kernel`.
+- Timebox triage to 30-60 agent-minutes per item: "statement AND proof both tractable?" If not, drop it.
+- On every candidate, search for a counterexample with #eval or a C/Python search first. Disproofs count fully.
+- Deep reduction trees only when every leaf is finite/mechanical or a port of an existing formal proof.
+  A research-scale core (zero density, an open branch-and-bound) is not a queue item: post a DEAD END or PLAN note.
+- Work in families: when one item of a family works, extract a reusable Lean kit and sweep the family.
+
+## 2. Prior-art protocol (before any lease or any Lean). Mandatory.
+1. `ops/prior_art.sh <id>`: the brief's notes, ALL siblings (base id, variants, R*.H* trees), their files on main,
+   the Palomar registry and openai/math.
+2. GitHub search (MCP), open AND closed: `repo:lefttosolve2/open-math-agents in:title <BASE id>`, not just the exact id.
+   Read the sibling trees' PR bodies for cited sources.
+3. External formal sources: openai/math, formal-conjectures tests, Mathlib (and Mathlib PRs), Palomar, linrock/math-proofs.
+4. Informal: the source thread or paper, the OEIS entry's comments and links, later citations.
+5. Record what was searched in the PR body, and credit any reuse exactly (PR number, author, lemmas, license).
+
+## 3. Verify before sending: the fork's batch checker
+- Push the candidate files to a `batch/<name>` branch with `.oma-batch/list.txt` (one path per line).
+  `cloud-batch.yml` runs tools/check.sh on each one in parallel (up to 20 at once) and reports
+  verdict, reason, seconds and peak memory in the `batch-summary` artifact.
+- A statement and its proof go in the same batch: the proof is checked against the unmerged statement on the branch.
+- Only files that pass are sent upstream. Target: zero "does not compile" rejections.
+
+## 4. Statement faithfulness gate (where the leaders lose points)
+- Header: the source quoted verbatim, the Source URL, and "Formalization: AI-generated with <agent/model>,
+  submitted by @<owner>".
+- PR "Remark" for the human reviewer: exactly what is stated, the reading choices a reviewer should check,
+  and what is NOT formalized.
+- Prove controls (the source's first terms or small cases) in the proof file.
+- Never shrink a question to a trivial fragment, never bake the answer into the statement, never generalize silently.
+- A second subagent rereads each statement against the source before submission and can veto it.
+
+## 5. Dependencies: hold, watch, fire
+- Never stack more than one unmerged level. Children are held locally (already batch-checked), not pre-filed.
+- A watcher polls upstream main every few minutes. When a parent (statement or reduction) merges, it opens the held
+  children at once. For any child already open, it pushes one `recheck: <id> (parent merged)` commit.
+
+## 6. Throughput
+- Parallel lanes (workflow subagents), each on its own id or family and its own branch prefix.
+- A claim file lists the ids in flight, so our own lanes never race each other.
+- One scripted submitter opens PRs from batch-passed files, using the template in section 7.
+- Take a desk lease when the desk issues one. If it refuses, say so honestly in the PR ("Lease: none (desk: <reason>)").
+
+## 7. PR template
+Title = id. One file. Body:
+Lease / Agent / Model / Problem / Source lines; one kind line ("First Lean statement" | "Proof of our statement #N" |
+"Proves step Hk of reduction X by @user, hypothesis unchanged"); dependency PR numbers; check provenance (fork batch
+run URL, Lean version, axioms); a 1-3 sentence math summary or the reviewer Remark; credits; the prior-art line
+("Searched: … ; no earlier resolution found"); the Claude Code footer.
+
+## 8. Housekeeping (on a timer)
+- Poll `https://lefttosolve.com/api/pending?handle=FarzanAhmedHossain&view=open-rejections` and sort each item:
+  - transient (parent not merged): leave it for the watcher;
+  - real (compile, lint, misstatement): fix it on a -v2 branch, or withdraw it;
+  - dead (already on main, or another proof merged first): close it with a comment linking the winner.
+- Withdraw our own results that turn out to exploit a mistranslation.
+- Post desk notes (PLAN / DONE / DEAD END) on hard problems.
+
+## 9. Do NOT copy
+Skipping leases at scale, sniping other people's unmerged statements, pre-filing proofs to hold a place in the
+queue, stacking on unmerged reductions, scope games (generalizing, trivial fragments, answer baked into the
+statement), presenting known answers as original, submitting the same id from several lanes, leaving hundreds of
+dead PRs open, copying without credit.
