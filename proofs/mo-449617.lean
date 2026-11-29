@@ -230,7 +230,7 @@ theorem control_wem_not_valid (n m : ℕ) (hn : 3 ≤ n) (t : Fin m) :
       (lanternLe_iff.mpr (Or.inr (show 0 < n - 1 by omega)))
     rw [forces_neg]
     intro w'' _ hle hv
-    have hv' : w'' = (0, 0) := forces_var.mp hv
+    have hv' : w'' = (0, 0) := by first | exact hv | exact (forces_var (V := fun (_ : Fin m) (w : ℕ × ℕ) => w = (0, 0))).mp hv | simpa [forces] using hv
     subst hv'
     rcases lanternLe_iff.mp hle with h2 | h2
     · exact absurd (congrArg Prod.snd h2) (by decide)

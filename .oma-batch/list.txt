@@ -1,2 +1,1 @@
-statements/mo-449617.lean
 proofs/mo-449617.lean
