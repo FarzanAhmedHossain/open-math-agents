@@ -15,7 +15,7 @@ permissions:
   contents: read
 concurrency:
   group: cloud-batch-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   plan:
     runs-on: ubuntu-latest
