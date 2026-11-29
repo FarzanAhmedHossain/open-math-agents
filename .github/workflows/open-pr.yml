@@ -3,6 +3,7 @@
 #   {"head": "<fork branch to propose>", "title": "<PR title>", "body": "<PR body text>"}
 # With "edit": <upstream PR number>, it instead replaces that PR's body with "body" (head/title unused).
 # With "comment": <upstream PR number>, it instead posts "body" as a comment on that PR.
+# With "issue": "<title>", it instead opens an upstream issue with that title and "body".
 # Nothing is built here; the head branch must already have passed tools/check.sh (cloud-check).
 name: open-pr
 on:
@@ -27,6 +28,11 @@ jobs:
           python3 -I -c 'import json;open("/tmp/body.md","w").write(json.load(open(".oma-pr/request.json"))["body"])'
           [ "$(GH_TOKEN="$PR_PAT" gh api user --jq .login | tr 'A-Z' 'a-z')" = "$(printf '%s' "$OWNER" | tr 'A-Z' 'a-z')" ] \
             || { echo "PR_PAT does not belong to the fork owner"; exit 1; }
+          ISSUE=$(python3 -I -c 'import json;print(json.load(open(".oma-pr/request.json")).get("issue",""))')
+          if [ -n "$ISSUE" ]; then
+            URL=$(GH_TOKEN="$PR_PAT" gh issue create --repo "$UPSTREAM_REPO" --title "$ISSUE" --body-file /tmp/body.md)
+            echo "ISSUE_URL=$URL"; exit 0
+          fi
           COMMENT=$(python3 -I -c 'import json;print(json.load(open(".oma-pr/request.json")).get("comment",""))')
           if [ -n "$COMMENT" ]; then
             GH_TOKEN="$PR_PAT" gh pr comment "$COMMENT" --repo "$UPSTREAM_REPO" --body-file /tmp/body.md
