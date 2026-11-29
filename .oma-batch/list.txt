@@ -1,0 +1,3 @@
+reductions/Kaplansky.idempotent_conjecture.R2.H1.R1.lean
+proofs/Kaplansky.idempotent_conjecture.R2.H1.R1.H3.lean
+proofs/Kaplansky.idempotent_conjecture.R2.H1.R1.H4.lean
