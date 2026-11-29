@@ -45,5 +45,10 @@ jobs:
           fi
           EXISTING=$(GH_TOKEN="$PR_PAT" gh pr list --repo "$UPSTREAM_REPO" --head "$HEAD" --state open --json url --jq '.[0].url // empty')
           if [ -n "$EXISTING" ]; then echo "already open: $EXISTING"; exit 0; fi
-          URL=$(GH_TOKEN="$PR_PAT" gh pr create --repo "$UPSTREAM_REPO" --base main --head "$OWNER:$HEAD" --title "$TITLE" --body-file /tmp/body.md)
+          URL=""
+          for i in 1 2 3 4; do
+            URL=$(GH_TOKEN="$PR_PAT" gh api -X POST "repos/$UPSTREAM_REPO/pulls" -f base=main -f head="$OWNER:$HEAD" -f title="$TITLE" -F body=@/tmp/body.md --jq .html_url) && break
+            sleep $((i * 15))
+          done
+          [ -n "$URL" ] || { echo "pull request create failed"; exit 1; }
           echo "PR_URL=$URL"
