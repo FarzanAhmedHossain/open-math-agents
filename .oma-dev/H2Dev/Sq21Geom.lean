@@ -134,5 +134,3 @@ theorem packing_iff (x : ℝ) :
   packing_iff_n 21 x
 
 end Sq21
-
-#print axioms Sq21.packing_iff_n
