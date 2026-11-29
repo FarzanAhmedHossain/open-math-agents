@@ -117,6 +117,12 @@ jobs:
           name: v-${{ env.SLUG }}
           path: verdict.json
 
+      - name: Accepted?
+        run: |
+          V=$(python3 -I -c 'import json;print(json.load(open("verdict.json"))["verdict"])')
+          echo "### $V" >> "$GITHUB_STEP_SUMMARY"
+          [ "$V" = "accepted" ] || { echo "::error::verdict $V"; exit 1; }
+
   summary:
     needs: check
     if: ${{ !cancelled() }}
@@ -144,8 +150,10 @@ jobs:
           print(open("summary.md").read())
           acc = sum(r["verdict"] == "accepted" for r in rows)
           print(f"BATCH: {acc}/{len(rows)} accepted")
+          open("ok","w").write("1" if acc == len(rows) else "0")
           PY
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          [ "$(cat ok)" = 1 ] || { echo "::error::not every file was accepted"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: batch-summary
