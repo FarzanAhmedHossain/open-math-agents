@@ -96,8 +96,9 @@ jobs:
           FILE: ${{ matrix.file }}
         run: |
           START=$(date +%s)
-          OMA_FC="$RUNNER_TEMP/fc" /usr/bin/time -v -o time.txt tools/check.sh "$FILE" verdict.json || true
-          [ -f verdict.json ] || echo '{"verdict":"fault","reason":"checker produced no verdict","log":""}' > verdict.json
+          if [ ! -f "$FILE" ]; then echo '{"verdict":"rejected","reason":"file not on this branch","log":""}' > verdict.json; else
+          OMA_FC="$RUNNER_TEMP/fc" /usr/bin/time -v -o time.txt tools/check.sh "$FILE" verdict.json || true; fi
+          python3 -I -c 'import json;json.load(open("verdict.json"))' 2>/dev/null || echo '{"verdict":"fault","reason":"checker produced no verdict","log":""}' > verdict.json
           SECS=$(( $(date +%s) - START ))
           RSS=$(awk -F': ' '/Maximum resident/{print $2}' time.txt 2>/dev/null || echo 0)
           python3 -I - "$FILE" "$SECS" "${RSS:-0}" <<'PY'
@@ -130,7 +131,10 @@ jobs:
           import json, glob
           rows = []
           for p in sorted(glob.glob("vs/*/verdict.json")):
-              d = json.load(open(p, encoding="utf-8"))
+              try:
+                  d = json.load(open(p, encoding="utf-8"))
+              except Exception:
+                  continue
               rows.append({k: d.get(k) for k in ("file", "verdict", "reason", "seconds", "max_rss_kb")})
           json.dump(rows, open("summary.json", "w"), ensure_ascii=False, indent=1)
           with open("summary.md", "w") as f:
