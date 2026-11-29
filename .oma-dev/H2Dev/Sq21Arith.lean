@@ -235,7 +235,7 @@ theorem bnd_mono {C D : ℕ} (hCD : C ≤ D) {l : List ℤ} (h : Bnd C l) : Bnd 
 
 theorem bnd_supN : ∀ l : List ℤ, Bnd (supN l) l
   | [] => bnd_nil _
-  | a :: l => bnd_cons (le_max_left _ _) (bnd_mono (le_max_right _ _) (bnd_supN l))
+  | _ :: l => bnd_cons (le_max_left _ _) (bnd_mono (le_max_right _ _) (bnd_supN l))
 
 theorem bnd_addL {C₁ C₂ : ℕ} : ∀ (p q : List ℤ), Bnd C₁ p → Bnd C₂ q → Bnd (C₁ + C₂) (addL p q)
   | [], q, _, hq => by simpa [addL] using bnd_mono (Nat.le_add_left _ _) hq
@@ -891,5 +891,36 @@ theorem answer_bounds : (9358 / 1000 : ℝ) < answer ∧ answer < 9359 / 1000 :=
     linarith
 
 theorem answer_eq : answer = 2 + 2 / mstar := rfl
+
+/-! ## Enclosures at `mstar` (for the assembler) -/
+
+/-- Integer lower enclosure numerator of `B300 ^ len p * evalL p mstar`. -/
+def encLo (p : List ℤ) : ℤ := hev mloN B300 (posL p) - hev mhiN B300 (negL p)
+
+/-- Integer upper enclosure numerator of `B300 ^ len p * evalL p mstar`. -/
+def encHi (p : List ℤ) : ℤ := hev mhiN B300 (posL p) - hev mloN B300 (negL p)
+
+theorem mstar_enclosure (p : List ℤ) :
+    (encLo p : ℝ) ≤ (B300 : ℝ) ^ p.length * evalL p mstar ∧
+    (B300 : ℝ) ^ p.length * evalL p mstar ≤ (encHi p : ℝ) := by
+  have h1 := lo_le_mstar
+  have h2 := mstar_le_hi
+  rw [lo_real] at h1
+  rw [hi_real] at h2
+  exact evalL_bounds p mloN mhiN B300 B300_pos mloN_nonneg mstar h1 h2
+
+theorem evalL_mstar_pos (p : List ℤ) (h : 0 < encLo p) : 0 < evalL p mstar := by
+  have h1 := lo_le_mstar
+  have h2 := mstar_le_hi
+  rw [lo_real] at h1
+  rw [hi_real] at h2
+  exact evalL_pos_of_bounds p mloN mhiN B300 B300_pos mloN_nonneg mstar h1 h2 h
+
+theorem evalL_mstar_neg (p : List ℤ) (h : encHi p < 0) : evalL p mstar < 0 := by
+  have h1 := lo_le_mstar
+  have h2 := mstar_le_hi
+  rw [lo_real] at h1
+  rw [hi_real] at h2
+  exact evalL_neg_of_bounds p mloN mhiN B300 B300_pos mloN_nonneg mstar h1 h2 h
 
 end Sq21
