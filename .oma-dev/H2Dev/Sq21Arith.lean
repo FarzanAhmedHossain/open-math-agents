@@ -18,11 +18,17 @@ namespace Sq21
 
 /-! ## Arithmetic on coefficient lists -/
 
-/-- Evaluation of an ascending coefficient list (Horner). -/
-def evalL : List ℤ → ℝ → ℝ
+/-- Evaluation of an ascending coefficient list (Horner) in any commutative ring. -/
+def evalR {R : Type*} [CommRing R] : List ℤ → R → R
   | [], _ => 0
-  | a :: p, x => (a : ℝ) + x * evalL p x
+  | a :: p, x => (a : R) + x * evalR p x
 
+/-- Real evaluation of an ascending coefficient list. -/
+def evalL (p : List ℤ) (x : ℝ) : ℝ := evalR p x
+
+@[simp] theorem evalR_nil {R : Type*} [CommRing R] (x : R) : evalR [] x = 0 := rfl
+@[simp] theorem evalR_cons {R : Type*} [CommRing R] (a : ℤ) (p : List ℤ) (x : R) :
+    evalR (a :: p) x = (a : R) + x * evalR p x := rfl
 @[simp] theorem evalL_nil (x : ℝ) : evalL [] x = 0 := rfl
 @[simp] theorem evalL_cons (a : ℤ) (p : List ℤ) (x : ℝ) :
     evalL (a :: p) x = (a : ℝ) + x * evalL p x := rfl
@@ -32,34 +38,47 @@ def addL : List ℤ → List ℤ → List ℤ
   | a :: p, [] => a :: p
   | a :: p, b :: q => (a + b) :: addL p q
 
-theorem evalL_addL : ∀ (p q : List ℤ) (x : ℝ), evalL (addL p q) x = evalL p x + evalL q x
+theorem evalR_addL {R : Type*} [CommRing R] :
+    ∀ (p q : List ℤ) (x : R), evalR (addL p q) x = evalR p x + evalR q x
   | [], q, x => by simp [addL]
   | a :: p, [], x => by simp [addL]
   | a :: p, b :: q, x => by
-      simp only [addL, evalL_cons, evalL_addL p q x]; push_cast; ring
+      simp only [addL, evalR_cons, evalR_addL p q x]; push_cast; ring
 
 def smulL (c : ℤ) : List ℤ → List ℤ
   | [] => []
   | a :: p => (c * a) :: smulL c p
 
-theorem evalL_smulL (c : ℤ) : ∀ (p : List ℤ) (x : ℝ), evalL (smulL c p) x = c * evalL p x
+theorem evalR_smulL {R : Type*} [CommRing R] (c : ℤ) :
+    ∀ (p : List ℤ) (x : R), evalR (smulL c p) x = c * evalR p x
   | [], x => by simp [smulL]
   | a :: p, x => by
-      simp only [smulL, evalL_cons, evalL_smulL c p x]; push_cast; ring
+      simp only [smulL, evalR_cons, evalR_smulL c p x]; push_cast; ring
 
 def subL (p q : List ℤ) : List ℤ := addL p (smulL (-1) q)
 
-theorem evalL_subL (p q : List ℤ) (x : ℝ) : evalL (subL p q) x = evalL p x - evalL q x := by
-  simp only [subL, evalL_addL, evalL_smulL]; push_cast; ring
+theorem evalR_subL {R : Type*} [CommRing R] (p q : List ℤ) (x : R) :
+    evalR (subL p q) x = evalR p x - evalR q x := by
+  simp only [subL, evalR_addL, evalR_smulL]; push_cast; ring
 
 def mulL : List ℤ → List ℤ → List ℤ
   | [], _ => []
   | a :: p, q => addL (smulL a q) (0 :: mulL p q)
 
-theorem evalL_mulL : ∀ (p q : List ℤ) (x : ℝ), evalL (mulL p q) x = evalL p x * evalL q x
+theorem evalR_mulL {R : Type*} [CommRing R] :
+    ∀ (p q : List ℤ) (x : R), evalR (mulL p q) x = evalR p x * evalR q x
   | [], q, x => by simp [mulL]
   | a :: p, q, x => by
-      simp only [mulL, evalL_addL, evalL_smulL, evalL_cons, evalL_mulL p q x]; push_cast; ring
+      simp only [mulL, evalR_addL, evalR_smulL, evalR_cons, evalR_mulL p q x]; push_cast; ring
+
+theorem evalL_addL (p q : List ℤ) (x : ℝ) : evalL (addL p q) x = evalL p x + evalL q x :=
+  evalR_addL p q x
+theorem evalL_smulL (c : ℤ) (p : List ℤ) (x : ℝ) : evalL (smulL c p) x = c * evalL p x :=
+  evalR_smulL c p x
+theorem evalL_subL (p q : List ℤ) (x : ℝ) : evalL (subL p q) x = evalL p x - evalL q x :=
+  evalR_subL p q x
+theorem evalL_mulL (p q : List ℤ) (x : ℝ) : evalL (mulL p q) x = evalL p x * evalL q x :=
+  evalR_mulL p q x
 
 /-- Formal derivative: `d(a + x p) = p + x dp`. -/
 def derivL : List ℤ → List ℤ
@@ -182,6 +201,252 @@ theorem evalL_eq_zero_of_divCheck (P E : List ℤ) (x : ℝ) (hP : evalL P x = 0
   | cons lc s =>
       simp only [divCheckD] at h
       exact redF_sound lc s x hP _ _ h
+
+/-! ## Kronecker-substitution certificate (fast: a few big-integer operations per identity) -/
+
+/-- `l.natAbs`-bound predicate on coefficients. -/
+def Bnd (C : ℕ) (l : List ℤ) : Prop := ∀ c ∈ l, c.natAbs ≤ C
+
+def norm1 : List ℤ → ℕ
+  | [] => 0
+  | a :: p => a.natAbs + norm1 p
+
+def supN : List ℤ → ℕ
+  | [] => 0
+  | a :: p => max a.natAbs (supN p)
+
+theorem bnd_nil (C : ℕ) : Bnd C [] := fun c hc => by simp at hc
+
+theorem bnd_cons {C : ℕ} {a : ℤ} {l : List ℤ} (ha : a.natAbs ≤ C) (hl : Bnd C l) :
+    Bnd C (a :: l) := by
+  intro c hc
+  rcases List.mem_cons.1 hc with rfl | hc
+  · exact ha
+  · exact hl c hc
+
+theorem bnd_tail {C : ℕ} {a : ℤ} {l : List ℤ} (h : Bnd C (a :: l)) : Bnd C l :=
+  fun c hc => h c (by simp [hc])
+
+theorem bnd_head {C : ℕ} {a : ℤ} {l : List ℤ} (h : Bnd C (a :: l)) : a.natAbs ≤ C :=
+  h a (by simp)
+
+theorem bnd_mono {C D : ℕ} (hCD : C ≤ D) {l : List ℤ} (h : Bnd C l) : Bnd D l :=
+  fun c hc => (h c hc).trans hCD
+
+theorem bnd_supN : ∀ l : List ℤ, Bnd (supN l) l
+  | [] => bnd_nil _
+  | a :: l => bnd_cons (le_max_left _ _) (bnd_mono (le_max_right _ _) (bnd_supN l))
+
+theorem bnd_addL {C₁ C₂ : ℕ} : ∀ (p q : List ℤ), Bnd C₁ p → Bnd C₂ q → Bnd (C₁ + C₂) (addL p q)
+  | [], q, _, hq => by simpa [addL] using bnd_mono (Nat.le_add_left _ _) hq
+  | a :: p, [], hp, _ => by simpa [addL] using bnd_mono (Nat.le_add_right _ _) hp
+  | a :: p, b :: q, hp, hq => by
+      simp only [addL]
+      exact bnd_cons ((Int.natAbs_add_le a b).trans (Nat.add_le_add (bnd_head hp) (bnd_head hq)))
+        (bnd_addL p q (bnd_tail hp) (bnd_tail hq))
+
+theorem norm1_addL : ∀ p q : List ℤ, norm1 (addL p q) ≤ norm1 p + norm1 q
+  | [], q => by simp [addL, norm1]
+  | a :: p, [] => by simp [addL, norm1]
+  | a :: p, b :: q => by
+      simp only [addL, norm1]
+      have := norm1_addL p q
+      have := Int.natAbs_add_le a b
+      omega
+
+theorem bnd_smulL (c : ℤ) {C : ℕ} : ∀ (p : List ℤ), Bnd C p → Bnd (c.natAbs * C) (smulL c p)
+  | [], _ => by simp [smulL, bnd_nil]
+  | a :: p, hp => by
+      simp only [smulL]
+      refine bnd_cons ?_ (bnd_smulL c p (bnd_tail hp))
+      rw [Int.natAbs_mul]
+      exact Nat.mul_le_mul_left _ (bnd_head hp)
+
+theorem norm1_smulL (c : ℤ) : ∀ p : List ℤ, norm1 (smulL c p) = c.natAbs * norm1 p
+  | [] => by simp [smulL, norm1]
+  | a :: p => by
+      simp only [smulL, norm1, Int.natAbs_mul, norm1_smulL c p]
+      ring
+
+theorem bnd_mulL {C : ℕ} (g : List ℤ) (hg : Bnd C g) : ∀ f : List ℤ, Bnd (norm1 f * C) (mulL f g)
+  | [] => by simp [mulL, bnd_nil]
+  | a :: f => by
+      simp only [mulL, norm1]
+      have h1 := bnd_smulL a g hg
+      have h2 : Bnd (norm1 f * C) (0 :: mulL f g) := bnd_cons (by simp) (bnd_mulL g hg f)
+      have := bnd_addL _ _ h1 h2
+      rwa [← Nat.add_mul] at this
+
+theorem norm1_mulL (g : List ℤ) : ∀ f : List ℤ, norm1 (mulL f g) ≤ norm1 f * norm1 g
+  | [] => by simp [mulL, norm1]
+  | a :: f => by
+      simp only [mulL, norm1]
+      have h1 := norm1_addL (smulL a g) (0 :: mulL f g)
+      have h2 := norm1_mulL g f
+      simp only [norm1, norm1_smulL, Int.natAbs_zero, zero_add] at h1
+      rw [Nat.add_mul]
+      exact h1.trans (Nat.add_le_add_left h2 _)
+
+/-- Integer Horner evaluation (kernel-friendly). -/
+def hornerZ : List ℤ → ℤ → ℤ
+  | [], _ => 0
+  | a :: p, X => a + X * hornerZ p X
+
+theorem hornerZ_eq : ∀ (p : List ℤ) (X : ℤ), hornerZ p X = evalR p X
+  | [], _ => rfl
+  | a :: p, X => by simp [hornerZ, hornerZ_eq p X]
+
+/-- If all coefficients are smaller than `X` in absolute value and the list vanishes at `X`,
+then it is the zero polynomial. -/
+theorem evalL_eq_zero_of_kron (X : ℤ) (hX : 0 < X) (C : ℕ) (hC : (C : ℤ) < X) :
+    ∀ r : List ℤ, Bnd C r → evalR r X = 0 → ∀ x : ℝ, evalL r x = 0
+  | [], _, _, x => rfl
+  | c :: r, hb, h0, x => by
+      have hc := bnd_head hb
+      have hcC : |c| < X := by
+        have : ((c.natAbs : ℕ) : ℤ) ≤ C := by exact_mod_cast hc
+        rw [Int.natCast_natAbs] at this
+        linarith
+      obtain ⟨hc1, hc2⟩ := abs_lt.1 hcC
+      simp only [evalR_cons, Int.cast_id] at h0
+      set t := evalR r X with ht
+      have ht0 : t = 0 := by
+        by_contra hne
+        rcases lt_or_gt_of_ne hne with hneg | hpos
+        · have : t ≤ -1 := by omega
+          nlinarith
+        · have : 1 ≤ t := by omega
+          nlinarith
+      have hc0 : c = 0 := by rw [ht0] at h0; linarith
+      have ih := evalL_eq_zero_of_kron X hX C hC r (bnd_tail hb) ht0 x
+      simp [evalL_cons, hc0, ih]
+
+/-- Polynomial expressions over `List ℤ` leaves. -/
+inductive PE where
+  | lit : List ℤ → PE
+  | add : PE → PE → PE
+  | sub : PE → PE → PE
+  | mul : PE → PE → PE
+
+namespace PE
+
+/-- The coefficient list denoted by an expression (never computed by the certificate). -/
+def toL : PE → List ℤ
+  | lit l => l
+  | add a b => addL a.toL b.toL
+  | sub a b => subL a.toL b.toL
+  | mul a b => mulL a.toL b.toL
+
+/-- Real value of an expression at `x`. -/
+def evalReal (x : ℝ) : PE → ℝ
+  | lit l => evalL l x
+  | add a b => a.evalReal x + b.evalReal x
+  | sub a b => a.evalReal x - b.evalReal x
+  | mul a b => a.evalReal x * b.evalReal x
+
+/-- Integer value at `X` (kernel-computed). -/
+def evalZ (X : ℤ) : PE → ℤ
+  | lit l => hornerZ l X
+  | add a b => a.evalZ X + b.evalZ X
+  | sub a b => a.evalZ X - b.evalZ X
+  | mul a b => a.evalZ X * b.evalZ X
+
+/-- `(1-norm bound, sup-norm bound)` of the coefficients of `toL`. -/
+def nrm : PE → ℕ × ℕ
+  | lit l => (norm1 l, supN l)
+  | add a b => (a.nrm.1 + b.nrm.1, a.nrm.2 + b.nrm.2)
+  | sub a b => (a.nrm.1 + b.nrm.1, a.nrm.2 + b.nrm.2)
+  | mul a b => (a.nrm.1 * b.nrm.1, a.nrm.1 * b.nrm.2)
+
+theorem evalReal_eq (x : ℝ) : ∀ e : PE, e.evalReal x = evalL e.toL x
+  | lit l => rfl
+  | add a b => by simp only [evalReal, toL, evalL_addL, evalReal_eq x a, evalReal_eq x b]
+  | sub a b => by simp only [evalReal, toL, evalL_subL, evalReal_eq x a, evalReal_eq x b]
+  | mul a b => by simp only [evalReal, toL, evalL_mulL, evalReal_eq x a, evalReal_eq x b]
+
+theorem evalZ_eq (X : ℤ) : ∀ e : PE, e.evalZ X = evalR e.toL X
+  | lit l => hornerZ_eq l X
+  | add a b => by simp only [evalZ, toL, evalR_addL, evalZ_eq X a, evalZ_eq X b]
+  | sub a b => by simp only [evalZ, toL, evalR_subL, evalZ_eq X a, evalZ_eq X b]
+  | mul a b => by simp only [evalZ, toL, evalR_mulL, evalZ_eq X a, evalZ_eq X b]
+
+theorem nrm_sound : ∀ e : PE, Bnd e.nrm.2 e.toL ∧ norm1 e.toL ≤ e.nrm.1
+  | lit l => ⟨bnd_supN l, le_rfl⟩
+  | add a b => by
+      obtain ⟨ha1, ha2⟩ := nrm_sound a
+      obtain ⟨hb1, hb2⟩ := nrm_sound b
+      refine ⟨bnd_addL _ _ ha1 hb1, ?_⟩
+      have := norm1_addL a.toL b.toL
+      simp only [nrm, toL]
+      omega
+  | sub a b => by
+      obtain ⟨ha1, ha2⟩ := nrm_sound a
+      obtain ⟨hb1, hb2⟩ := nrm_sound b
+      have hs := bnd_smulL (-1) b.toL hb1
+      simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at hs
+      refine ⟨bnd_addL _ _ ha1 hs, ?_⟩
+      have h1 := norm1_addL a.toL (smulL (-1) b.toL)
+      rw [norm1_smulL] at h1
+      simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at h1
+      simp only [nrm, toL, subL]
+      omega
+  | mul a b => by
+      obtain ⟨ha1, ha2⟩ := nrm_sound a
+      obtain ⟨hb1, hb2⟩ := nrm_sound b
+      refine ⟨bnd_mono (Nat.mul_le_mul_right _ ha2) (bnd_mulL _ hb1 a.toL), ?_⟩
+      simp only [nrm, toL]
+      exact (norm1_mulL b.toL a.toL).trans (Nat.mul_le_mul ha2 hb2)
+
+end PE
+
+/-- Core Kronecker lemma: an exact integer identity at a large `X` plus coefficient bounds
+give the polynomial identity `E = q * P`, hence `E(x) = 0` at every root `x` of `P`. -/
+theorem kron_core (P q : List ℤ) (E : PE) (X : ℤ) (hX : 0 < X)
+    (h1 : hornerZ q X * hornerZ P X = E.evalZ X)
+    (h2 : ((E.nrm.2 + norm1 q * supN P : ℕ) : ℤ) < X) (x : ℝ) (hP : evalL P x = 0) :
+    E.evalReal x = 0 := by
+  obtain ⟨hE, -⟩ := PE.nrm_sound E
+  have hqP := bnd_mulL P (bnd_supN P) q
+  have hs := bnd_smulL (-1) (mulL q P) hqP
+  simp only [Int.natAbs_neg, Int.natAbs_one, one_mul] at hs
+  have hR := bnd_addL _ _ hE hs
+  have hR0 : evalR (subL E.toL (mulL q P)) X = 0 := by
+    rw [evalR_subL, evalR_mulL, ← PE.evalZ_eq, ← hornerZ_eq, ← hornerZ_eq, h1, sub_self]
+  have := evalL_eq_zero_of_kron X hX _ h2 (subL E.toL (mulL q P)) hR hR0 x
+  rw [evalL_subL, evalL_mulL, hP, mul_zero, sub_zero, ← PE.evalReal_eq] at this
+  exact this
+
+/-- Balanced base-`X` digit. -/
+def balDigit (X N : ℤ) : ℤ := if X < 2 * (N % X) then N % X - X else N % X
+
+/-- Balanced base-`X` digits of `N` (ascending), with fuel. -/
+def decodeBal (X : ℤ) : ℕ → ℤ → List ℤ
+  | 0, _ => []
+  | n + 1, N => balDigit X N :: decodeBal X n ((N - balDigit X N) / X)
+
+/-- The Kronecker certificate: with `X = 2^K`, the quotient `E(X) / P(X)` is decoded into
+balanced digits `q` (fuel `n`), and the check verifies `q(X) P(X) = E(X)` and the coefficient
+bound `‖E‖∞ + ‖q‖₁ ‖P‖∞ < X`. -/
+def kronCheck (P : List ℤ) (E : PE) (K n : ℕ) : Bool :=
+  (hornerZ (decodeBal (Int.ofNat (Nat.pow 2 K)) n
+      (E.evalZ (Int.ofNat (Nat.pow 2 K)) / hornerZ P (Int.ofNat (Nat.pow 2 K))))
+      (Int.ofNat (Nat.pow 2 K)) * hornerZ P (Int.ofNat (Nat.pow 2 K))
+    == E.evalZ (Int.ofNat (Nat.pow 2 K))) &&
+  Nat.blt (E.nrm.2 + norm1 (decodeBal (Int.ofNat (Nat.pow 2 K)) n
+      (E.evalZ (Int.ofNat (Nat.pow 2 K)) / hornerZ P (Int.ofNat (Nat.pow 2 K)))) * supN P)
+    (Nat.pow 2 K)
+
+theorem evalReal_eq_zero_of_kronCheck (P : List ℤ) (E : PE) (K n : ℕ) (x : ℝ)
+    (hP : evalL P x = 0) (h : kronCheck P E K n = true) : E.evalReal x = 0 := by
+  simp only [kronCheck, Bool.and_eq_true, beq_iff_eq, Nat.blt_eq] at h
+  obtain ⟨h1, h2⟩ := h
+  refine kron_core P _ E (Int.ofNat (Nat.pow 2 K)) ?_ h1 ?_ x hP
+  · rw [Int.ofNat_eq_natCast, Nat.pow_eq]; positivity
+  · rw [Int.ofNat_eq_natCast]; exact_mod_cast h2
+
+theorem evalL_eq_zero_of_kronCheck (P : List ℤ) (E : PE) (K n : ℕ) (x : ℝ)
+    (hP : evalL P x = 0) (h : kronCheck P E K n = true) : evalL E.toL x = 0 := by
+  rw [← PE.evalReal_eq]; exact evalReal_eq_zero_of_kronCheck P E K n x hP h
 
 /-! ## Interval enclosures -/
 
