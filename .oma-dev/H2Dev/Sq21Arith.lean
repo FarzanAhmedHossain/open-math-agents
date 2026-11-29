@@ -72,9 +72,11 @@ theorem hasDerivAt_evalL (x : ℝ) : ∀ p : List ℤ, HasDerivAt (evalL p) (eva
       rw [e]; exact hasDerivAt_const x (0 : ℝ)
   | a :: p => by
       have h := ((hasDerivAt_id x).mul (hasDerivAt_evalL x p)).const_add (a : ℝ)
-      convert h using 1
-      · funext y; simp
-      · simp [derivL, evalL_addL]
+      have e1 : evalL (a :: p) = fun y => (a : ℝ) + (id * evalL p) y := by
+        funext y; simp
+      have e2 : evalL (derivL (a :: p)) x = 1 * evalL p x + id x * evalL (derivL p) x := by
+        simp [derivL, evalL_addL]
+      rw [e1, e2]; exact h
 
 theorem continuous_evalL (p : List ℤ) : Continuous (evalL p) :=
   continuous_iff_continuousAt.2 fun x => (hasDerivAt_evalL x p).continuousAt
@@ -117,7 +119,7 @@ theorem evalD_subFront (q : ℤ) (x : ℝ) : ∀ (r s : List ℤ), s.length ≤ 
         rw [← pow_add, Nat.sub_add_cancel h']
       have e : r.length + 1 - (s.length + 1) = r.length - s.length := by omega
       refine ⟨by simp [subFront, h1], ?_⟩
-      simp only [subFront, evalD, h1, h2, List.length_cons, e, Nat.add_sub_add_right]
+      simp only [subFront, evalD, h1, h2, List.length_cons, e]
       rw [hp]; push_cast; ring
 
 def allZero : List ℤ → Bool
@@ -195,9 +197,10 @@ theorem hev_spec (a : ℤ) (B : ℕ) (hB : 0 < B) : ∀ p : List ℤ,
       have hB' : (B : ℝ) * ((a : ℝ) / B) = a := by
         have : (B : ℝ) ≠ 0 := by exact_mod_cast hB.ne'
         field_simp
-      simp only [hev, evalL_cons, List.length_cons, Int.cast_add, Int.cast_mul,
-        hev_spec a B hB p]
-      simp only [Int.ofNat_eq_coe, Nat.pow_eq, Int.cast_natCast, Nat.cast_pow]
+      simp only [hev, Int.ofNat_eq_coe, Nat.pow_eq]
+      push_cast
+      rw [hev_spec a B hB p]
+      simp only [evalL_cons, List.length_cons]
       rw [pow_succ]
       linear_combination (-((B : ℝ) ^ p.length * evalL p ((a : ℝ) / B))) * hB'
 
@@ -270,7 +273,7 @@ theorem evalL_pos_of_bounds (p : List ℤ) (a b : ℤ) (B : ℕ) (hB : 0 < B) (h
   have hpow : (0 : ℝ) < (B : ℝ) ^ p.length := pow_pos (by exact_mod_cast hB) _
   have h' : (0 : ℝ) < ((hev a B (posL p) - hev b B (negL p) : ℤ) : ℝ) := by exact_mod_cast h
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith
 
 theorem evalL_neg_of_bounds (p : List ℤ) (a b : ℤ) (B : ℕ) (hB : 0 < B) (ha : 0 ≤ a) (x : ℝ)
@@ -280,7 +283,7 @@ theorem evalL_neg_of_bounds (p : List ℤ) (a b : ℤ) (B : ℕ) (hB : 0 < B) (h
   have hpow : (0 : ℝ) < (B : ℝ) ^ p.length := pow_pos (by exact_mod_cast hB) _
   have h' : ((hev b B (posL p) - hev a B (negL p) : ℤ) : ℝ) < 0 := by exact_mod_cast h
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith
 
 theorem evalL_neg_of_hev (p : List ℤ) (a : ℤ) (B : ℕ) (hB : 0 < B) (h : hev a B p < 0) :
@@ -290,7 +293,7 @@ theorem evalL_neg_of_hev (p : List ℤ) (a : ℤ) (B : ℕ) (hB : 0 < B) (h : he
   have h' : ((hev a B p : ℤ) : ℝ) < 0 := by exact_mod_cast h
   rw [hs] at h'
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith
 
 theorem evalL_pos_of_hev (p : List ℤ) (a : ℤ) (B : ℕ) (hB : 0 < B) (h : 0 < hev a B p) :
@@ -300,7 +303,7 @@ theorem evalL_pos_of_hev (p : List ℤ) (a : ℤ) (B : ℕ) (hB : 0 < B) (h : 0 
   have h' : (0 : ℝ) < ((hev a B p : ℤ) : ℝ) := by exact_mod_cast h
   rw [hs] at h'
   by_contra hc
-  push_neg at hc
+  push Not at hc
   nlinarith
 
 /-! ## Polynomial view -/
@@ -591,14 +594,21 @@ theorem rootsIn_eq : rootsIn = {mstar} := by
   · rintro rfl
     exact ⟨⟨lo_le_mstar, mstar_le_hi⟩, evalL_mstar⟩
 
-theorem lo_gt_q : (2000 / 7359 : ℚ) < lo := by
-  unfold lo mloN B300; norm_num
+theorem lo_gt : (2000 / 7359 : ℝ) < lo := by
+  rw [lo_real]
+  have hB : (0 : ℝ) < B300 := by exact_mod_cast B300_pos
+  have h : (2000 : ℤ) * (B300 : ℤ) < 7359 * mloN := by decide +kernel
+  have h' : (2000 : ℝ) * (B300 : ℝ) < 7359 * (mloN : ℝ) := by exact_mod_cast h
+  rw [lt_div_iff₀ hB]
+  linarith
 
-theorem hi_lt_q : hi < (2000 / 7358 : ℚ) := by
-  unfold hi mhiN B300; norm_num
-
-theorem lo_gt : (2000 / 7359 : ℝ) < lo := by exact_mod_cast lo_gt_q
-theorem hi_lt : (hi : ℝ) < 2000 / 7358 := by exact_mod_cast hi_lt_q
+theorem hi_lt : (hi : ℝ) < 2000 / 7358 := by
+  rw [hi_real]
+  have hB : (0 : ℝ) < B300 := by exact_mod_cast B300_pos
+  have h : 7358 * mhiN < (2000 : ℤ) * (B300 : ℤ) := by decide +kernel
+  have h' : 7358 * (mhiN : ℝ) < (2000 : ℝ) * (B300 : ℝ) := by exact_mod_cast h
+  rw [div_lt_iff₀ hB]
+  linarith
 
 theorem mstar_pos : 0 < mstar := by linarith [lo_gt, lo_le_mstar]
 
