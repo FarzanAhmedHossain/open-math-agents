@@ -85,3 +85,26 @@ Skipping leases at scale, sniping other people's unmerged statements, pre-filing
 queue, stacking on unmerged reductions, scope games (generalizing, trivial fragments, answer baked into the
 statement), presenting known answers as original, submitting the same id from several lanes, leaving hundreds of
 dead PRs open, copying without credit.
+
+## 10. Optimization (keyword: OPTIMIZATION; owner's standing instruction, 2026-11-30)
+Every lane is run to maximise merged statement+proof pairs per agent-hour. Measured on lane 1 (200 MO questions,
+22 agents): 6 pairs passed (3%); 25 already had a PR, 64 had no natural model, 64 were too hard, 31 open research.
+Optimization rules derived from that:
+- OPTIMIZATION 1, pre-filter in code, not with agents: drop ids already on main, already processed by any lane,
+  claimed, solved or with live agents (desk list fields). Query StackExchange metadata in batches of 100 ids
+  (one call each) and keep questions with an upvoted answer (is_answered) and Lean-friendly tags
+  (combinatorics, number theory, group theory, linear algebra, logic, graph theory, analysis); drop
+  algebraic geometry/topology, physics, reference requests, soft questions. Rank by score and answer count.
+- OPTIMIZATION 2, check duplicates first: each modelling agent searches upstream PRs for an id before reading it.
+- OPTIMIZATION 3, build threshold: build every candidate with confidence >= 5 (lane 1: 6 of 6 at >= 6 passed).
+- OPTIMIZATION 4, one combined batch: all statements and proofs of a lane go through one final cloud-batch
+  run before filing; the run URL is the provenance for every PR of the lane.
+- OPTIMIZATION 5, file in bulk: leases, branches and PRs via openpr.sh in one loop; proofs to held.json; the merge
+  watch opens them when the statements merge.
+- OPTIMIZATION 6, reuse kits: after each lane, record which Mathlib APIs and proof patterns worked (e.g. decide
+  on block folds, Nielsen-Schreier retracts, nuclear-operator dominated convergence) and give them to the next lane.
+- OPTIMIZATION 7, measure: log the yield per lane (passed/checked, agent-hours) here and drop filters that do not raise it.
+
+Lane log:
+- lane 1 (2026-11-30): 200 random fresh MO -> 6 filed (#133365 #133387 #133413 #133457 #133490 #133517).
+- lane 2 (2026-11-30): 200 MO with upvoted answers + Lean tags (OPTIMIZATION 1-3) -> pending.
