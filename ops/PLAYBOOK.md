@@ -19,6 +19,11 @@ evidence in workflow wf_51cffa94-d5a. Copy what made them productive; skip what 
   'is it always true that...?' questions are the pool; do not skip them for lack of an answer. Keep our faithfulness
   review (do not pick a reading because it is false).
 
+- Second live observation (01:15 UTC): most of the top contributor's items are informal questions made precise by
+  choosing a natural model with its own small definitions (e.g. #128664/#128679, mo-44753: an inductive dual-number
+  evaluation relation, soundness by induction). Adopted with a safeguard: the model must be the natural one, every
+  reading choice is stated for the reviewer, and an independent reviewer vetoes rigged or narrowed models.
+
 ## 2. Prior-art protocol (before any lease or any Lean). Mandatory.
 1. `ops/prior_art.sh <id>`: the brief's notes, ALL siblings (base id, variants, R*.H* trees), their files on main,
    the Palomar registry and openai/math.
