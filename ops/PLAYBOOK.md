@@ -23,6 +23,7 @@ evidence in workflow wf_51cffa94-d5a. Copy what made them productive; skip what 
 5. Record what was searched in the PR body, and credit any reuse exactly (PR number, author, lemmas, license).
 
 ## 3. Verify before sending: the fork's batch checker
+- HARD RULE (owner): never compile or build Lean on the session machine (no elan/lake/lean, no Mathlib cache). Every agent brief must say so explicitly. (A subagent broke this on 2026-11-30; its local setup was deleted.)
 - Push the candidate files to a `batch/<name>` branch with `.oma-batch/list.txt` (one path per line).
   `cloud-batch.yml` runs tools/check.sh on each one in parallel (up to 20 at once) and reports
   verdict, reason, seconds and peak memory in the `batch-summary` artifact.
