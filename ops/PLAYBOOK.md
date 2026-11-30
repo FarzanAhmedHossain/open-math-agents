@@ -105,8 +105,16 @@ Optimization rules derived from that:
   on block folds, Nielsen-Schreier retracts, nuclear-operator dominated convergence) and give them to the next lane.
 - OPTIMIZATION 7, measure: log the yield per lane (passed/checked, agent-hours) here and drop filters that do not raise it.
 
+- OPTIMIZATION 8, duplicates in code: ops/scan/scan.sh <label> <ids file> runs the fork workflow pr-scan.yml
+  (GitHub search, 6 ids per query, Actions token) and returns hits.json {id: [PR numbers]}. Lane 3: 137 of 420
+  answered questions already had a PR and were dropped before any agent read them.
+- OPTIMIZATION 9, prefetch texts off this machine: the same run fetches question bodies, answers and comments from
+  the StackExchange API on the runner (mo_text.json). The session IP is throttled after ~150 calls; agents read the
+  local files instead of calling the API.
+
 Lane log:
 - lane 1 (2026-11-30): 200 random fresh MO -> 6 filed (#133365 #133387 #133413 #133457 #133490 #133517).
 - lane 2 (2026-11-30): 200 MO with upvoted answers + Lean tags (OPTIMIZATION 1-3) -> 7 filed (#137932 #137954 #137991
   #138025 #138050 #138076 #138114); 3.5%. 77 of 200 were ALREADY_PR (answered questions are contested): next lane must
   drop ids with an upstream PR in code first (OPTIMIZATION 2 moved into the pre-filter).
+- lane 3 (2026-11-30): 200 answered MO, duplicates removed by pr-scan, texts prefetched (OPTIMIZATION 8-9) -> pending.
