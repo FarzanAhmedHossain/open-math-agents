@@ -134,6 +134,13 @@ Lane log:
   (#146556 #146591 #146631 #146665 #146699 #146737); 2.3%. Only 7 of 18 candidates had confidence >= 5, and 6 of those 7 passed: the
   threshold, not the build step, is the bottleneck. Final batch run 46386621460 (12/12).
 - OPTIMIZATION 12 (experiment, lane 5): build threshold lowered to confidence >= 4; measure the pass rate at 4.
-- lane 5 (2026-11-30): 167 answered MO (303 ranked, 136 already had a PR), threshold 4 -> pending.
+- lane 5 (2026-11-30): 167 answered MO (303 ranked, 136 already had a PR), threshold 4 -> 19 candidates, 17 built, 15 passed,
+  1 vetoed, 4 lost to PRs opened while the lane ran (2h50m) -> 11 statements filed (#152701 #152738 #152779 #152826 #152871
+  #152914 #152951 #153009 #153058 #153108 #153154); 6.6%. Final batch 46413467299 (24/24). Lesson: re-check duplicates
+  right before filing AND shorten lane wall-clock; races now cost ~20% of passed items.
+- OPTIMIZATION 14 (2026-11-30): orphan proofs. Statements already merged whose earlier proofs were closed filed-early
+  (search label:filed-early, keep ids with the statement on main, no proof on main, no recent open PR) are free proof
+  targets; take desk leases first (skip reported_solved_elsewhere), prove independently, auto-file on review
+  (ops/proofs/orphanwatch.sh + fileorphan.sh). False merged statements get a disproof (OMA.disproof : ¬ main).
 - OPTIMIZATION 13 (2026-11-30, revised): proofs fire within 2 minutes of their statement's merge (firewatch.sh), each
   through its own pr-open/proof-<id> branch so several open in parallel. Filing proofs early is forbidden upstream.
