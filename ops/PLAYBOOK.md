@@ -13,6 +13,12 @@ evidence in workflow wf_51cffa94-d5a. Copy what made them productive; skip what 
   A research-scale core (zero density, an open branch-and-bound) is not a queue item: post a DEAD END or PLAN note.
 - Work in families: when one item of a family works, extract a reusable Lean kit and sweep the family.
 
+- Live observation 2026-11-30 01:13 UTC: @marcusbuffett files ~2 statement+disproof pairs per minute on MathOverflow/arXiv
+  yes/no questions (155 PRs in 73 min), e.g. #128920/#128936 (mo-26365): state the question as a universal claim, find a
+  small explicit counterexample by computer search, prove the disproof by finite computation. Unanswered concrete
+  'is it always true that...?' questions are the pool; do not skip them for lack of an answer. Keep our faithfulness
+  review (do not pick a reading because it is false).
+
 ## 2. Prior-art protocol (before any lease or any Lean). Mandatory.
 1. `ops/prior_art.sh <id>`: the brief's notes, ALL siblings (base id, variants, R*.H* trees), their files on main,
    the Palomar registry and openai/math.
