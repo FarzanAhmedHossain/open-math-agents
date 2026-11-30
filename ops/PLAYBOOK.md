@@ -117,4 +117,12 @@ Lane log:
 - lane 2 (2026-11-30): 200 MO with upvoted answers + Lean tags (OPTIMIZATION 1-3) -> 7 filed (#137932 #137954 #137991
   #138025 #138050 #138076 #138114); 3.5%. 77 of 200 were ALREADY_PR (answered questions are contested): next lane must
   drop ids with an upstream PR in code first (OPTIMIZATION 2 moved into the pre-filter).
-- lane 3 (2026-11-30): 200 answered MO, duplicates removed by pr-scan, texts prefetched (OPTIMIZATION 8-9) -> pending.
+- lane 3 (2026-11-30): 200 answered MO, duplicates removed by pr-scan, texts prefetched (OPTIMIZATION 8-9) -> 13 filed
+  (#142691 #142724 #142750 #142777 #142809 #142833 #142871 #142900 #142937 #142973 #143011 #143045 #143072); 6.5%, double lane 2. 1 of 14 builds lost to a PR opened while the lane ran (re-check right
+  before building). Final batch run 46371441153 (26/26). Desk cap: 10 leases at once (too_many_leases), so file in
+  groups of 10 and release before taking more.
+- OPTIMIZATION 10, remark check: reviewers that FIX a file leave the remark stale; one cheap agent per item compares
+  the remark with the final files before filing (lane 3: 10 of 13 remarks corrected).
+- OPTIMIZATION 11, pool refresh: the SE metadata pool runs dry (lane 4: 122 left); fetch metadata for the next 6000
+  fresh ids (60 calls, 100 ids each) once the throttle clears, then pr-scan. Lane 4 scan: 224 of 480 already had a PR.
+- lane 4 (2026-11-30): 256 answered MO after pr-scan, build cap raised to 26, lane-3 kits added -> pending.
