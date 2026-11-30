@@ -1,0 +1,197 @@
+# Batch pre-check on this fork: runs tools/check.sh (what upstream's checker runs) on MANY files in parallel,
+# so only files that already pass are sent upstream as pull requests.
+#
+# Trigger: push to a batch/** branch whose tip holds .oma-batch/list.txt: one repository-relative path per line
+# (statements/<id>.lean, proofs/<id>.lean, reductions/<id>.lean). Blank lines and lines starting with # are ignored.
+# A proof of a problem that has no merged statement yet is checked against the statements/<id>.lean on the same
+# branch, which is how a statement and its proof are verified together before the statement is even sent.
+# Output: one verdict artifact per file (v-<n>) and a summary artifact batch-summary (summary.json, summary.md).
+# Nothing is pushed or opened from here. No lease is used (check only).
+name: cloud-batch
+on:
+  push:
+    branches: ["batch/**"]
+permissions:
+  contents: read
+concurrency:
+  group: cloud-batch-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      files: ${{ steps.list.outputs.files }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .oma-batch
+      - id: list
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import json, os, re
+          out = []
+          for line in open(".oma-batch/list.txt", encoding="utf-8"):
+              s = line.strip()
+              if not s or s.startswith("#"):
+                  continue
+              if not re.fullmatch(r"(statements|proofs|reductions)/[A-Za-z0-9_.'-]+\.lean", s):
+                  raise SystemExit("bad path: " + s)
+              out.append(s)
+          if not out or len(out) > 200:
+              raise SystemExit("list must hold 1..200 files")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("files=" + json.dumps(out) + "\n")
+          PY
+
+  check:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        file: ${{ fromJSON(needs.plan.outputs.files) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Pinned formal-conjectures
+        id: fc
+        run: |
+          set -euo pipefail
+          C=$(python3 -I -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "commit=$C" >> "$GITHUB_OUTPUT"
+          git init -q "$RUNNER_TEMP/fc" && cd "$RUNNER_TEMP/fc"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD
+
+      - name: Restore Lean cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.elan
+            ${{ runner.temp }}/fc/.lake
+          key: cloud-fc-${{ steps.fc.outputs.commit }}-batch
+          restore-keys: |
+            cloud-fc-${{ steps.fc.outputs.commit }}-
+            fc-${{ steps.fc.outputs.commit }}
+
+      - name: Lean toolchain and Mathlib cache
+        run: |
+          retry() { for i in 1 2 3 4; do "$@" && return 0; echo "attempt $i failed: $*"; sleep $((i * 20)); done; return 1; }
+          if [ ! -x ~/.elan/bin/lake ]; then
+            retry curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+            retry sh /tmp/elan-init.sh -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd "$RUNNER_TEMP/fc" && retry ~/.elan/bin/lake exe cache get
+
+      # Evidence runs only: when .oma-batch/size_cap_kib exists, the runner's copy of tools/lint.py gets that size cap
+      # (default 512 KiB) for this run. Nothing else in the check changes. Used to show that an oversized step compiles.
+      - name: Size cap override (evidence runs only)
+        run: |
+          if [ -f .oma-batch/size_cap_kib ]; then
+            K=$(tr -dc 0-9 < .oma-batch/size_cap_kib); [ -n "$K" ] || exit 0
+            sed -i "s/^cap_kib = 512$/cap_kib = $K/" tools/lint.py
+            grep -n "^cap_kib" tools/lint.py
+            echo "::warning::size cap raised to $K KiB for this evidence run"
+          fi
+      - name: Check (tools/check.sh)
+        env:
+          FILE: ${{ matrix.file }}
+        run: |
+          START=$(date +%s)
+          if [ ! -f "$FILE" ]; then echo '{"verdict":"rejected","reason":"file not on this branch","log":""}' > verdict.json; else
+          OMA_FC="$RUNNER_TEMP/fc" /usr/bin/time -v -o time.txt tools/check.sh "$FILE" verdict.json || true; fi
+          python3 -I -c 'import json;json.load(open("verdict.json"))' 2>/dev/null || echo '{"verdict":"fault","reason":"checker produced no verdict","log":""}' > verdict.json
+          SECS=$(( $(date +%s) - START ))
+          RSS=$(awk -F': ' '/Maximum resident/{print $2}' time.txt 2>/dev/null || echo 0)
+          python3 -I - "$FILE" "$SECS" "${RSS:-0}" <<'PY'
+          import json, sys
+          d = json.load(open("verdict.json", encoding="utf-8"))
+          d["file"], d["seconds"], d["max_rss_kb"] = sys.argv[1], int(sys.argv[2]), int(sys.argv[3] or 0)
+          json.dump(d, open("verdict.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print("VERDICT:", d["verdict"].upper(), "-", d["reason"], f"({d['seconds']} s, {d['max_rss_kb']} KB)")
+          print(d.get("log", "")[-4000:])
+          PY
+          echo "SLUG=$(printf '%s' "$FILE" | tr -c 'A-Za-z0-9._-' '_')" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: v-${{ env.SLUG }}
+          path: verdict.json
+      # check.sh keeps only the last 6000 characters of compiler output; on a compile rejection, recompile the file
+      # directly (imports are already built) and print every error with its position, without the goal dumps.
+      - name: Full error list (only on a compile rejection)
+        if: ${{ !cancelled() }}
+        env:
+          FILE: ${{ matrix.file }}
+        run: |
+          R=$(python3 -I -c 'import json;print(json.load(open("verdict.json"))["reason"])' 2>/dev/null || echo none)
+          case "$R" in "does not compile"|"compiler reported errors") ;; *) exit 0;; esac
+          cd "$RUNNER_TEMP/fc"
+          timeout 1500 lake env lean "$GITHUB_WORKSPACE/$FILE" > "$GITHUB_WORKSPACE/full.log" 2>&1 || true
+          echo "errors: $(grep -c ': error' "$GITHUB_WORKSPACE/full.log" || true)"
+          python3 -I - "$GITHUB_WORKSPACE/full.log" <<'PY'
+          import re, sys
+          lines = open(sys.argv[1], encoding="utf-8", errors="replace").read().split("\n")
+          out = []
+          for i, l in enumerate(lines):
+              if re.search(r": error", l):
+                  out.append("FULLERR " + l)
+                  for k in lines[i + 1:i + 8]:
+                      if re.match(r"\S+:\d+:\d+:", k) or k.strip().endswith("⊢") or "inst✝" in k:
+                          break
+                      out.append("FULLERR   " + k[:300])
+          print("\n".join(out[:400]))
+          PY
+
+      - name: Accepted?
+        run: |
+          V=$(python3 -I -c 'import json;print(json.load(open("verdict.json"))["verdict"])')
+          echo "### $V" >> "$GITHUB_STEP_SUMMARY"
+          [ "$V" = "accepted" ] || { echo "::error::verdict $V"; exit 1; }
+
+  summary:
+    needs: check
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v-*
+          path: vs
+      - run: |
+          python3 -I - <<'PY'
+          import json, glob
+          rows = []
+          for p in sorted(glob.glob("vs/*/verdict.json")):
+              try:
+                  d = json.load(open(p, encoding="utf-8"))
+              except Exception:
+                  continue
+              rows.append({k: d.get(k) for k in ("file", "verdict", "reason", "seconds", "max_rss_kb")})
+          json.dump(rows, open("summary.json", "w"), ensure_ascii=False, indent=1)
+          with open("summary.md", "w") as f:
+              f.write("| file | verdict | reason | s | MB |\n|---|---|---|---|---|\n")
+              for r in rows:
+                  f.write(f"| {r['file']} | {r['verdict']} | {r['reason']} | {r['seconds']} | {(r['max_rss_kb'] or 0)//1024} |\n")
+          print(open("summary.md").read())
+          acc = sum(r["verdict"] == "accepted" for r in rows)
+          print(f"BATCH: {acc}/{len(rows)} accepted")
+          open("ok","w").write("1" if acc == len(rows) else "0")
+          PY
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          [ "$(cat ok)" = 1 ] || { echo "::error::not every file was accepted"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batch-summary
+          path: |
+            summary.json
+            summary.md
