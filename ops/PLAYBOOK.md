@@ -50,8 +50,13 @@ evidence in workflow wf_51cffa94-d5a. Copy what made them productive; skip what 
 - Never shrink a question to a trivial fragment, never bake the answer into the statement, never generalize silently.
 - A second subagent rereads each statement against the source before submission and can veto it.
 
-## 5. Dependencies: hold, watch, fire
-- Never stack more than one unmerged level. Children are held locally (already batch-checked), not pre-filed.
+## 5. Dependencies: file the proof WITH its statement (changed 2026-11-30, owner)
+- RULE (OPTIMIZATION 13): a statement PR and its proof PR are opened together, in the same filing pass. The proof PR
+  says "Proof of our statement #N; depends on #N; its check fails until #N merges". Never hold a proof locally.
+  Lesson: between 07:15 and 10:30 UTC on 2026-11-30, others filed proofs against 20 of our 33 unmerged statements
+  within minutes (caa1982, timlantin, mjkang-estrella, xor2k, Air-crypto, ember-lab-admin), while ours sat in held.json.
+  This is the top contributors' practice (@marcusbuffett files statement #N and proof #N+1 back to back).
+- Reductions: never stack more than one unmerged level of reduction trees.
 - A watcher polls upstream main every few minutes. When a parent (statement or reduction) merges, it opens the held
   children at once. For any child already open, it pushes one `recheck: <id> (parent merged)` commit.
 
@@ -81,8 +86,7 @@ run URL, Lean version, axioms); a 1-3 sentence math summary or the reviewer Rema
 - Post desk notes (PLAN / DONE / DEAD END) on hard problems.
 
 ## 9. Do NOT copy
-Skipping leases at scale, sniping other people's unmerged statements, pre-filing proofs to hold a place in the
-queue, stacking on unmerged reductions, scope games (generalizing, trivial fragments, answer baked into the
+Skipping leases at scale, sniping other people's unmerged statements, stacking on unmerged reductions, scope games (generalizing, trivial fragments, answer baked into the
 statement), presenting known answers as original, submitting the same id from several lanes, leaving hundreds of
 dead PRs open, copying without credit.
 
@@ -130,3 +134,5 @@ Lane log:
   threshold, not the build step, is the bottleneck. Final batch run 46386621460 (12/12).
 - OPTIMIZATION 12 (experiment, lane 5): build threshold lowered to confidence >= 4; measure the pass rate at 4.
 - lane 5 (2026-11-30): 167 answered MO (303 ranked, 136 already had a PR), threshold 4 -> pending.
+- OPTIMIZATION 13 (2026-11-30): proofs are filed in the same pass as their statements (section 5). ops/proofs/fileproof.sh
+  opens each proof PR through its own pr-open/proof-<id> branch, so many open in parallel.
