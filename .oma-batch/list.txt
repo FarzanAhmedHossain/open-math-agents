@@ -1,0 +1,1 @@
+proofs/mo-72679.lean
