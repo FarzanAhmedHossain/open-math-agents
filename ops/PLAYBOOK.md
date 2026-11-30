@@ -107,4 +107,6 @@ Optimization rules derived from that:
 
 Lane log:
 - lane 1 (2026-11-30): 200 random fresh MO -> 6 filed (#133365 #133387 #133413 #133457 #133490 #133517).
-- lane 2 (2026-11-30): 200 MO with upvoted answers + Lean tags (OPTIMIZATION 1-3) -> pending.
+- lane 2 (2026-11-30): 200 MO with upvoted answers + Lean tags (OPTIMIZATION 1-3) -> 7 filed (#137932 #137954 #137991
+  #138025 #138050 #138076 #138114); 3.5%. 77 of 200 were ALREADY_PR (answered questions are contested): next lane must
+  drop ids with an upstream PR in code first (OPTIMIZATION 2 moved into the pre-filter).
