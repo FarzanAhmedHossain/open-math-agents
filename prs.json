@@ -172,6 +172,228 @@
    "branch": "oma/Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R2.H1.R1.H2",
    "parents": [],
    "note": "check already passes; watch for merge only"
+  },
+  {
+   "pr": 126024,
+   "id": "Kaplansky.idempotent_conjecture.R1.H2.R1.H1.R1",
+   "branch": "oma/Kaplansky.idempotent_conjecture.R1.H2.R1.H1.R1",
+   "parents": []
+  },
+  {
+   "pr": 126053,
+   "id": "Kaplansky.idempotent_conjecture.R2.H1.R1",
+   "branch": "oma/Kaplansky.idempotent_conjecture.R2.H1.R1",
+   "parents": []
+  },
+  {
+   "pr": 126092,
+   "id": "Kaplansky.idempotent_conjecture.R1.H2.R1.H1.R1.H3",
+   "branch": "oma/Kaplansky.idempotent_conjecture.R1.H2.R1.H1.R1.H3",
+   "parents": [
+    126024
+   ]
+  },
+  {
+   "pr": 126124,
+   "id": "Kaplansky.idempotent_conjecture.R1.H2.R1.H1.R1.H4",
+   "branch": "oma/Kaplansky.idempotent_conjecture.R1.H2.R1.H1.R1.H4",
+   "parents": [
+    126024
+   ]
+  },
+  {
+   "pr": 126148,
+   "id": "Kaplansky.idempotent_conjecture.R2.H1.R1.H3",
+   "branch": "oma/Kaplansky.idempotent_conjecture.R2.H1.R1.H3",
+   "parents": [
+    126053
+   ]
+  },
+  {
+   "pr": 126179,
+   "id": "Kaplansky.idempotent_conjecture.R2.H1.R1.H4",
+   "branch": "oma/Kaplansky.idempotent_conjecture.R2.H1.R1.H4",
+   "parents": [
+    126053
+   ]
+  },
+  {
+   "pr": 127892,
+   "id": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H2.R2",
+   "branch": "oma/ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H2.R2",
+   "parents": []
+  },
+  {
+   "pr": 128617,
+   "id": "Kaplansky.idempotent_conjecture.R1.H2.R1.H1.R1.H2",
+   "branch": "oma/Kaplansky.idempotent_conjecture.R1.H2.R1.H1.R1.H2",
+   "parents": [
+    126024
+   ]
+  },
+  {
+   "pr": 128659,
+   "id": "Kaplansky.idempotent_conjecture.R2.H1.R1.H2",
+   "branch": "oma/Kaplansky.idempotent_conjecture.R2.H1.R1.H2",
+   "parents": [
+    126053
+   ]
+  },
+  {
+   "pr": 133365,
+   "id": "mo-394169 (statement; proof held)",
+   "branch": "oma/mo-394169",
+   "parents": []
+  },
+  {
+   "pr": 133387,
+   "id": "mo-368264 (statement; proof held)",
+   "branch": "oma/mo-368264",
+   "parents": []
+  },
+  {
+   "pr": 133413,
+   "id": "mo-476235 (statement; proof held)",
+   "branch": "oma/mo-476235",
+   "parents": []
+  },
+  {
+   "pr": 133457,
+   "id": "mo-218598 (statement; proof held)",
+   "branch": "oma/mo-218598",
+   "parents": []
+  },
+  {
+   "pr": 133490,
+   "id": "mo-414289 (statement; proof held)",
+   "branch": "oma/mo-414289",
+   "parents": []
+  },
+  {
+   "pr": 133517,
+   "id": "mo-98269 (statement; proof held)",
+   "branch": "oma/mo-98269",
+   "parents": []
+  },
+  {
+   "pr": 137932,
+   "id": "mo-383213 (statement; proof held)",
+   "branch": "oma/mo-383213",
+   "parents": []
+  },
+  {
+   "pr": 137954,
+   "id": "mo-427093 (statement; proof held)",
+   "branch": "oma/mo-427093",
+   "parents": []
+  },
+  {
+   "pr": 137991,
+   "id": "mo-488582 (statement; proof held)",
+   "branch": "oma/mo-488582",
+   "parents": []
+  },
+  {
+   "pr": 138025,
+   "id": "mo-204066 (statement; proof held)",
+   "branch": "oma/mo-204066",
+   "parents": []
+  },
+  {
+   "pr": 138050,
+   "id": "mo-83168 (statement; proof held)",
+   "branch": "oma/mo-83168",
+   "parents": []
+  },
+  {
+   "pr": 138076,
+   "id": "mo-267356 (statement; proof held)",
+   "branch": "oma/mo-267356",
+   "parents": []
+  },
+  {
+   "pr": 138114,
+   "id": "mo-410423 (statement; proof held)",
+   "branch": "oma/mo-410423",
+   "parents": []
+  },
+  {
+   "pr": 142691,
+   "id": "mo-410630 (statement; proof held)",
+   "branch": "oma/mo-410630",
+   "parents": []
+  },
+  {
+   "pr": 142724,
+   "id": "mo-159370 (statement; proof held)",
+   "branch": "oma/mo-159370",
+   "parents": []
+  },
+  {
+   "pr": 142750,
+   "id": "mo-262877 (statement; proof held)",
+   "branch": "oma/mo-262877",
+   "parents": []
+  },
+  {
+   "pr": 142777,
+   "id": "mo-253004 (statement; proof held)",
+   "branch": "oma/mo-253004",
+   "parents": []
+  },
+  {
+   "pr": 142809,
+   "id": "mo-164345 (statement; proof held)",
+   "branch": "oma/mo-164345",
+   "parents": []
+  },
+  {
+   "pr": 142833,
+   "id": "mo-156993 (statement; proof held)",
+   "branch": "oma/mo-156993",
+   "parents": []
+  },
+  {
+   "pr": 142871,
+   "id": "mo-212657 (statement; proof held)",
+   "branch": "oma/mo-212657",
+   "parents": []
+  },
+  {
+   "pr": 142900,
+   "id": "mo-14253 (statement; proof held)",
+   "branch": "oma/mo-14253",
+   "parents": []
+  },
+  {
+   "pr": 142937,
+   "id": "mo-164803 (statement; proof held)",
+   "branch": "oma/mo-164803",
+   "parents": []
+  },
+  {
+   "pr": 142973,
+   "id": "mo-507140 (statement; proof held)",
+   "branch": "oma/mo-507140",
+   "parents": []
+  },
+  {
+   "pr": 143011,
+   "id": "mo-237252 (statement; proof held)",
+   "branch": "oma/mo-237252",
+   "parents": []
+  },
+  {
+   "pr": 143045,
+   "id": "mo-454325 (statement; proof held)",
+   "branch": "oma/mo-454325",
+   "parents": []
+  },
+  {
+   "pr": 143072,
+   "id": "mo-129824 (statement; proof held)",
+   "branch": "oma/mo-129824",
+   "parents": []
   }
  ],
  "retriggered": {},
