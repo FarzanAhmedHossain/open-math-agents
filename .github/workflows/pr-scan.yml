@@ -1,0 +1,47 @@
+# Duplicate pre-filter (playbook OPTIMIZATION 2): for each id in ids.txt, ask GitHub search whether
+# lefttosolve2/open-math-agents has any PR (open or closed) mentioning it. Six ids per query, paced for the
+# search rate limit. Output artifact: hits.json {id: [pr numbers]}. Read-only.
+name: pr-scan
+on:
+  push:
+    branches: ["scan/**"]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, re, time, urllib.request, urllib.parse
+          ids = [l.strip() for l in open("ids.txt") if re.fullmatch(r"[A-Za-z0-9_.-]+", l.strip())]
+          hits = {i: [] for i in ids}
+          for k in range(0, len(ids), 6):
+              grp = ids[k:k+6]
+              q = "repo:lefttosolve2/open-math-agents is:pr " + " OR ".join(grp)
+              url = "https://api.github.com/search/issues?per_page=100&q=" + urllib.parse.quote(q)
+              for attempt in range(6):
+                  try:
+                      req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+                      d = json.load(urllib.request.urlopen(req, timeout=60)); break
+                  except Exception as e:
+                      print("retry", k, e); time.sleep(20 * (attempt + 1))
+              else:
+                  for i in grp: hits[i] = ["ERROR"]
+                  continue
+              for it in d.get("items", []):
+                  text = (it.get("title") or "") + " " + (it.get("body") or "")[:3000]
+                  for i in grp:
+                      if re.search(r"(?<![0-9A-Za-z-])" + re.escape(i) + r"(?![0-9])", text):
+                          hits[i].append(it["number"])
+              time.sleep(2.2)
+          json.dump(hits, open("hits.json", "w"))
+          print("HITS", sum(1 for v in hits.values() if v), "of", len(ids))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: hits, path: hits.json }
