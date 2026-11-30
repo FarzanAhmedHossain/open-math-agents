@@ -125,4 +125,8 @@ Lane log:
   the remark with the final files before filing (lane 3: 10 of 13 remarks corrected).
 - OPTIMIZATION 11, pool refresh: the SE metadata pool runs dry (lane 4: 122 left); fetch metadata for the next 6000
   fresh ids (60 calls, 100 ids each) once the throttle clears, then pr-scan. Lane 4 scan: 224 of 480 already had a PR.
-- lane 4 (2026-11-30): 256 answered MO after pr-scan, build cap raised to 26, lane-3 kits added -> pending.
+- lane 4 (2026-11-30): 256 answered MO after pr-scan, build cap raised to 26, lane-3 kits added -> 6 filed
+  (#146556 #146591 #146631 #146665 #146699 #146737); 2.3%. Only 7 of 18 candidates had confidence >= 5, and 6 of those 7 passed: the
+  threshold, not the build step, is the bottleneck. Final batch run 46386621460 (12/12).
+- OPTIMIZATION 12 (experiment, lane 5): build threshold lowered to confidence >= 4; measure the pass rate at 4.
+- lane 5 (2026-11-30): 167 answered MO (303 ranked, 136 already had a PR), threshold 4 -> pending.
