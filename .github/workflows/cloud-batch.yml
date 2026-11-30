@@ -91,6 +91,16 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           cd "$RUNNER_TEMP/fc" && retry ~/.elan/bin/lake exe cache get
 
+      # Evidence runs only: when .oma-batch/size_cap_kib exists, the runner's copy of tools/lint.py gets that size cap
+      # (default 512 KiB) for this run. Nothing else in the check changes. Used to show that an oversized step compiles.
+      - name: Size cap override (evidence runs only)
+        run: |
+          if [ -f .oma-batch/size_cap_kib ]; then
+            K=$(tr -dc 0-9 < .oma-batch/size_cap_kib); [ -n "$K" ] || exit 0
+            sed -i "s/^cap_kib = 512$/cap_kib = $K/" tools/lint.py
+            grep -n "^cap_kib" tools/lint.py
+            echo "::warning::size cap raised to $K KiB for this evidence run"
+          fi
       - name: Check (tools/check.sh)
         env:
           FILE: ${{ matrix.file }}
