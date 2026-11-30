@@ -1,0 +1,51 @@
+import Mathlib
+
+/-!
+# First isomorphism theorem for maps between Hilbert modules?
+
+Source: https://mathoverflow.net/questions/263337 (Magnus, 28 February 2017).
+Formalization: AI-generated with claude-code (claude-opus-5-5), submitted by @FarzanAhmedHossain
+
+The question (quoted): "Let $X$ be a compact Hausdorff topological space, $H,K$ be Hilbert
+modules over the $C^*$-algebra $C(X)$, $T:H\rightarrow K$ be a bounded $C(X)$-linear map such
+that ran($T$) is a Hilbert module over $C(X)$. Then is there an analogue of the First
+Isomorphism Theorem saying that ran($T$) is isomorphic as a Hilbert module to the Hilbert module
+$H/\ker T$ over $C(X)$?"
+
+Reading choices:
+* "ran($T$) is a Hilbert module" is read as: the range of `T` is closed in `K` (so it is a
+  complete submodule). In the comments a commenter asks why the range should be closed, and the
+  asker answers that this is the intended extra assumption.
+* "isomorphic" is read as the asker specifies in the comments: "I meant a continuous isomorphism
+  of $C(X)$-modules". We ask for a `C(X)`-linear bijection `H ⧸ ker T ≃ ran T` which is continuous
+  with continuous inverse (the quotient carries the quotient topology), and which is the map
+  induced by `T`. The stronger readings (an isometry, or an isomorphism of Hilbert modules with
+  a `C(X)`-valued inner product on `H ⧸ ker T`) are not stated: a commenter notes that the
+  isometric version fails already for Hilbert spaces, and `H ⧸ ker T` need not carry a
+  Hilbert-module structure at all.
+* `C(X)` is `C(X, ℂ)` with its sup norm and its usual (pointwise, `ComplexOrder`) order.
+  Hilbert `C(X)`-modules are Mathlib's `CStarModule`s that are complete.
+* `T` is only assumed bounded (continuous) and `C(X)`-linear, as in the question; it is not
+  assumed adjointable.
+-/
+
+namespace OMA.S_mo_263337
+
+open scoped ComplexOrder
+
+/-- For a continuous `C(X)`-linear map `T : H → K` between Hilbert `C(X)`-modules with closed
+range, the map `H ⧸ ker T → ran T` induced by `T` is a `C(X)`-linear isomorphism which is a
+homeomorphism (continuous with continuous inverse). -/
+theorem main :
+    ∀ (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] (H K : Type)
+      [NormedAddCommGroup H] [NormedSpace ℂ H] [CompleteSpace H] [Module C(X, ℂ) H]
+      [IsScalarTower ℂ C(X, ℂ) H] [CStarModule C(X, ℂ) H]
+      [NormedAddCommGroup K] [NormedSpace ℂ K] [CompleteSpace K] [Module C(X, ℂ) K]
+      [IsScalarTower ℂ C(X, ℂ) K] [CStarModule C(X, ℂ) K]
+      (T : H →L[C(X, ℂ)] K), IsClosed (LinearMap.range T : Set K) →
+      ∃ e : (H ⧸ LinearMap.ker T) ≃ₗ[C(X, ℂ)] LinearMap.range T,
+        Continuous e ∧ Continuous e.symm ∧
+          ∀ x : H, (e (Submodule.Quotient.mk x) : K) = T x := by
+  sorry
+
+end OMA.S_mo_263337
