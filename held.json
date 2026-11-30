@@ -187,5 +187,47 @@
   "proof_file": "/tmp/claude-0/-home-user-open-math-agents/b7ebdd18-50a6-5394-a1a6-6d8d1f767e61/scratchpad/ops/mdl/b3/mo-129824/proofs/mo-129824.lean",
   "proof_check_run": "https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46371441153",
   "action": "when statements/mo-129824.lean is on upstream main: push oma/mo-129824 (proof file only, on main), take a fresh lease, open PR mo-129824 with body \"Proof of our statement #143072\""
+ },
+ {
+  "id": "mo-39098",
+  "statement_pr": 146556,
+  "proof_file": "/tmp/claude-0/-home-user-open-math-agents/b7ebdd18-50a6-5394-a1a6-6d8d1f767e61/scratchpad/ops/mdl/b4/mo-39098/proofs/mo-39098.lean",
+  "proof_check_run": "https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46386621460",
+  "action": "when statements/mo-39098.lean is on upstream main: push oma/mo-39098 (proof file only, on main), take a fresh lease, open PR mo-39098 with body \"Proof of our statement #146556\""
+ },
+ {
+  "id": "mo-137865",
+  "statement_pr": 146591,
+  "proof_file": "/tmp/claude-0/-home-user-open-math-agents/b7ebdd18-50a6-5394-a1a6-6d8d1f767e61/scratchpad/ops/mdl/b4/mo-137865/proofs/mo-137865.lean",
+  "proof_check_run": "https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46386621460",
+  "action": "when statements/mo-137865.lean is on upstream main: push oma/mo-137865 (proof file only, on main), take a fresh lease, open PR mo-137865 with body \"Proof of our statement #146591\""
+ },
+ {
+  "id": "mo-327780",
+  "statement_pr": 146631,
+  "proof_file": "/tmp/claude-0/-home-user-open-math-agents/b7ebdd18-50a6-5394-a1a6-6d8d1f767e61/scratchpad/ops/mdl/b4/mo-327780/proofs/mo-327780.lean",
+  "proof_check_run": "https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46386621460",
+  "action": "when statements/mo-327780.lean is on upstream main: push oma/mo-327780 (proof file only, on main), take a fresh lease, open PR mo-327780 with body \"Proof of our statement #146631\""
+ },
+ {
+  "id": "mo-424147",
+  "statement_pr": 146665,
+  "proof_file": "/tmp/claude-0/-home-user-open-math-agents/b7ebdd18-50a6-5394-a1a6-6d8d1f767e61/scratchpad/ops/mdl/b4/mo-424147/proofs/mo-424147.lean",
+  "proof_check_run": "https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46386621460",
+  "action": "when statements/mo-424147.lean is on upstream main: push oma/mo-424147 (proof file only, on main), take a fresh lease, open PR mo-424147 with body \"Proof of our statement #146665\""
+ },
+ {
+  "id": "mo-156860",
+  "statement_pr": 146699,
+  "proof_file": "/tmp/claude-0/-home-user-open-math-agents/b7ebdd18-50a6-5394-a1a6-6d8d1f767e61/scratchpad/ops/mdl/b4/mo-156860/proofs/mo-156860.lean",
+  "proof_check_run": "https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46386621460",
+  "action": "when statements/mo-156860.lean is on upstream main: push oma/mo-156860 (proof file only, on main), take a fresh lease, open PR mo-156860 with body \"Proof of our statement #146699\""
+ },
+ {
+  "id": "mo-160801",
+  "statement_pr": 146737,
+  "proof_file": "/tmp/claude-0/-home-user-open-math-agents/b7ebdd18-50a6-5394-a1a6-6d8d1f767e61/scratchpad/ops/mdl/b4/mo-160801/proofs/mo-160801.lean",
+  "proof_check_run": "https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46386621460",
+  "action": "when statements/mo-160801.lean is on upstream main: push oma/mo-160801 (proof file only, on main), take a fresh lease, open PR mo-160801 with body \"Proof of our statement #146737\""
  }
 ]
