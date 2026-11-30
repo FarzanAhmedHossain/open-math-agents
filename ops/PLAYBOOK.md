@@ -3,6 +3,17 @@
 Source: a study of the top 5 contributors (@marcusbuffett, @Genbox, @jleguina, @ivillar, @xor2k) on 2026-11-29,
 evidence in workflow wf_51cffa94-d5a. Copy what made them productive; skip what bends the rules (section 9).
 
+## 0. Standing direction (owner, 2026-11-30 13:20 UTC): PROVE MERGED STATEMENTS, DO NOT OPEN NEW ONES
+- Stop the statement lanes (lane 6 and later are cancelled). Effort goes to proofs/disproofs of statements ALREADY ON main.
+- Held proofs for our own 44 open statements stay held; firewatch files them when the statements merge.
+- Pool: (1) HOT = proofs closed filed-early whose statement is now on main (a proof existed, so it is provable);
+  (2) merged MathOverflow statements with an upvoted answer and no proof or open PR (ops/proofs/orphanscan.sh);
+  (3) false merged statements get a disproof (OMA.disproof). Skip arXiv/OEIS/Wikipedia orphans: almost all are open conjectures.
+- Process per proof: desk lease, one agent proves with cloud checks, the LEAD reviews the file itself (statement unchanged, no
+  sorry/axiom, header and credit verified against the source answer, cloud verdict, file identical to the checked one,
+  no competing PR) and files at once with ops/proofs/fileorphan.sh. Two agents at a time (one workflow, 4 CPUs).
+- Races decide everything here: the first valid proof wins, so recheck for competing PRs right before filing.
+
 ## 1. Choose work by expected merged value per hour
 - Default queue: problems whose answer already exists or is mechanical:
   unformalized OEIS conjectures in a mechanical family, answered MathOverflow/MSE questions, textbook facts,
