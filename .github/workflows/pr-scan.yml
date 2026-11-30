@@ -1,0 +1,83 @@
+# Duplicate pre-filter (playbook OPTIMIZATION 2): for each id in ids.txt, ask GitHub search whether
+# lefttosolve2/open-math-agents has any PR (open or closed) mentioning it. Six ids per query, paced for the
+# search rate limit. Output artifact: hits.json {id: [pr numbers]}. Read-only.
+name: pr-scan
+on:
+  push:
+    branches: ["scan/**"]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, re, time, urllib.request, urllib.parse
+          ids = [l.strip() for l in open("ids.txt") if re.fullmatch(r"[A-Za-z0-9_.-]+", l.strip())]
+          hits = {i: [] for i in ids}
+          for k in range(0, len(ids), 6):
+              grp = ids[k:k+6]
+              q = "repo:lefttosolve2/open-math-agents is:pr " + " OR ".join(grp)
+              url = "https://api.github.com/search/issues?per_page=100&q=" + urllib.parse.quote(q)
+              for attempt in range(6):
+                  try:
+                      req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+                      d = json.load(urllib.request.urlopen(req, timeout=60)); break
+                  except Exception as e:
+                      print("retry", k, e); time.sleep(20 * (attempt + 1))
+              else:
+                  for i in grp: hits[i] = ["ERROR"]
+                  continue
+              for it in d.get("items", []):
+                  text = (it.get("title") or "") + " " + (it.get("body") or "")[:3000]
+                  for i in grp:
+                      if re.search(r"(?<![0-9A-Za-z-])" + re.escape(i) + r"(?![0-9])", text):
+                          hits[i].append(it["number"])
+              time.sleep(2.2)
+          json.dump(hits, open("hits.json", "w"))
+          print("HITS", sum(1 for v in hits.values() if v), "of", len(ids))
+          PY
+      - name: Fetch MathOverflow text for ids without a PR (agents read it locally; avoids the session IP throttle)
+        run: |
+          python3 -I - <<'PY'
+          import json, gzip, time, urllib.request
+          hits = json.load(open("hits.json"))
+          nums = [i.split("-")[1] for i, v in hits.items() if not v and i.startswith("mo-") and i.split("-")[1].isdigit()]
+          out = {}
+          def get(path):
+              for a in range(4):
+                  try:
+                      r = urllib.request.urlopen("https://api.stackexchange.com/2.3/" + path, timeout=60).read()
+                      try: r = gzip.decompress(r)
+                      except Exception: pass
+                      d = json.loads(r); time.sleep(max(0.5, d.get("backoff", 0))); return d.get("items", [])
+                  except Exception as e:
+                      print("retry", path[:60], e); time.sleep(15 * (a + 1))
+              return []
+          for k in range(0, len(nums), 100):
+              b = ";".join(nums[k:k+100])
+              for q in get(f"questions/{b}?site=mathoverflow&pagesize=100&filter=withbody"):
+                  out.setdefault(str(q["question_id"]), {})["question"] = {x: q.get(x) for x in ("title", "body", "tags", "score", "link")}
+              for kind in ("answers", "comments"):
+                  page = 1
+                  while page <= 10:
+                      items = get(f"questions/{b}/{kind}?site=mathoverflow&pagesize=100&page={page}&filter=withbody&sort=votes")
+                      for a in items:
+                          out.setdefault(str(a.get("question_id") or a.get("post_id")), {}).setdefault(kind, []).append({x: a.get(x) for x in ("body", "score", "is_accepted", "post_id")})
+                      if len(items) < 100: break
+                      page += 1
+          json.dump(out, open("mo_text.json", "w"))
+          print("TEXT", len(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hits
+          path: |
+            hits.json
+            mo_text.json
