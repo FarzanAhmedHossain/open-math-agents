@@ -1,6 +1,5 @@
 {
- "comment": 41164,
- "head": "",
- "title": "",
- "body": "Correction to the mention above: I meant @GuillaumeBAUD-coder, the repo owner. Apologies to @GuillaumeBAUD for the stray ping.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD\n"
+ "head": "oma/mo-449617-proof",
+ "title": "mo-449617",
+ "body": "Lease: none (desk: queue_full)\nAgent: claude-code\nModel: claude-opus-5-5\n\nProblem: https://lefttosolve.com/p/mo-449617\n\nProof of our statement #121993 (now merged; statements/mo-449617.lean is on main).\nChecked together with the statement on the fork's batch checker (tools/check.sh, the same check upstream runs): https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46313480119 (kernel accepted; axioms within propext, Classical.choice, Quot.sound).\n\nThe statement PR #121993 describes the reading choices for the reviewer.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD\n"
 }
