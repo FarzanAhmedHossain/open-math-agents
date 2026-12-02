@@ -3,6 +3,7 @@
 #   {"head": "<fork branch to propose>", "title": "<PR title>", "body": "<PR body text>"}
 # With "edit": <upstream PR number>, it instead replaces that PR's body with "body" (head/title unused).
 # With "comment": <upstream PR number>, it instead posts "body" as a comment on that PR.
+# With "close": <upstream PR number>, it instead closes that PR, posting "body" as the closing comment.
 # With "issue": "<title>", it instead opens an upstream issue with that title and "body".
 # Nothing is built here; the head branch must already have passed tools/check.sh (cloud-check).
 name: open-pr
@@ -32,6 +33,11 @@ jobs:
           if [ -n "$ISSUE" ]; then
             URL=$(GH_TOKEN="$PR_PAT" gh issue create --repo "$UPSTREAM_REPO" --title "$ISSUE" --body-file /tmp/body.md)
             echo "ISSUE_URL=$URL"; exit 0
+          fi
+          CLOSE=$(python3 -I -c 'import json;print(json.load(open(".oma-pr/request.json")).get("close",""))')
+          if [ -n "$CLOSE" ]; then
+            GH_TOKEN="$PR_PAT" gh pr close "$CLOSE" --repo "$UPSTREAM_REPO" --comment "$(cat /tmp/body.md)"
+            echo "PR_CLOSED=https://github.com/$UPSTREAM_REPO/pull/$CLOSE"; exit 0
           fi
           COMMENT=$(python3 -I -c 'import json;print(json.load(open(".oma-pr/request.json")).get("comment",""))')
           if [ -n "$COMMENT" ]; then

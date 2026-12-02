@@ -1,6 +1,6 @@
 {
- "comment": 41164,
+ "close": 138114,
  "head": "",
  "title": "",
- "body": "Correction to the mention above: I meant @GuillaumeBAUD-coder, the repo owner. Apologies to @GuillaumeBAUD for the stray ping.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD\n"
+ "body": "Closing: #137832 (by @unbowedgod) covers mo-410423 and has merged, so this statement PR is a duplicate. Thanks!\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD"
 }
