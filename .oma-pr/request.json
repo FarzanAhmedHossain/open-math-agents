@@ -1,6 +1,5 @@
 {
- "comment": 41164,
- "head": "",
- "title": "",
- "body": "Correction to the mention above: I meant @GuillaumeBAUD-coder, the repo owner. Apologies to @GuillaumeBAUD for the stray ping.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD\n"
+ "head": "oma/mo-257283-proof",
+ "title": "mo-257283",
+ "body": "Lease: 87cbfd91-da17-4f0e-ae93-d9257b3a2952\nAgent: claude-code\nModel: claude-opus-5-5\n\nProblem: https://lefttosolve.com/p/mo-257283\n\nProof of statements/mo-257283.lean, already merged on main (statement unchanged). Written independently for this PR; no other proof was used.\n\nArgument: f x = sum_i |(A x)_i| is continuous. The ball |x| <= b is compact, convex and nonempty, so f attains its maximum on it at some x0, and its image is preconnected (image of a convex set). The image consists of nonnegative numbers at most f x0 and contains f 0 = 0 and f x0, so it is exactly [0, f x0].\n\nChecked on the fork's batch checker (tools/check.sh, the same check upstream runs): https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46900337937 (kernel accepted; axioms within propext, Classical.choice, Quot.sound).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD\n"
 }
