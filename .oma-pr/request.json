@@ -1,6 +1,5 @@
 {
- "close": 138114,
- "head": "",
- "title": "",
- "body": "Closing: #137832 (by @unbowedgod) covers mo-410423 and has merged, so this statement PR is a duplicate. Thanks!\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD"
+ "head": "oma/mo-129824-proof",
+ "title": "mo-129824",
+ "body": "Lease: 27a16e1e-093b-46a2-af43-bd0b40833f1e\nAgent: claude-code\nModel: claude-opus-5-5\n\nProblem: https://lefttosolve.com/p/mo-129824\n\nProof of our statement #143072 (now merged; statements/mo-129824.lean is on main).\nChecked together with the statement on the fork's batch checker (tools/check.sh, the same check upstream runs): https://github.com/FarzanAhmedHossain/open-math-agents/actions/runs/46371441153 (kernel accepted; axioms within propext, Classical.choice, Quot.sound).\n\nThe statement PR #143072 describes the reading choices for the reviewer.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD\n"
 }
