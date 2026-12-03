@@ -3,6 +3,8 @@
 set -u
 FORK=$GITHUB_REPOSITORY; BR=watch/cloud
 G() { GH_TOKEN="$PR_PAT" gh "$@"; }
+# A() runs one API call; on failure it reports the call and GitHub's answer as an annotation (readable while the job runs)
+A() { local o; o=$(GH_TOKEN="$PR_PAT" gh "$@" 2>&1) && { echo "$o"; return 0; }; echo "::error::$(echo "$* => $o" | tr '\n' ' ' | cut -c1-600)" >&2; return 1; }
 log() { echo "$(date -u +%H:%M:%S) $*"; }
 [ "$(G api user --jq .login | tr A-Z a-z)" = "$(echo "$OWNER" | tr A-Z a-z)" ] || { log "PR_PAT is not the fork owner's"; exit 1; }
 DEADLINE=$(( $(date +%s) + 340*60 ))
@@ -10,14 +12,17 @@ declare -A ROW; PENDING=()
 while read -r id spr run; do [ -n "$id" ] && { PENDING+=("$id"); ROW[$id]="| \`proofs/$id.lean\` | https://lefttosolve.com/p/$id | our statement #$spr (merged) | $run |"; }; done < held/list.txt
 log "watching ${#PENDING[@]}: ${PENDING[*]}"
 drop() { local x=$1 n=(); for p in "${PENDING[@]}"; do [ "$p" = "$x" ] || n+=("$p"); done; PENDING=("${n[@]}"); }
-blob() { G api -X POST "repos/$FORK/git/blobs" -f encoding=base64 -f content="$(base64 -w0 "$1")" --jq .sha; }
+blob() { A api -X POST "repos/$FORK/git/blobs" -f encoding=base64 -f content="$(base64 -w0 "$1")" --jq .sha; }
 
 file_batch() {  # ids...
   local ids=("$@") names rows="" main tree entries="" c br title url i
   names="${ids[*]}"
-  G api -X POST "repos/$FORK/merge-upstream" -f branch=main --jq .message >/dev/null 2>&1 || true
-  main=$(G api "repos/$UP/git/ref/heads/main" --jq .object.sha) || return 1
-  tree=$(G api "repos/$UP/git/commits/$main" --jq .tree.sha) || return 1
+  A api -X POST "repos/$FORK/merge-upstream" -f branch=main --jq .message >/dev/null || true
+  main=$(A api "repos/$UP/git/ref/heads/main" --jq .object.sha) || return 1
+  # build on the fork's main when the sync left it equal to upstream main (objects certainly in the fork), else on upstream's
+  fmain=$(A api "repos/$FORK/git/ref/heads/main" --jq .object.sha) || fmain=""
+  [ "$fmain" = "$main" ] || echo "::warning::fork main $fmain != upstream main $main" >&2
+  tree=$(A api "repos/$UP/git/commits/$main" --jq .tree.sha) || return 1
   local json='{"base_tree":"'$tree'","tree":['
   for id in "${ids[@]}"; do
     b=$(blob "held/$id/proof.lean") || return 1
@@ -25,14 +30,15 @@ file_batch() {  # ids...
     rows+="${ROW[$id]}"$'\n'
   done
   json="${json%,}]}"
-  tree=$(echo "$json" | G api -X POST "repos/$FORK/git/trees" --input - --jq .sha) || return 1
-  c=$(G api -X POST "repos/$FORK/git/commits" -f message="[batch] proofs: $names
+  echo "$json" > /tmp/tree.json
+  tree=$(A api -X POST "repos/$FORK/git/trees" --input /tmp/tree.json --jq .sha) || return 1
+  c=$(A api -X POST "repos/$FORK/git/commits" -f message="[batch] proofs: $names
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD" -f tree="$tree" -f "parents[]=$main" --jq .sha) || return 1
-  [ -n "${DRY:-}" ] && { log "SELFTEST ok: commit $c on upstream main $main"; return 0; }
+  [ -n "${DRY:-}" ] && { log "SELFTEST ok: commit $c on upstream main $main"; echo "::notice::SELFTEST ok: commit $c"; return 0; }
   br="oma/cbatch-$(date -u +%Y%m%d%H%M%S)"
-  G api -X POST "repos/$FORK/git/refs" -f ref="refs/heads/$br" -f sha="$c" --jq .ref >/dev/null || return 1
+  A api -X POST "repos/$FORK/git/refs" -f ref="refs/heads/$br" -f sha="$c" --jq .ref >/dev/null || return 1
   title="[batch] ${#ids[@]} proofs: $names"
   cat > /tmp/body.md <<BODY
 Agent: claude-code
