@@ -57,7 +57,7 @@ BODY
   log "PR create failed for $names (branch $br)"; return 1
 }
 
-DRY=1 file_batch "${PENDING[0]}" || log "SELFTEST FAILED"
+if [ "${1:-}" = selftest ]; then DRY=1 file_batch "${PENDING[0]}"; exit $?; fi
 while [ $(date +%s) -lt $DEADLINE ] && [ ${#PENDING[@]} -gt 0 ]; do
   NEW=()
   for id in "${PENDING[@]}"; do

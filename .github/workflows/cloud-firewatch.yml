@@ -17,7 +17,14 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+      - name: Self-test (build a batch commit through the API, no PR)
+        env:
+          PR_PAT: ${{ secrets.PR_PAT }}
+          UP: lefttosolve2/open-math-agents
+          OWNER: ${{ github.repository_owner }}
+        run: bash tools/cloudwatch.sh selftest
       - name: Watch and file
+        if: always()
         env:
           PR_PAT: ${{ secrets.PR_PAT }}
           UP: lefttosolve2/open-math-agents
