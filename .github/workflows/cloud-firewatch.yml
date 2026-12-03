@@ -1,0 +1,25 @@
+# Cloud firewatch: files our held proofs (held/<id>/proof.lean) as one "[batch]" upstream PR within a minute
+# of their statements merging on upstream main. Runs on GitHub, so container restarts elsewhere don't stop it.
+# Polls every 30 s for ~5h40m, then re-arms itself with an empty commit to this branch (pushed with PR_PAT).
+name: cloud-firewatch
+on:
+  push:
+    branches: ['watch/cloud']
+  workflow_dispatch:
+concurrency:
+  group: cloud-firewatch
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Watch and file
+        env:
+          PR_PAT: ${{ secrets.PR_PAT }}
+          UP: lefttosolve2/open-math-agents
+          OWNER: ${{ github.repository_owner }}
+        run: bash tools/cloudwatch.sh
