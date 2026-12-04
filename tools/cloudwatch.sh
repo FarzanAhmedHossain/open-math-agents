@@ -14,31 +14,60 @@ log "watching ${#PENDING[@]}: ${PENDING[*]}"
 drop() { local x=$1 n=(); for p in "${PENDING[@]}"; do [ "$p" = "$x" ] || n+=("$p"); done; PENDING=("${n[@]}"); }
 blob() { A api -X POST "repos/$FORK/git/blobs" -f encoding=base64 -f content="$(base64 -w0 "$1")" --jq .sha; }
 
-file_batch() {  # ids...
-  local ids=("$@") names rows="" main tree entries="" c br title url i
-  names="${ids[*]}"
-  A api -X POST "repos/$FORK/merge-upstream" -f branch=main --jq .message >/dev/null || true
+MSG_TAIL="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD"
+
+# Route 1: Git Data API (blobs/tree/commit on the fork, based on upstream main). Prints the commit sha.
+api_commit() {  # ids...
+  local main tree json b c
   main=$(A api "repos/$UP/git/ref/heads/main" --jq .object.sha) || return 1
-  # build on the fork's main when the sync left it equal to upstream main (objects certainly in the fork), else on upstream's
-  fmain=$(A api "repos/$FORK/git/ref/heads/main" --jq .object.sha) || fmain=""
-  [ "$fmain" = "$main" ] || echo "::warning::fork main $fmain != upstream main $main" >&2
   tree=$(A api "repos/$UP/git/commits/$main" --jq .tree.sha) || return 1
-  local json='{"base_tree":"'$tree'","tree":['
-  for id in "${ids[@]}"; do
+  json='{"base_tree":"'$tree'","tree":['
+  for id in "$@"; do
     b=$(blob "held/$id/proof.lean") || return 1
     json+='{"path":"proofs/'$id'.lean","mode":"100644","type":"blob","sha":"'$b'"},'
-    rows+="${ROW[$id]}"$'\n'
   done
-  json="${json%,}]}"
-  echo "$json" > /tmp/tree.json
+  echo "${json%,}]}" > /tmp/tree.json
   tree=$(A api -X POST "repos/$FORK/git/trees" --input /tmp/tree.json --jq .sha) || return 1
-  c=$(A api -X POST "repos/$FORK/git/commits" -f message="[batch] proofs: $names
+  c=$(A api -X POST "repos/$FORK/git/commits" -f message="[batch] proofs: $*
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD" -f tree="$tree" -f "parents[]=$main" --jq .sha) || return 1
-  [ -n "${DRY:-}" ] && { log "SELFTEST ok: commit $c on upstream main $main"; echo "::notice::SELFTEST ok: commit $c"; return 0; }
+$MSG_TAIL" -f tree="$tree" -f "parents[]=$main" --jq .sha) || return 1
+  echo "$c"
+}
+# Route 2: plain git on the fork's (synced) main, trees only (no blobs downloaded). Prints the commit sha (already pushed to ref $2).
+git_commit() {  # branch ids...
+  local br=$1; shift
+  local wk=/tmp/wk-$$-$RANDOM c t
+  rm -rf $wk; git init -q $wk || return 1
+  ( cd $wk
+    git config user.name "$OWNER"; git config user.email "$OWNER@users.noreply.github.com"
+    git remote add fork "https://x-access-token:${PR_PAT}@github.com/$FORK.git"
+    git fetch -q --depth=1 --filter=blob:none fork +refs/heads/main:refs/remotes/fork/main || { echo "::error::git fetch of fork main failed" >&2; exit 1; }
+    for id in "$@"; do git cat-file -e fork/main:statements/$id.lean 2>/dev/null || { echo "::error::fork main lacks statements/$id.lean (sync behind)" >&2; exit 1; }; done
+    export GIT_INDEX_FILE=$wk/.idx; git read-tree fork/main
+    for id in "$@"; do git update-index --add --cacheinfo 100644,$(git hash-object -w $GITHUB_WORKSPACE/held/$id/proof.lean),proofs/$id.lean; done
+    t=$(git write-tree); c=$(git commit-tree $t -p fork/main -m "[batch] proofs: $*
+
+$MSG_TAIL"); unset GIT_INDEX_FILE
+    [ -n "$br" ] || { echo "$c"; exit 0; }
+    o=$(git push -q fork $c:refs/heads/$br 2>&1) || o=$(git push -q --no-thin fork $c:refs/heads/$br 2>&1) || { echo "::error::git push failed: $(echo $o | cut -c1-300)" >&2; exit 1; }
+    echo "$c" )
+}
+
+file_batch() {  # ids...
+  local ids=("$@") names rows="" c br title url i
+  names="${ids[*]}"
+  for id in "${ids[@]}"; do rows+="${ROW[$id]}"$'\n'; done
+  A api -X POST "repos/$FORK/merge-upstream" -f branch=main --jq .message >/dev/null || true
+  if [ -n "${DRY:-}" ]; then  # self-test: exercise both routes, open nothing
+    local ok=0
+    c=$(api_commit "${ids[@]}") && { echo "::notice::SELFTEST route 1 (API) ok: $c"; ok=1; }
+    c=$(git_commit "" "${ids[@]}") && { echo "::notice::SELFTEST route 2 (git) ok: $c"; ok=1; }
+    [ $ok = 1 ]; return
+  fi
   br="oma/cbatch-$(date -u +%Y%m%d%H%M%S)"
-  A api -X POST "repos/$FORK/git/refs" -f ref="refs/heads/$br" -f sha="$c" --jq .ref >/dev/null || return 1
+  if c=$(api_commit "${ids[@]}") && A api -X POST "repos/$FORK/git/refs" -f ref="refs/heads/$br" -f sha="$c" --jq .ref >/dev/null; then :
+  else c=$(git_commit "$br" "${ids[@]}") || { log "both routes failed for $names"; return 1; }; fi
   title="[batch] ${#ids[@]} proofs: $names"
   cat > /tmp/body.md <<BODY
 Agent: claude-code
@@ -55,11 +84,11 @@ https://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD
 BODY
   url=""
   for i in 1 2 3 4 5 6; do
-    url=$(G api -X POST "repos/$UP/pulls" -f base=main -f head="$OWNER:$br" -f title="$title" -F body=@/tmp/body.md --jq .html_url 2>/dev/null) && [ -n "$url" ] && break
+    url=$(A api -X POST "repos/$UP/pulls" -f base=main -f head="$OWNER:$br" -f title="$title" -F body=@/tmp/body.md --jq .html_url) && [ -n "$url" ] && break
     sleep $((i*10))
     url=$(G pr list --repo "$UP" --head "$br" --state open --json url --jq '.[0].url // empty' 2>/dev/null); [ -n "$url" ] && break
   done
-  [ -n "$url" ] && { log "PR_URL=$url ($names)"; return 0; }
+  [ -n "$url" ] && { log "PR_URL=$url ($names)"; echo "::notice::PR opened $url ($names)"; return 0; }
   log "PR create failed for $names (branch $br)"; return 1
 }
 
