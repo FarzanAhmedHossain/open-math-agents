@@ -8,8 +8,8 @@ A() { local o; o=$(GH_TOKEN="$PR_PAT" gh "$@" 2>&1) && { echo "$o"; return 0; };
 log() { echo "$(date -u +%H:%M:%S) $*"; }
 U=$(A api user --jq .login) && [ "$(echo "$U" | tr A-Z a-z)" = "$(echo "$OWNER" | tr A-Z a-z)" ] || { echo "::error::PR_PAT login [$U] is not the fork owner"; exit 1; }
 DEADLINE=$(( $(date +%s) + 340*60 ))
-declare -A ROW; PENDING=()
-while read -r id spr run; do [ -n "$id" ] && { PENDING+=("$id"); ROW[$id]="| \`proofs/$id.lean\` | https://lefttosolve.com/p/$id | our statement #$spr (merged) | $run |"; }; done < held/list.txt
+declare -A ROW SPR; PENDING=()
+while read -r id spr run; do [ -n "$id" ] && { PENDING+=("$id"); SPR[$id]=$spr; ROW[$id]="| \`proofs/$id.lean\` | https://lefttosolve.com/p/$id | our statement #$spr (merged) | $run |"; }; done < held/list.txt
 log "watching ${#PENDING[@]}: ${PENDING[*]}"
 drop() { local x=$1 n=(); for p in "${PENDING[@]}"; do [ "$p" = "$x" ] || n+=("$p"); done; PENDING=("${n[@]}"); }
 blob() { A api -X POST "repos/$FORK/git/blobs" -f encoding=base64 -f content="$(base64 -w0 "$1")" --jq .sha; }
@@ -113,13 +113,16 @@ while [ $(date +%s) -lt $DEADLINE ] && [ ${#PENDING[@]} -gt 0 ]; do
     [ -n "$sha" ] || continue
     if [ "$sha" != "$(git hash-object held/$id/statement.lean)" ]; then log "SKIP $id: merged statement differs from ours"; drop $id; continue; fi
     if G api "repos/$UP/contents/proofs/$id.lean?ref=main" --jq .sha >/dev/null 2>&1; then log "SKIP $id: proof already on main"; drop $id; continue; fi
-    t=$(G api "repos/$UP/commits?path=statements/$id.lean&sha=main&per_page=1" --jq '.[0].commit.committer.date' 2>/dev/null)
+    # merge time = when our statement PR merged (a commit date would be the authoring time, days earlier)
+    t=$(G api "repos/$UP/pulls/${SPR[$id]}" --jq '.merged_at // empty' 2>/dev/null)
+    [ -n "$t" ] || t=$(G api "repos/$UP/commits?path=statements/$id.lean&sha=main&per_page=1" --jq '.[0].commit.committer.date' 2>/dev/null)
     hits=$(G api -X GET search/issues -f q="repo:$UP is:pr $id created:>=${t:-2026-12-01T00:00:00Z}" \
-      --jq "[.items[]|select(((.title+\" \"+(.body//\"\"))|test(\"(^|[^0-9])$id([^0-9]|\$)\")))|\"#\(.number) \(.user.login)\"]|join(\", \")" 2>/dev/null)
+      --jq "[.items[]|select(.state==\"open\" or .pull_request.merged_at!=null)|select(((.title+\" \"+(.body//\"\"))|test(\"(^|[^0-9])$id([^0-9]|\$)\")))|\"#\(.number) \(.user.login)\"]|join(\", \")" 2>/dev/null)
     if [ -n "$hits" ]; then log "SKIP $id: already filed after merge: $hits"; drop $id; continue; fi
     log "MERGED $id at $t"; NEW+=("$id")
   done
   if [ ${#NEW[@]} -gt 0 ]; then
+    # closed-unmerged PRs (e.g. our own filed-early ones) never count as filed.
     # on failure the ids stay pending: the next pass retries (and drops them if a PR of ours turned up anyway)
     file_batch "${NEW[@]}" && for id in "${NEW[@]}"; do drop $id; done
   fi
