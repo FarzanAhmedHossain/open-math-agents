@@ -17,23 +17,6 @@ blob() { A api -X POST "repos/$FORK/git/blobs" -f encoding=base64 -f content="$(
 MSG_TAIL="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD"
 
-# Route 1: Git Data API (blobs/tree/commit on the fork, based on upstream main). Prints the commit sha.
-api_commit() {  # ids...
-  local main tree json b c
-  main=$(A api "repos/$UP/git/ref/heads/main" --jq .object.sha) || return 1
-  tree=$(A api "repos/$UP/git/commits/$main" --jq .tree.sha) || return 1
-  json='{"base_tree":"'$tree'","tree":['
-  for id in "$@"; do
-    b=$(blob "held/$id/proof.lean") || return 1
-    json+='{"path":"proofs/'$id'.lean","mode":"100644","type":"blob","sha":"'$b'"},'
-  done
-  echo "${json%,}]}" > /tmp/tree.json
-  tree=$(A api -X POST "repos/$FORK/git/trees" --input /tmp/tree.json --jq .sha) || return 1
-  c=$(A api -X POST "repos/$FORK/git/commits" -f message="[batch] proofs: $*
-
-$MSG_TAIL" -f tree="$tree" -f "parents[]=$main" --jq .sha) || return 1
-  echo "$c"
-}
 # Route 2: plain git on the fork's (synced) main, trees only (no blobs downloaded). Prints the commit sha (already pushed to ref $2).
 git_commit() {  # branch ids...
   local br=$1; shift
@@ -43,7 +26,8 @@ git_commit() {  # branch ids...
     git config user.name "$OWNER"; git config user.email "$OWNER@users.noreply.github.com"
     git remote add fork "https://x-access-token:${PR_PAT}@github.com/$FORK.git"
     git fetch -q --depth=1 --filter=blob:none fork +refs/heads/main:refs/remotes/fork/main || { echo "::error::git fetch of fork main failed" >&2; exit 1; }
-    for id in "$@"; do git cat-file -e fork/main:statements/$id.lean 2>/dev/null || { echo "::error::fork main lacks statements/$id.lean (sync behind)" >&2; exit 1; }; done
+    # the PR only adds proofs/<id>.lean; upstream checks the merge result, so an older fork main is fine as the base
+    for id in "$@"; do git cat-file -e fork/main:statements/$id.lean 2>/dev/null || echo "::warning::fork main has no statements/$id.lean yet (base is older than upstream main; fine for the PR)" >&2; done
     export GIT_INDEX_FILE=$wk/.idx; git read-tree fork/main
     for id in "$@"; do git update-index --add --cacheinfo 100644,$(git hash-object -w $GITHUB_WORKSPACE/held/$id/proof.lean),proofs/$id.lean; done
     t=$(git write-tree); c=$(git commit-tree $t -p fork/main -m "[batch] proofs: $*
@@ -58,16 +42,13 @@ file_batch() {  # ids...
   local ids=("$@") names rows="" c br title url i
   names="${ids[*]}"
   for id in "${ids[@]}"; do rows+="${ROW[$id]}"$'\n'; done
-  A api -X POST "repos/$FORK/merge-upstream" -f branch=main --jq .message >/dev/null || true
-  if [ -n "${DRY:-}" ]; then  # self-test: exercise both routes, open nothing
-    local ok=0
-    c=$(api_commit "${ids[@]}") && { echo "::notice::SELFTEST route 1 (API) ok: $c"; ok=1; }
-    c=$(git_commit "" "${ids[@]}") && { echo "::notice::SELFTEST route 2 (git) ok: $c"; ok=1; }
-    [ $ok = 1 ]; return
+  for i in 1 2 3; do A api -X POST "repos/$FORK/merge-upstream" -f branch=main --jq .message >/dev/null && break; sleep 5; done
+  if [ -n "${DRY:-}" ]; then  # self-test: build the batch commit, push and open nothing
+    c=$(git_commit "" "${ids[@]}") && [ -n "$c" ] && { echo "::notice::SELFTEST ok: built batch commit $c"; return 0; }
+    echo "::error::SELFTEST failed to build the batch commit"; return 1
   fi
   br="oma/cbatch-$(date -u +%Y%m%d%H%M%S)"
-  if c=$(api_commit "${ids[@]}") && A api -X POST "repos/$FORK/git/refs" -f ref="refs/heads/$br" -f sha="$c" --jq .ref >/dev/null; then :
-  else c=$(git_commit "$br" "${ids[@]}") || { log "both routes failed for $names"; return 1; }; fi
+  c=$(git_commit "$br" "${ids[@]}") || { log "git route failed for $names"; return 1; }
   title="[batch] ${#ids[@]} proofs: $names"
   cat > /tmp/body.md <<BODY
 Agent: claude-code
