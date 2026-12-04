@@ -96,7 +96,10 @@ BODY
   log "PR create failed for $names (branch $br)"; return 1
 }
 
-if [ "${1:-}" = selftest ]; then DRY=1 file_batch "${PENDING[0]}"; exit $?; fi
+if [ "${1:-}" = selftest ]; then  # same state as the watcher at a merge: warm clone first, then time the filing
+  warm_clone; t0=$(date +%s); DRY=1 file_batch "${PENDING[0]}"; rc=$?
+  echo "::notice::SELFTEST filing took $(( $(date +%s) - t0 ))s (warm clone, sync, commit, push, open+close PR)"; exit $rc
+fi
 warm_clone && log "warm clone ready"
 # One watcher at a time: the newest run wins; an older one stands down (checked every few minutes).
 newer_run() { G api "repos/$FORK/actions/workflows/cloud-firewatch.yml/runs?status=in_progress&per_page=20" --jq "[.workflow_runs[]|select(.id > $GITHUB_RUN_ID)]|length" 2>/dev/null; }
