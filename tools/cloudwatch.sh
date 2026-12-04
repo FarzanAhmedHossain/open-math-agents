@@ -6,7 +6,7 @@ G() { GH_TOKEN="$PR_PAT" gh "$@"; }
 # A() runs one API call; on failure it reports the call and GitHub's answer as an annotation (readable while the job runs)
 A() { local o; o=$(GH_TOKEN="$PR_PAT" gh "$@" 2>&1) && { echo "$o"; return 0; }; echo "::error::$(echo "$* => $o" | tr '\n' ' ' | cut -c1-600)" >&2; return 1; }
 log() { echo "$(date -u +%H:%M:%S) $*"; }
-[ "$(G api user --jq .login | tr A-Z a-z)" = "$(echo "$OWNER" | tr A-Z a-z)" ] || { log "PR_PAT is not the fork owner's"; exit 1; }
+U=$(A api user --jq .login) && [ "$(echo "$U" | tr A-Z a-z)" = "$(echo "$OWNER" | tr A-Z a-z)" ] || { echo "::error::PR_PAT login [$U] is not the fork owner"; exit 1; }
 DEADLINE=$(( $(date +%s) + 340*60 ))
 declare -A ROW; PENDING=()
 while read -r id spr run; do [ -n "$id" ] && { PENDING+=("$id"); ROW[$id]="| \`proofs/$id.lean\` | https://lefttosolve.com/p/$id | our statement #$spr (merged) | $run |"; }; done < held/list.txt

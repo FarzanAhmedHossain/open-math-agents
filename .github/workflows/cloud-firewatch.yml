@@ -12,19 +12,23 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self-test (build a batch commit both ways, open no PR)
+        env:
+          PR_PAT: ${{ secrets.PR_PAT }}
+          UP: lefttosolve2/open-math-agents
+          OWNER: ${{ github.repository_owner }}
+        run: bash -x tools/cloudwatch.sh selftest
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - name: Self-test (build a batch commit through the API, no PR)
-        env:
-          PR_PAT: ${{ secrets.PR_PAT }}
-          UP: lefttosolve2/open-math-agents
-          OWNER: ${{ github.repository_owner }}
-        run: bash tools/cloudwatch.sh selftest
       - name: Watch and file
-        if: always()
         env:
           PR_PAT: ${{ secrets.PR_PAT }}
           UP: lefttosolve2/open-math-agents
