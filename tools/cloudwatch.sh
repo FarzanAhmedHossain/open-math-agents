@@ -28,11 +28,15 @@ git_commit() {  # branch ids...
     git fetch -q --depth=1 --filter=blob:none fork +refs/heads/main:refs/remotes/fork/main || { echo "::error::git fetch of fork main failed" >&2; exit 1; }
     # the PR only adds proofs/<id>.lean; upstream checks the merge result, so an older fork main is fine as the base
     for id in "$@"; do git cat-file -e fork/main:statements/$id.lean 2>/dev/null || echo "::warning::fork main has no statements/$id.lean yet (base is older than upstream main; fine for the PR)" >&2; done
-    export GIT_INDEX_FILE=$wk/.idx; git read-tree fork/main
-    for id in "$@"; do git update-index --add --cacheinfo 100644,$(git hash-object -w $GITHUB_WORKSPACE/held/$id/proof.lean),proofs/$id.lean; done
-    t=$(git write-tree); c=$(git commit-tree $t -p fork/main -m "[batch] proofs: $*
+    # rebuild only proofs/ with mktree --missing (write-tree would download every blob of the repo: ~2 min)
+    local ents="" re="" p np
+    for id in "$@"; do ents+="100644 blob $(git hash-object -w $GITHUB_WORKSPACE/held/$id/proof.lean)"$'\t'"$id.lean"$'\n'; re+="|$id"; done
+    p=$(git rev-parse fork/main:proofs) || exit 1
+    np=$( { git ls-tree $p | grep -vP "\t(${re#|})\.lean\$"; printf '%s' "$ents"; } | git mktree --missing ) || exit 1
+    t=$(git ls-tree fork/main | sed "s/^040000 tree [0-9a-f]*\tproofs\$/040000 tree $np\tproofs/" | git mktree --missing) || exit 1
+    c=$(git commit-tree $t -p fork/main -m "[batch] proofs: $*
 
-$MSG_TAIL"); unset GIT_INDEX_FILE
+$MSG_TAIL")
     [ -n "$br" ] || { echo "$c"; exit 0; }
     o=$(git push -q fork $c:refs/heads/$br 2>&1) || o=$(git push -q --no-thin fork $c:refs/heads/$br 2>&1) || { echo "::error::git push failed: $(echo $o | cut -c1-300)" >&2; exit 1; }
     echo "$c" )
