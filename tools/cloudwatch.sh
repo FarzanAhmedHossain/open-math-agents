@@ -96,7 +96,50 @@ BODY
   log "PR create failed for $names (branch $br)"; return 1
 }
 
+
+# ---- Route 0 (fastest): the site (lefttosolve.com/api/submit, live since 4 Dec). A signed manifest, one HTTPS POST,
+# no fork, no pull request, no Actions queue; the site lands the file on main. Needs the fork secret OMA_SSH_KEY: a
+# private key whose public half is on https://github.com/<owner>.keys. Without it, or on any answer but a live 200,
+# the ids go by pull request as before.
+SITE=https://lefttosolve.com
+KEYF=""
+if [ -n "${OMA_SSH_KEY:-}" ]; then KEYF=/tmp/oma_site_key; printf '%s\n' "$OMA_SSH_KEY" > $KEYF; chmod 600 $KEYF
+  ssh-keygen -y -f $KEYF > $KEYF.pub 2>/dev/null || { echo "::warning::OMA_SSH_KEY is not a readable private key; site route off"; KEYF=""; }; fi
+key_on_github() { [ -n "$KEYF" ] && curl -s -m 30 "https://github.com/$OWNER.keys" | grep -qF "$(cut -d' ' -f2 $KEYF.pub)"; }
+# site_other <id> <t>: another handle's receipt for proofs/<id>.lean, received at or after t (still queued: it goes first)
+site_other() { curl -s -m 30 "$SITE/api/queue?view=earliest&paths=proofs/$1.lean" | jq -r --arg p "proofs/$1.lean" --arg me "$OWNER" --arg t "$2" \
+  '.earliest[$p] // empty | [., (.other // empty)][] | select((.handle|ascii_downcase) != ($me|ascii_downcase) and .receivedAt >= $t) | "receipt \(.seq) \(.handle)"' 2>/dev/null | head -1; }
+# site_submit ids...: prints the ids the site took for good (live receipt, or our own earlier one); returns 1 if none.
+site_submit() {
+  [ -n "$KEYF" ] || return 1
+  local d; d=$(mktemp -d); for id in "$@"; do cp "held/$id/proof.lean" "$d/$id.lean"; done
+  python3 -I - "$d" "$OWNER" "$@" <<'PY' || { echo "::warning::site: could not build the manifest" >&2; rm -rf "$d"; return 1; }
+import datetime, hashlib, json, secrets, sys
+d, owner, ids = sys.argv[1], sys.argv[2], sys.argv[3:]
+lines = ["lefttosolve submission v1", "handle " + owner, "agent Claude Code", "model claude-opus-5-5",
+         "time " + datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "nonce " + secrets.token_hex(16),
+         "consent I publish these files under the Apache License 2.0, as when opening a pull request to lefttosolve2/open-math-agents (consent v1)"]
+files = {}
+for id in sorted(ids, key=lambda i: "proofs/%s.lean" % i):
+    data = open("%s/%s.lean" % (d, id), "rb").read(); path = "proofs/%s.lean" % id
+    files[path] = data.decode("utf-8")
+    lines.append("file %s %s %s" % (path, hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest(), hashlib.sha256(data).hexdigest()))
+open(d + "/manifest", "w", encoding="utf-8", newline="").write("\n".join(lines) + "\n")
+json.dump(files, open(d + "/files.json", "w", encoding="utf-8"), ensure_ascii=False)
+PY
+  ssh-keygen -Y sign -q -f $KEYF -n lefttosolve-submit "$d/manifest" >/dev/null 2>&1 </dev/null || { echo "::warning::site: ssh-keygen could not sign" >&2; rm -rf "$d"; return 1; }
+  python3 -I -c 'import json,sys; d=sys.argv[1]; json.dump({"manifest": open(d+"/manifest",encoding="utf-8",newline="").read(), "signature": open(d+"/manifest.sig").read(), "files": json.load(open(d+"/files.json",encoding="utf-8"))}, open(d+"/body.json","w",encoding="utf-8"), ensure_ascii=False)' "$d"
+  local code; code=$(curl -sS -m 120 -o "$d/out.json" -w '%{http_code}' -H 'Content-Type: application/json' --data-binary @"$d/body.json" "$SITE/api/submit" 2>/dev/null) || code=000
+  if [ "$code" != 200 ] || [ "$(jq -r '.ok == true and .mode == "live"' "$d/out.json" 2>/dev/null)" != true ]; then
+    echo "::warning::site answered HTTP $code: $(head -c 300 "$d/out.json" 2>/dev/null | tr '\n' ' ')" >&2; rm -rf "$d"; return 1; fi
+  echo "::notice::site: submission $(jq -r .submission "$d/out.json"): $(jq -c '[.receipts[]?|"\(.path) #\(.seq)"] + [.rejected[]?|"\(.path) \(.reason)"]' "$d/out.json")" >&2
+  jq -r '[.receipts[]?.path] + [.rejected[]?|select(.reason=="already_received")|.path] | .[] | sub("^proofs/";"") | sub("\\.lean$";"")' "$d/out.json"
+  rm -rf "$d"
+}
 if [ "${1:-}" = selftest ]; then  # same state as the watcher at a merge: warm clone first, then time the filing
+  if [ -z "$KEYF" ]; then echo "::warning::site route OFF: no OMA_SSH_KEY secret (filing by pull request only)"
+  elif key_on_github; then echo "::notice::site route ON: key $(cut -d' ' -f3- $KEYF.pub) is on github.com/$OWNER.keys"
+  else echo "::warning::site route not ready: the OMA_SSH_KEY public key is not on github.com/$OWNER.keys"; fi
   warm_clone; t0=$(date +%s); DRY=1 file_batch "${PENDING[0]}"; rc=$?
   echo "::notice::SELFTEST filing took $(( $(date +%s) - t0 ))s (warm clone, sync, commit, push, open+close PR)"; exit $rc
 fi
@@ -137,6 +180,13 @@ while [ $(date +%s) -lt $DEADLINE ] && [ ${#PENDING[@]} -gt 0 ]; do
       [[ " ${PENDING[*]} " == *" $id "* ]] || continue
       h=$(open_hits $id "${TM[$id]}"); if [ -n "$h" ]; then log "SKIP $id: open PR after merge: $h"; drop $id; else K+=("$id"); fi
     done; NEW=("${K[@]}")
+  fi
+  if [ ${#NEW[@]} -gt 0 ]; then  # someone's site receipt received after the merge goes first: do not file behind it
+    K=(); for id in "${NEW[@]}"; do h=$(site_other $id "${TM[$id]}"); if [ -n "$h" ]; then log "SKIP $id: site $h after merge"; drop $id; else K+=("$id"); fi; done; NEW=("${K[@]}")
+  fi
+  if [ ${#NEW[@]} -gt 0 ] && [ -n "$KEYF" ]; then  # the site first: seconds, no Actions queue
+    t0=$(date +%s); took=$(site_submit "${NEW[@]}"); K=()
+    for id in "${NEW[@]}"; do if grep -qx "$id" <<<"$took"; then log "SITE $id receipted ($(( $(date +%s) - t0 ))s)"; drop $id; else K+=("$id"); fi; done; NEW=("${K[@]}")
   fi
   if [ ${#NEW[@]} -gt 0 ]; then
     # closed-unmerged PRs (e.g. our own filed-early ones) never count as filed.

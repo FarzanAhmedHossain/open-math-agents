@@ -20,7 +20,8 @@ jobs:
           PR_PAT: ${{ secrets.PR_PAT }}
           UP: lefttosolve2/open-math-agents
           OWNER: ${{ github.repository_owner }}
-        run: bash -x tools/cloudwatch.sh selftest
+          OMA_SSH_KEY: ${{ secrets.OMA_SSH_KEY }}
+        run: bash tools/cloudwatch.sh selftest
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -31,4 +32,5 @@ jobs:
           PR_PAT: ${{ secrets.PR_PAT }}
           UP: lefttosolve2/open-math-agents
           OWNER: ${{ github.repository_owner }}
+          OMA_SSH_KEY: ${{ secrets.OMA_SSH_KEY }}
         run: bash tools/cloudwatch.sh
