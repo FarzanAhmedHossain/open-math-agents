@@ -107,5 +107,8 @@ log "done (pending: ${PENDING[*]:-none})"
 if [ ${#PENDING[@]} -gt 0 ]; then  # re-arm: an empty commit pushed with PR_PAT starts a fresh run
   head=$(G api "repos/$FORK/git/ref/heads/$BR" --jq .object.sha); tr=$(G api "repos/$FORK/git/commits/$head" --jq .tree.sha)
   nc=$(G api -X POST "repos/$FORK/git/commits" -f message="cloud-firewatch: re-arm" -f tree="$tr" -f "parents[]=$head" --jq .sha)
-  G api -X PATCH "repos/$FORK/git/refs/heads/$BR" -f sha="$nc" --jq .object.sha && log "re-armed"
+  G api -X PATCH "repos/$FORK/git/refs/heads/$BR" -f sha="$nc" --jq .object.sha && log "re-armed (push)"
+  # pushes have not always started runs: also dispatch directly (the concurrency group keeps only one watcher)
+  sleep 60
+  for i in 1 2 3 4 5; do G api -X POST "repos/$FORK/actions/workflows/cloud-firewatch.yml/dispatches" -f ref="$BR" && { log "re-armed (dispatch)"; break; }; sleep 30; done
 fi
