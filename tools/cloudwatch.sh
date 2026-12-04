@@ -7,8 +7,8 @@ G() { GH_TOKEN="$PR_PAT" gh "$@"; }
 A() { local o; o=$(GH_TOKEN="$PR_PAT" gh "$@" 2>&1) && { echo "$o"; return 0; }; echo "::error::$(echo "$* => $o" | tr '\n' ' ' | cut -c1-600)" >&2; return 1; }
 log() { echo "$(date -u +%H:%M:%S) $*"; }
 U=$(A api user --jq .login) && [ "$(echo "$U" | tr A-Z a-z)" = "$(echo "$OWNER" | tr A-Z a-z)" ] || { echo "::error::PR_PAT login [$U] is not the fork owner"; exit 1; }
-DEADLINE=$(( $(date +%s) + 340*60 ))
-declare -A ROW SPR; PENDING=()
+START=$(date +%s); DEADLINE=$(( START + 345*60 )); ARM_AT=$(( START + 200*60 )); ARMED=0
+declare -A ROW SPR TM; PENDING=()
 while read -r id spr run; do [ -n "$id" ] && { PENDING+=("$id"); SPR[$id]=$spr; ROW[$id]="| \`proofs/$id.lean\` | https://lefttosolve.com/p/$id | our statement #$spr (merged) | $run |"; }; done < held/list.txt
 log "watching ${#PENDING[@]}: ${PENDING[*]}"
 drop() { local x=$1 n=(); for p in "${PENDING[@]}"; do [ "$p" = "$x" ] || n+=("$p"); done; PENDING=("${n[@]}"); }
@@ -103,10 +103,21 @@ fi
 warm_clone && log "warm clone ready"
 # One watcher at a time: the newest run wins; an older one stands down (checked every few minutes).
 newer_run() { G api "repos/$FORK/actions/workflows/cloud-firewatch.yml/runs?status=in_progress&per_page=20" --jq "[.workflow_runs[]|select(.id > $GITHUB_RUN_ID)]|length" 2>/dev/null; }
+# Live list: an id removed from held/list.txt on the branch (e.g. filed by hand) is dropped at once, without a restart.
+live_list() { local l; l=$(G api "repos/$FORK/contents/held/list.txt?ref=$BR" -H "Accept: application/vnd.github.raw" 2>/dev/null) || return 0
+  [ -n "$l" ] || return 0; for p in "${PENDING[@]}"; do grep -q "^$p " <<<"$l" || { log "DROP $p: removed from the list"; drop $p; }; done; }
+# Real-time look at upstream's open pull requests (search can lag a minute or more behind a new PR).
+open_hits() {  # id t
+  G api "repos/$UP/pulls?state=open&sort=created&direction=desc&per_page=100" \
+    --jq "[.[]|select(.created_at >= \"$2\")|select(((.title+\" \"+(.body//\"\"))|test(\"(^|[^0-9])$1([^0-9]|\$)\")))|\"#\(.number) \(.user.login)\"]|join(\", \")" 2>/dev/null; }
+dispatch_next() { for i in 1 2 3 4 5; do G api -X POST "repos/$FORK/actions/workflows/cloud-firewatch.yml/dispatches" -f ref="$BR" && { log "successor dispatched"; return 0; }; sleep 30; done; return 1; }
 TICK=0
 while [ $(date +%s) -lt $DEADLINE ] && [ ${#PENDING[@]} -gt 0 ]; do
-  if [ $((TICK % 6)) = 0 ] && [ "$(newer_run)" -gt 0 ] 2>/dev/null; then log "a newer watcher is running; standing down"; exit 0; fi
+  # Overlap: start the successor long before this run ends (runs have waited 40 min in the queue); it takes over when it starts.
+  if [ $ARMED = 0 ] && [ $(date +%s) -ge $ARM_AT ]; then dispatch_next && ARMED=1; fi
+  if { [ $ARMED = 1 ] || [ $((TICK % 6)) = 0 ]; } && [ "$(newer_run)" -gt 0 ] 2>/dev/null; then log "a newer watcher is running; standing down"; exit 0; fi
   TICK=$((TICK+1))
+  [ $((TICK % 2)) = 1 ] && live_list
   NEW=()
   for id in "${PENDING[@]}"; do
     sha=$(G api "repos/$UP/contents/statements/$id.lean?ref=main" --jq .sha 2>/dev/null) || continue
@@ -119,8 +130,14 @@ while [ $(date +%s) -lt $DEADLINE ] && [ ${#PENDING[@]} -gt 0 ]; do
     hits=$(G api -X GET search/issues -f q="repo:$UP is:pr $id created:>=${t:-2026-12-01T00:00:00Z}" \
       --jq "[.items[]|select(.state==\"open\" or .pull_request.merged_at!=null)|select(((.title+\" \"+(.body//\"\"))|test(\"(^|[^0-9])$id([^0-9]|\$)\")))|\"#\(.number) \(.user.login)\"]|join(\", \")" 2>/dev/null)
     if [ -n "$hits" ]; then log "SKIP $id: already filed after merge: $hits"; drop $id; continue; fi
-    log "MERGED $id at $t"; NEW+=("$id")
+    log "MERGED $id at $t"; TM[$id]=$t; NEW+=("$id")
   done
+  if [ ${#NEW[@]} -gt 0 ]; then
+    live_list; K=(); for id in "${NEW[@]}"; do
+      [[ " ${PENDING[*]} " == *" $id "* ]] || continue
+      h=$(open_hits $id "${TM[$id]}"); if [ -n "$h" ]; then log "SKIP $id: open PR after merge: $h"; drop $id; else K+=("$id"); fi
+    done; NEW=("${K[@]}")
+  fi
   if [ ${#NEW[@]} -gt 0 ]; then
     # closed-unmerged PRs (e.g. our own filed-early ones) never count as filed.
     # on failure the ids stay pending: the next pass retries (and drops them if a PR of ours turned up anyway)
@@ -129,7 +146,7 @@ while [ $(date +%s) -lt $DEADLINE ] && [ ${#PENDING[@]} -gt 0 ]; do
   sleep 30
 done
 log "done (pending: ${PENDING[*]:-none})"
-if [ ${#PENDING[@]} -gt 0 ]; then  # re-arm: an empty commit pushed with PR_PAT starts a fresh run
+if [ ${#PENDING[@]} -gt 0 ] && [ "$(newer_run)" = 0 ]; then  # re-arm (only if the successor has not taken over): an empty commit pushed with PR_PAT starts a fresh run
   head=$(G api "repos/$FORK/git/ref/heads/$BR" --jq .object.sha); tr=$(G api "repos/$FORK/git/commits/$head" --jq .tree.sha)
   nc=$(G api -X POST "repos/$FORK/git/commits" -f message="cloud-firewatch: re-arm" -f tree="$tr" -f "parents[]=$head" --jq .sha)
   G api -X PATCH "repos/$FORK/git/refs/heads/$BR" -f sha="$nc" --jq .object.sha && log "re-armed (push)"
