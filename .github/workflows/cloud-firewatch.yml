@@ -6,11 +6,9 @@ on:
   push:
     branches: ['watch/cloud']
   workflow_dispatch:
-concurrency:
-  group: cloud-firewatch-v3
-  cancel-in-progress: true
 permissions:
   contents: read
+  actions: read
 jobs:
   selftest:
     runs-on: ubuntu-latest

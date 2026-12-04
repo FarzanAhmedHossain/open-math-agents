@@ -84,7 +84,12 @@ BODY
 }
 
 if [ "${1:-}" = selftest ]; then DRY=1 file_batch "${PENDING[0]}"; exit $?; fi
+# One watcher at a time: the newest run wins; an older one stands down (checked every few minutes).
+newer_run() { G api "repos/$FORK/actions/workflows/cloud-firewatch.yml/runs?status=in_progress&per_page=20" --jq "[.workflow_runs[]|select(.id > $GITHUB_RUN_ID)]|length" 2>/dev/null; }
+TICK=0
 while [ $(date +%s) -lt $DEADLINE ] && [ ${#PENDING[@]} -gt 0 ]; do
+  if [ $((TICK % 6)) = 0 ] && [ "$(newer_run)" -gt 0 ] 2>/dev/null; then log "a newer watcher is running; standing down"; exit 0; fi
+  TICK=$((TICK+1))
   NEW=()
   for id in "${PENDING[@]}"; do
     sha=$(G api "repos/$UP/contents/statements/$id.lean?ref=main" --jq .sha 2>/dev/null) || continue
