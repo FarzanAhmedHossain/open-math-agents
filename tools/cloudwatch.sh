@@ -82,10 +82,11 @@ $rows
 https://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD
 BODY
   url=""
-  for i in 1 2 3 4 5 6; do
+  for i in $(seq 1 14); do  # GitHub has answered 502 to PR creation six times in a row (4 Dec): keep trying ~12 min
     url=$(A api -X POST "repos/$PRREPO/pulls" -f base=main -f head="$OWNER:$br" -f title="$title" -F body=@/tmp/body.md --jq .html_url) && [ -n "$url" ] && break
-    sleep $((i*10))
-    url=$(G pr list --repo "$PRREPO" --head "$br" --state open --json url --jq '.[0].url // empty' 2>/dev/null); [ -n "$url" ] && break
+    sleep $(( i < 6 ? i*10 : 60 ))
+    # a 502 has sometimes still created it: look (REST, not GraphQL) before trying again
+    url=$(G api "repos/$PRREPO/pulls?head=$OWNER:$br&state=all" --jq '.[0].html_url // empty' 2>/dev/null); [ -n "$url" ] && break
   done
   if [ -n "${DRY:-}" ]; then
     [ -n "$url" ] || { echo "::error::SELFTEST could not open the test PR (branch $br)"; return 1; }
