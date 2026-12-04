@@ -7,7 +7,7 @@ on:
     branches: ['watch/cloud']
   workflow_dispatch:
 concurrency:
-  group: cloud-firewatch-v2
+  group: cloud-firewatch-v3
   cancel-in-progress: true
 permissions:
   contents: read
