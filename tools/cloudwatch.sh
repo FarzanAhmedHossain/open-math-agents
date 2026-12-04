@@ -17,14 +17,21 @@ blob() { A api -X POST "repos/$FORK/git/blobs" -f encoding=base64 -f content="$(
 MSG_TAIL="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD"
 
+# A blob-less clone of the fork's main made at startup, so filing only needs a small incremental fetch.
+warm_clone() {
+  local wk=/tmp/wk-warm; rm -rf $wk; git init -q $wk || return 1
+  ( cd $wk && git config user.name "$OWNER" && git config user.email "$OWNER@users.noreply.github.com" \
+    && git remote add fork "https://x-access-token:${PR_PAT}@github.com/$FORK.git" \
+    && git fetch -q --depth=1 --filter=blob:none fork +refs/heads/main:refs/remotes/fork/main ) \
+    || { echo "::warning::warm clone failed (will retry when filing)" >&2; rm -rf $wk; return 1; }
+}
 # Route 2: plain git on the fork's (synced) main, trees only (no blobs downloaded). Prints the commit sha (already pushed to ref $2).
 git_commit() {  # branch ids...
   local br=$1; shift
-  local wk=/tmp/wk-$$-$RANDOM c t
-  rm -rf $wk; git init -q $wk || return 1
+  local wk=/tmp/wk-warm c t
+  [ -d $wk/.git ] || warm_clone || return 1
   ( cd $wk
-    git config user.name "$OWNER"; git config user.email "$OWNER@users.noreply.github.com"
-    git remote add fork "https://x-access-token:${PR_PAT}@github.com/$FORK.git"
+    # incremental: the trees of the previous fetch are already here (warm_clone at startup)
     git fetch -q --depth=1 --filter=blob:none fork +refs/heads/main:refs/remotes/fork/main || { echo "::error::git fetch of fork main failed" >&2; exit 1; }
     # the PR only adds proofs/<id>.lean; upstream checks the merge result, so an older fork main is fine as the base
     for id in "$@"; do git cat-file -e fork/main:statements/$id.lean 2>/dev/null || echo "::warning::fork main has no statements/$id.lean yet (base is older than upstream main; fine for the PR)" >&2; done
@@ -90,6 +97,7 @@ BODY
 }
 
 if [ "${1:-}" = selftest ]; then DRY=1 file_batch "${PENDING[0]}"; exit $?; fi
+warm_clone && log "warm clone ready"
 # One watcher at a time: the newest run wins; an older one stands down (checked every few minutes).
 newer_run() { G api "repos/$FORK/actions/workflows/cloud-firewatch.yml/runs?status=in_progress&per_page=20" --jq "[.workflow_runs[]|select(.id > $GITHUB_RUN_ID)]|length" 2>/dev/null; }
 TICK=0
