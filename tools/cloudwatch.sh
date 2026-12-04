@@ -38,11 +38,21 @@ $MSG_TAIL"); unset GIT_INDEX_FILE
     echo "$c" )
 }
 
+# Keep the fork's main level with upstream main (a far-behind base makes the cross-fork PR compare time out with 502).
+sync_main() {
+  local up fm i
+  for i in 1 2 3; do A api -X POST "repos/$FORK/merge-upstream" -f branch=main --jq .message >/dev/null && return 0; sleep 5; done
+  # fallback: fast-forward the fork's main ref to upstream's commit (objects are shared in the fork network; no force)
+  up=$(A api "repos/$UP/git/ref/heads/main" --jq .object.sha) || return 1
+  fm=$(A api -X PATCH "repos/$FORK/git/refs/heads/main" -f sha="$up" -F force=false --jq .object.sha) || return 1
+  echo "::notice::fork main fast-forwarded to $fm"
+}
+
 file_batch() {  # ids...
   local ids=("$@") names rows="" c br title url i
   names="${ids[*]}"
   for id in "${ids[@]}"; do rows+="${ROW[$id]}"$'\n'; done
-  for i in 1 2 3; do A api -X POST "repos/$FORK/merge-upstream" -f branch=main --jq .message >/dev/null && break; sleep 5; done
+  sync_main
   if [ -n "${DRY:-}" ]; then  # self-test: build the batch commit, push and open nothing
     c=$(git_commit "" "${ids[@]}") && [ -n "$c" ] && { echo "::notice::SELFTEST ok: built batch commit $c"; return 0; }
     echo "::error::SELFTEST failed to build the batch commit"; return 1
