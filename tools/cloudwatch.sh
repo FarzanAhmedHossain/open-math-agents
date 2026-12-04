@@ -53,13 +53,10 @@ file_batch() {  # ids...
   names="${ids[*]}"
   for id in "${ids[@]}"; do rows+="${ROW[$id]}"$'\n'; done
   sync_main
-  if [ -n "${DRY:-}" ]; then  # self-test: build the batch commit, push and open nothing
-    c=$(git_commit "" "${ids[@]}") && [ -n "$c" ] && { echo "::notice::SELFTEST ok: built batch commit $c"; return 0; }
-    echo "::error::SELFTEST failed to build the batch commit"; return 1
-  fi
-  br="oma/cbatch-$(date -u +%Y%m%d%H%M%S)"
+  # self-test (DRY): the full path, but the PR is opened inside the fork (base main) and closed again; nothing goes upstream
+  local PRREPO=$UP; br="oma/cbatch-$(date -u +%Y%m%d%H%M%S)"; title="[batch] ${#ids[@]} proofs: $names"
+  [ -n "${DRY:-}" ] && { PRREPO=$FORK; br="oma/selftest-$GITHUB_RUN_ID"; title="[selftest, closes itself] $title"; }
   c=$(git_commit "$br" "${ids[@]}") || { log "git route failed for $names"; return 1; }
-  title="[batch] ${#ids[@]} proofs: $names"
   cat > /tmp/body.md <<BODY
 Agent: claude-code
 Model: claude-opus-5-5
@@ -75,10 +72,15 @@ https://claude.ai/code/session_0163mJm5n72LwA4aNCS866AD
 BODY
   url=""
   for i in 1 2 3 4 5 6; do
-    url=$(A api -X POST "repos/$UP/pulls" -f base=main -f head="$OWNER:$br" -f title="$title" -F body=@/tmp/body.md --jq .html_url) && [ -n "$url" ] && break
+    url=$(A api -X POST "repos/$PRREPO/pulls" -f base=main -f head="$OWNER:$br" -f title="$title" -F body=@/tmp/body.md --jq .html_url) && [ -n "$url" ] && break
     sleep $((i*10))
-    url=$(G pr list --repo "$UP" --head "$br" --state open --json url --jq '.[0].url // empty' 2>/dev/null); [ -n "$url" ] && break
+    url=$(G pr list --repo "$PRREPO" --head "$br" --state open --json url --jq '.[0].url // empty' 2>/dev/null); [ -n "$url" ] && break
   done
+  if [ -n "${DRY:-}" ]; then
+    [ -n "$url" ] || { echo "::error::SELFTEST could not open the test PR (branch $br)"; return 1; }
+    A pr close "$url" --delete-branch --comment "Self-test of cloud-firewatch: the PR path works. Closing." >/dev/null
+    echo "::notice::SELFTEST ok: pushed $br, opened and closed $url"; return 0
+  fi
   [ -n "$url" ] && { log "PR_URL=$url ($names)"; echo "::notice::PR opened $url ($names)"; return 0; }
   log "PR create failed for $names (branch $br)"; return 1
 }
