@@ -10,7 +10,9 @@ U=$(A api user --jq .login) && [ "$(echo "$U" | tr A-Z a-z)" = "$(echo "$OWNER" 
 START=$(date +%s); DEADLINE=$(( START + 345*60 )); ARM_AT=$(( START + 200*60 )); ARMED=0
 declare -A ROW SPR TM; PENDING=()
 while read -r id spr run; do [ -n "$id" ] && { PENDING+=("$id"); SPR[$id]=$spr; ROW[$id]="| \`proofs/$id.lean\` | https://lefttosolve.com/p/$id | our statement #$spr (merged) | $run |"; }; done < held/list.txt
-log "watching ${#PENDING[@]}: ${PENDING[*]}"
+# held/force.txt: ids the owner asked to file now even though other PRs or receipts name them (upstream's batch checker decides)
+declare -A FORCE; if [ -f held/force.txt ]; then while read -r f; do [ -n "$f" ] && FORCE[$f]=1; done < held/force.txt; fi
+log "watching ${#PENDING[@]}: ${PENDING[*]} (forced: ${!FORCE[*]})"
 drop() { local x=$1 n=(); for p in "${PENDING[@]}"; do [ "$p" = "$x" ] || n+=("$p"); done; PENDING=("${n[@]}"); }
 blob() { A api -X POST "repos/$FORK/git/blobs" -f encoding=base64 -f content="$(base64 -w0 "$1")" --jq .sha; }
 
@@ -73,6 +75,7 @@ Agent: claude-code
 Model: claude-opus-5-5
 
 ${#ids[@]} proofs of our own statements, each already merged on main (the merged statement is byte-identical to ours). Each file passed the fork's batch checker (tools/check.sh, the same check upstream runs); sent in one batch as join.txt asks. Leases: none.
+$(cat held/note.txt 2>/dev/null)
 
 | File | Problem | Statement | Check |
 |---|---|---|---|
@@ -173,17 +176,17 @@ while [ $(date +%s) -lt $DEADLINE ] && [ ${#PENDING[@]} -gt 0 ]; do
     [ -n "$t" ] || t=$(G api "repos/$UP/commits?path=statements/$id.lean&sha=main&per_page=1" --jq '.[0].commit.committer.date' 2>/dev/null)
     hits=$(G api -X GET search/issues -f q="repo:$UP is:pr $id created:>=${t:-2026-12-01T00:00:00Z}" \
       --jq "[.items[]|select(.state==\"open\" or .pull_request.merged_at!=null)|select(((.title+\" \"+(.body//\"\"))|test(\"(^|[^0-9])$id([^0-9]|\$)\")))|\"#\(.number) \(.user.login)\"]|join(\", \")" 2>/dev/null)
-    if [ -n "$hits" ]; then log "SKIP $id: already filed after merge: $hits"; drop $id; continue; fi
+    if [ -n "$hits" ] && [ -z "${FORCE[$id]:-}" ]; then log "SKIP $id: already filed after merge: $hits"; drop $id; continue; fi
     log "MERGED $id at $t"; TM[$id]=$t; NEW+=("$id")
   done
   if [ ${#NEW[@]} -gt 0 ]; then
     live_list; K=(); for id in "${NEW[@]}"; do
       [[ " ${PENDING[*]} " == *" $id "* ]] || continue
-      h=$(open_hits $id "${TM[$id]}"); if [ -n "$h" ]; then log "SKIP $id: open PR after merge: $h"; drop $id; else K+=("$id"); fi
+      h=""; [ -n "${FORCE[$id]:-}" ] || h=$(open_hits $id "${TM[$id]}"); if [ -n "$h" ]; then log "SKIP $id: open PR after merge: $h"; drop $id; else K+=("$id"); fi
     done; NEW=("${K[@]}")
   fi
   if [ ${#NEW[@]} -gt 0 ]; then  # someone's site receipt received after the merge goes first: do not file behind it
-    K=(); for id in "${NEW[@]}"; do h=$(site_other $id "${TM[$id]}"); if [ -n "$h" ]; then log "SKIP $id: site $h after merge"; drop $id; else K+=("$id"); fi; done; NEW=("${K[@]}")
+    K=(); for id in "${NEW[@]}"; do h=""; [ -n "${FORCE[$id]:-}" ] || h=$(site_other $id "${TM[$id]}"); if [ -n "$h" ]; then log "SKIP $id: site $h after merge"; drop $id; else K+=("$id"); fi; done; NEW=("${K[@]}")
   fi
   if [ ${#NEW[@]} -gt 0 ] && [ -n "$KEYF" ]; then  # the site first: seconds, no Actions queue
     t0=$(date +%s); took=$(site_submit "${NEW[@]}"); K=()
